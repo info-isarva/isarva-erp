@@ -94,7 +94,7 @@ export default function BillsoftCapabilities() {
               data-aos="fade-up"
               data-aos-delay={(index % 3) * 100 + 100}
               data-aos-duration="600"
-              className={`group flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white border border-gray-200/90 shadow-2xs hover:shadow-xl transition-all duration-300 text-center ${item.hoverBorder}`}
+              className={`group flex flex-col p-6 sm:p-7 rounded-2xl bg-white border border-gray-200/90 shadow-2xs hover:shadow-xl transition-all duration-300 text-center ${item.hoverBorder}`}
             >
               <div className="flex flex-col items-center">
                 <div className={`w-12 h-12 rounded-xl ${item.iconBg} flex items-center justify-center shadow-md mb-3 group-hover:scale-105 transition-transform duration-300`}>
@@ -111,11 +111,6 @@ export default function BillsoftCapabilities() {
                 <p>
                   {item.description}
                 </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-center gap-2 text-xs font-semibold text-[#2563eb] opacity-90 group-hover:opacity-100">
-                <span>Explore capability details</span>
-                <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
               </div>
             </div>
           ))}

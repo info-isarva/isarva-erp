@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { CheckCircle2, AlertCircle, Loader2, MessageCircle, RefreshCw } from 'lucide-react';
 
 export default function ContactForm({ selectedCountry = 'IN' }) {
@@ -107,9 +107,18 @@ export default function ContactForm({ selectedCountry = 'IN' }) {
     setReferenceId('');
   };
 
+  useEffect(() => {
+    if (status === 'success') {
+      const el = document.getElementById('contact-form-card') || document.getElementById('contact-thank-you');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }, [status]);
+
   if (status === 'success') {
     return (
-      <div className="py-8 text-center space-y-6 animate-fade-in">
+      <div id="contact-thank-you" className="py-8 text-center space-y-6 animate-fade-in">
         <div className="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-[#007a55] flex items-center justify-center shadow-inner">
           <CheckCircle2 size={36} />
         </div>

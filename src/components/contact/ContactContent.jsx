@@ -95,9 +95,21 @@ export default function ContactContent() {
             </div>
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
+              {/* Mobile Header (visible only on < 1024px, ensuring Get in Touch is directly above the Form & Thank You card) */}
+              <div className="lg:hidden mb-8 text-center">
+                <div data-aos="fade-down" data-aos-duration="600" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/40 backdrop-blur-md text-emerald-800 font-semibold text-sm mb-6 border border-white/60 shadow-lg">
+                  <span className="w-2 h-2 bg-emerald-600 rounded-full animate-pulse" />
+                  Let&#39;s Connect
+                </div>
+                <h1 data-aos="fade-up" data-aos-delay="100" data-aos-duration="700" className="mb-4">Get in Touch</h1>
+                <p data-aos="fade-up" data-aos-delay="200" data-aos-duration="700" className="leading-relaxed">
+                  Have a project in mind? We&#39;d love to hear about it. Send us a message and we&#39;ll respond within 24 hours.
+                </p>
+              </div>
+
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
-                {/* Left Column: Form Card (order-2 lg:order-1) */}
-                <div data-aos="fade-up" data-aos-duration="700" className="relative order-2 lg:order-1 h-full">
+                {/* Form Card (order-1 on mobile so Form / Thank You appears directly under Get in Touch, order-1 on desktop) */}
+                <div id="contact-form-card" data-aos="fade-up" data-aos-duration="700" className="relative order-1 lg:order-1 h-full">
                   <div className="h-full rounded-3xl p-8 lg:p-10 bg-white/80 backdrop-blur-sm border-2 border-emerald-100 shadow-2xl card-shadow-emerald transition-all duration-300 relative overflow-hidden flex flex-col">
                     <div className="absolute -top-10 -right-10 w-40 h-40 bg-emerald-200/30 rounded-full blur-3xl pointer-events-none" />
                     <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-green-200/30 rounded-full blur-3xl pointer-events-none" />
@@ -109,15 +121,16 @@ export default function ContactContent() {
                   </div>
                 </div>
 
-                {/* Right Column: Sticky Contact Info & Socials (order-1 lg:order-2) */}
-                <div className="relative order-1 lg:order-2">
+                {/* Sticky Contact Info & Socials (order-2 on mobile so Follow Us comes after Form / Thank You, order-2 on desktop) */}
+                <div className="relative order-2 lg:order-2">
                   <div
                     ref={stickyRef}
                     style={{ transform: `translateY(${translateY}px)` }}
                     className="sticky-contact-info"
                   >
                     <div className="space-y-8 transition-transform duration-100 ease-out" style={{ transform: 'translateY(0px)' }}>
-                      <div className="mb-6 lg:text-left text-center">
+                      {/* Desktop Header (hidden on mobile, visible on desktop) */}
+                      <div className="hidden lg:block mb-6 lg:text-left text-center">
                         <div data-aos="fade-down" data-aos-duration="600" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/40 backdrop-blur-md text-emerald-800 font-semibold text-sm mb-6 border border-white/60 shadow-lg">
                           <span className="w-2 h-2 bg-emerald-600 rounded-full animate-pulse" />
                           Let&#39;s Connect
