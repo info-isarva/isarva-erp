@@ -156,20 +156,20 @@ export default function Footer({
                   <button
                     type="button"
                     onClick={() => onOpenModal ? onOpenModal('demo') : null}
-                    className="relative overflow-hidden w-full h-11 sm:h-12 px-4 sm:px-6 rounded-full bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300 hover:from-emerald-200 hover:via-emerald-300 hover:to-teal-200 text-slate-950 font-bold text-xs sm:text-sm border border-transparent border-t-white/60 shadow-[inset_0_1px_1px_rgba(255,255,255,0.7),0_8px_24px_-4px_rgba(52,211,153,0.45)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_12px_28px_-4px_rgba(52,211,153,0.6)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer"
+                    className="relative overflow-hidden w-full py-3 px-4 sm:px-6 rounded-full bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300 hover:from-emerald-200 hover:via-emerald-300 hover:to-teal-200 text-slate-950 font-bold text-xs sm:text-sm border border-transparent border-t-white/60 shadow-[inset_0_1px_1px_rgba(255,255,255,0.7),0_8px_24px_-4px_rgba(52,211,153,0.45)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_12px_28px_-4px_rgba(52,211,153,0.6)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer"
                   >
                     {/* Dynamic Light Sweep Shimmer Effect */}
                     <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out pointer-events-none" />
                     <span className="relative z-10 flex items-center justify-center gap-2">
                       <span>Book a Free Demo</span>
-                      <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
+                      <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform duration-200 shrink-0" />
                     </span>
                   </button>
 
                   {/* Secondary Action Link */}
                   <Link
                     href="/contact"
-                    className="w-full h-11 sm:h-12 px-4 sm:px-6 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/25 hover:border-white/50 hover:-translate-y-0.5 active:scale-[0.98] shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer text-center"
+                    className="w-full py-3 px-4 sm:px-6 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm border border-white/25 hover:border-white/50 hover:-translate-y-0.5 active:scale-[0.98] shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer text-center"
                   >
                     <span>Talk to Our Team</span>
                   </Link>
@@ -291,16 +291,16 @@ export default function Footer({
                   <button
                     type="button"
                     onClick={() => onOpenModal ? onOpenModal('demo') : null}
-                    className="btn-brand-primary w-full px-4 sm:px-6 text-xs sm:text-sm font-bold"
+                    className="btn-brand-primary w-full"
                   >
                     <span>Book a Free Demo</span>
-                    <ArrowRight size={15} className="shrink-0" />
+                    <ArrowRight size={17} className="shrink-0" />
                   </button>
 
                   {/* Secondary Action Link */}
                   <Link
                     href="/contact"
-                    className="btn-brand-secondary w-full px-4 sm:px-6 text-xs sm:text-sm font-semibold"
+                    className="btn-brand-secondary w-full"
                   >
                     <span>Talk to Our Team</span>
                   </Link>
@@ -455,14 +455,6 @@ export default function Footer({
         >
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center md:text-left w-full md:w-auto">
             <span>© 2026 ISARVA IT Solutions Pvt. Ltd. All rights reserved.</span>
-            <span className="hidden sm:inline text-slate-300">•</span>
-            <Link href="/privacy-policy" className="hover:text-[#007a55] transition-colors">
-              Privacy Policy
-            </Link>
-            <span className="hidden sm:inline text-slate-300">•</span>
-            <Link href="/why-choose-us" className="hover:text-[#007a55] transition-colors">
-              Why Choose Us
-            </Link>
           </div>
         </div>
 

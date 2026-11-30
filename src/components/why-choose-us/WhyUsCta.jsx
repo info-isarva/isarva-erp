@@ -36,21 +36,21 @@ export default function WhyUsCta({ onOpenModal }) {
             </p>
 
             {/* Actions */}
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
+            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4">
               <button
                 type="button"
                 onClick={() => onOpenModal?.('demo', 'Why Choose Us Bottom CTA')}
-                className="btn-brand-primary text-sm sm:text-base px-5 sm:px-8 py-3.5 sm:py-4"
+                className="btn-brand-primary w-full sm:w-auto"
               >
                 <span>Book a Free 30-Minute Consultation</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight size={17} className="shrink-0" />
               </button>
 
               <Link
                 href="/contact"
-                className="btn-brand-secondary text-sm sm:text-base px-5 sm:px-7 py-3.5 sm:py-4"
+                className="btn-brand-secondary w-full sm:w-auto"
               >
-                <Headphones className="w-4 h-4 text-[#FF6B12]" />
+                <Headphones size={17} className="text-[#FF6B12] shrink-0" />
                 <span>Talk to an Architect</span>
               </Link>
             </div>

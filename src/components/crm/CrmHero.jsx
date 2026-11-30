@@ -114,7 +114,7 @@ export default function CrmHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLi
               <button
                 type="button"
                 onClick={onOpenDemoModal}
-                className="btn-brand-primary w-full sm:w-auto hover:-translate-y-0.5 transition-all duration-200"
+                className="btn-brand-primary w-full sm:w-auto"
               >
                 <span>Book a Free Demo</span>
                 <ArrowRight size={17} className="shrink-0" />
@@ -122,7 +122,7 @@ export default function CrmHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLi
               <button
                 type="button"
                 onClick={onOpenBrochureModal}
-                className="crm-secondary-btn-white w-full sm:w-auto hover:-translate-y-0.5 transition-all duration-200"
+                className="btn-brand-secondary w-full sm:w-auto"
               >
                 <FileText size={17} className="text-[#FF6B12] shrink-0" />
                 <span>Download Brochure</span>

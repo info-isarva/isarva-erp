@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 import { useSyncedFaqHeights } from '../../hooks/useSyncedFaqHeights';
 
 export default function PosFaq({ onOpenDemoModal }) {
@@ -88,8 +88,8 @@ export default function PosFaq({ onOpenDemoModal }) {
                   <div
                     key={idx}
                     className={`bg-white rounded-2xl border transition-all duration-300 overflow-hidden ${isOpen
-                        ? 'card-shadow-emerald border-[#007a55] ring-1 ring-[#007a55]/20'
-                        : 'border-emerald-200/80 shadow-[0_6px_20px_rgba(0,122,85,0.09)] hover:border-emerald-300 hover:shadow-[0_10px_28px_rgba(0,122,85,0.16)]'
+                      ? 'card-shadow-emerald border-[#007a55] ring-1 ring-[#007a55]/20'
+                      : 'border-emerald-200/80 shadow-[0_6px_20px_rgba(0,122,85,0.09)] hover:border-emerald-300 hover:shadow-[0_10px_28px_rgba(0,122,85,0.16)]'
                       }`}
                   >
                     <button
@@ -134,12 +134,10 @@ export default function PosFaq({ onOpenDemoModal }) {
           <button
             type="button"
             onClick={onOpenDemoModal}
-            className="btn-brand-primary max-w-full text-xs sm:text-sm md:text-base px-4 sm:px-6 py-3 h-auto whitespace-normal leading-snug"
+            className="btn-brand-primary"
           >
             <span>Still have questions? Book a live demo</span>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 9" className="h-2.5 w-4 shrink-0">
-              <path fill="currentColor" fillRule="evenodd" d="m12.495 0 4.495 4.495-4.495 4.495-.99-.99 2.805-2.805H0v-1.4h14.31L11.505.99z" clipRule="evenodd" />
-            </svg>
+            <ArrowRight size={17} className="shrink-0" />
           </button>
         </div>
 

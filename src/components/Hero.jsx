@@ -445,8 +445,8 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
                   }}
                   onClick={() => handleTabClick(index)}
                   className={`group shrink-0 relative flex items-center gap-2 sm:gap-2.5 px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap cursor-pointer transition-all duration-300 ${isActive
-                      ? 'bg-white text-slate-900 shadow-md shadow-slate-900/10 scale-[1.02] border'
-                      : 'bg-white/60 hover:bg-white text-slate-600 hover:text-slate-900 border border-slate-200/60'
+                    ? 'bg-white text-slate-900 shadow-md shadow-slate-900/10 scale-[1.02] border'
+                    : 'bg-white/60 hover:bg-white text-slate-600 hover:text-slate-900 border border-slate-200/60'
                     }`}
                   style={{
                     borderColor: isActive ? slide.themeColor : undefined
@@ -485,8 +485,8 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
                 <div
                   key={slide.id}
                   className={`w-full flex flex-col items-center lg:items-start text-center lg:text-left space-y-5 sm:space-y-6 hero-slide-transition ${isActive
-                      ? 'opacity-100 translate-y-0 relative z-10 pointer-events-auto'
-                      : 'opacity-0 translate-y-6 absolute top-0 left-0 right-0 z-0 pointer-events-none'
+                    ? 'opacity-100 translate-y-0 relative z-10 pointer-events-auto'
+                    : 'opacity-0 translate-y-6 absolute top-0 left-0 right-0 z-0 pointer-events-none'
                     }`}
                 >
                   {/* Category Eyebrow Tag */}
@@ -558,11 +558,7 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
                     ) : slide.id === 'pos' || slide.id === 'restaurant-pos' ? (
                       <Link
                         href="/restaurant-pos"
-                        className="btn-shimmer border border-transparent border-t-white/40 w-full sm:w-auto px-8 py-3.5 rounded-full text-white font-bold text-base shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2.5"
-                        style={{
-                          backgroundColor: slide.themeColor,
-                          boxShadow: `0 10px 25px -5px ${slide.themeColor}40`
-                        }}
+                        className="btn-brand-primary w-full sm:w-auto"
                       >
                         <span>{slide.primaryCtaText}</span>
                         <ArrowRight size={18} />
@@ -591,6 +587,14 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
                         <span>{slide.primaryCtaText}</span>
                         <ArrowRight size={18} />
                       </Link>
+                    ) : slide.id === 'overview' ? (
+                      <button
+                        onClick={() => onOpenModal(slide.modalType, slide.productName)}
+                        className="btn-brand-primary w-full sm:w-auto"
+                      >
+                        <span>{slide.primaryCtaText}</span>
+                        <ArrowRight size={18} />
+                      </button>
                     ) : (
                       <button
                         onClick={() => onOpenModal(slide.modalType, slide.productName)}
@@ -607,7 +611,7 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
 
                     <button
                       onClick={() => onOpenModal('demo', slide.productName)}
-                      className="btn-brand-secondary w-full sm:w-auto px-7 py-3.5 text-base font-bold group"
+                      className="btn-brand-secondary w-full sm:w-auto group"
                     >
                       <span className="w-6 h-6 rounded-full bg-[#FF6B12] text-white flex items-center justify-center text-xs pl-0.5 shrink-0 shadow-2xs group-hover:bg-[#ea580c] transition-colors">
                         ▶
@@ -672,8 +676,8 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
                     <div
                       key={slide.id}
                       className={`w-full h-full hero-slide-transition ${isActive
-                          ? 'opacity-100 translate-y-0 scale-100 relative z-10 pointer-events-auto'
-                          : 'opacity-0 translate-y-5 scale-95 absolute inset-0 z-0 pointer-events-none'
+                        ? 'opacity-100 translate-y-0 scale-100 relative z-10 pointer-events-auto'
+                        : 'opacity-0 translate-y-5 scale-95 absolute inset-0 z-0 pointer-events-none'
                         }`}
                     >
                       {/* Slide Image */}
@@ -784,8 +788,8 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
                     }}
                     aria-label={`Go to slide ${idx + 1}`}
                     className={`h-2 rounded-full transition-all duration-300 ${idx === activeSlideIndex
-                        ? 'w-7 shadow-xs'
-                        : 'w-2 bg-slate-300 hover:bg-slate-400'
+                      ? 'w-7 shadow-xs'
+                      : 'w-2 bg-slate-300 hover:bg-slate-400'
                       }`}
                     style={{
                       backgroundColor: idx === activeSlideIndex ? currentSlide.themeColor : undefined

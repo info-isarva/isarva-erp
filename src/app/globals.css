@@ -2284,12 +2284,16 @@
 }
 
 .section-ecosystem .card-ecosystem {
+  opacity: 1 !important;
+  visibility: visible !important;
   box-shadow: 0 12px 32px -4px rgba(0, 122, 85, 0.22), 0 4px 14px -2px rgba(0, 122, 85, 0.12);
   border-color: rgba(0, 122, 85, 0.25);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .section-ecosystem .card-ecosystem:hover {
+  opacity: 1 !important;
+  visibility: visible !important;
   box-shadow: 0 24px 50px -4px rgba(0, 122, 85, 0.35), 0 8px 20px -2px rgba(0, 122, 85, 0.18);
   border-color: rgba(0, 122, 85, 0.70);
 }

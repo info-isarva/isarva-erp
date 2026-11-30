@@ -65,20 +65,20 @@ export default function WhyUsHero({ onOpenModal }) {
             </p>
 
             {/* Action CTAs */}
-            <div data-aos="fade-up" data-aos-delay="300" data-aos-duration="700" className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4 w-full sm:w-auto">
+            <div data-aos="fade-up" data-aos-delay="300" data-aos-duration="700" className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 sm:gap-4 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => onOpenModal?.('demo', 'Why Choose ISARVA')}
-                className="btn-brand-primary text-sm sm:text-base px-4 sm:px-7 py-3 sm:py-3.5 w-full sm:w-auto"
+                className="btn-brand-primary w-full sm:w-auto"
               >
                 <span>Book a 1-on-1 Consultation</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight size={17} className="shrink-0" />
               </button>
 
               <button
                 type="button"
                 onClick={scrollToComparison}
-                className="btn-brand-secondary text-sm sm:text-base px-4 sm:px-6 py-3 sm:py-3.5 w-full sm:w-auto"
+                className="btn-brand-secondary w-full sm:w-auto"
               >
                 <span>Compare with Legacy ERPs</span>
               </button>

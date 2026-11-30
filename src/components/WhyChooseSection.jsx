@@ -118,51 +118,55 @@ export default function WhyChooseSection({ whyChoose }) {
                   data-aos="fade-right"
                   data-aos-delay={idx * 100 + 80}
                   data-aos-duration="600"
-                  onMouseEnter={() => setActiveIdx(realIdx)}
-                  onMouseLeave={() => setActiveIdx(null)}
-                  className={`card-ecosystem relative rounded-2xl p-5 xl:p-6 transition-all duration-300 cursor-pointer bg-white border ${isHovered
+                  data-aos-once="true"
+                >
+                  <div
+                    onMouseEnter={() => setActiveIdx(realIdx)}
+                    onMouseLeave={() => setActiveIdx(null)}
+                    className={`card-ecosystem relative rounded-2xl p-5 xl:p-6 transition-all duration-300 cursor-pointer bg-white border ${isHovered
                       ? 'border-[#007a55]/70 shadow-[0_24px_50px_-4px_rgba(0,122,85,0.35),0_8px_20px_-2px_rgba(0,122,85,0.18)] -translate-x-1'
                       : 'border-emerald-600/25 shadow-[0_12px_32px_-4px_rgba(0,122,85,0.22),0_4px_14px_-2px_rgba(0,122,85,0.12)] hover:border-[#007a55]/60 hover:shadow-[0_24px_50px_-4px_rgba(0,122,85,0.35)]'
-                    } group`}
-                >
-                  {/* Connection Indicator Stub towards Center Hub */}
-                  <div
-                    className={`hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 w-3 h-[2px] transition-all duration-300 ${isHovered ? 'bg-[#007a55] shadow-xs' : 'bg-emerald-300/60'
-                      }`}
-                  />
-
-                  {/* Header Row: Icon + Node Badge */}
-                  <div className="flex items-center justify-between mb-3.5">
+                      } group`}
+                  >
+                    {/* Connection Indicator Stub towards Center Hub */}
                     <div
-                      className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 ${isHovered
+                      className={`hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 w-3 h-[2px] transition-all duration-300 ${isHovered ? 'bg-[#007a55] shadow-xs' : 'bg-emerald-300/60'
+                        }`}
+                    />
+
+                    {/* Header Row: Icon + Node Badge */}
+                    <div className="flex items-center justify-between mb-3.5">
+                      <div
+                        className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 ${isHovered
                           ? 'bg-[#007a55] text-white scale-105 shadow-md shadow-emerald-500/25'
                           : 'bg-[#dcf5e9] text-[#007a55] group-hover:bg-[#007a55] group-hover:text-white'
-                        }`}
-                    >
-                      {getIcon(item.iconName)}
+                          }`}
+                      >
+                        {getIcon(item.iconName)}
+                      </div>
+                      <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-800">
+                        0{realIdx + 1}
+                      </span>
                     </div>
-                    <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-800">
-                      0{realIdx + 1}
-                    </span>
-                  </div>
 
-                  {/* Semantic Heading & Paragraph */}
-                  <h3 className="mb-2">
-                    <span>{item.title}</span>
-                  </h3>
-                  <p>
-                    {item.description}
-                  </p>
+                    {/* Semantic Heading & Paragraph */}
+                    <h3 className="mb-2">
+                      <span>{item.title}</span>
+                    </h3>
+                    <p>
+                      {item.description}
+                    </p>
 
-                  {/* Micro Synced Status Footer */}
-                  <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="inline-flex items-center gap-1.5 text-emerald-700 font-mono font-medium">
-                      <span className={`w-1.5 h-1.5 rounded-full ${isHovered ? 'bg-emerald-500 animate-ping' : 'bg-emerald-500'}`} />
-                      Live Sync
-                    </span>
-                    <span className="text-slate-400 font-mono text-xs">
-                      Zero Duplication
-                    </span>
+                    {/* Micro Synced Status Footer */}
+                    <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                      <span className="inline-flex items-center gap-1.5 text-emerald-700 font-mono font-medium">
+                        <span className={`w-1.5 h-1.5 rounded-full ${isHovered ? 'bg-emerald-500 animate-ping' : 'bg-emerald-500'}`} />
+                        Live Sync
+                      </span>
+                      <span className="text-slate-400 font-mono text-xs">
+                        Zero Duplication
+                      </span>
+                    </div>
                   </div>
                 </div>
               );
@@ -170,7 +174,7 @@ export default function WhyChooseSection({ whyChoose }) {
           </div>
 
           {/* CENTER COLUMN: Central ISARVA Core Engine Hub */}
-          <div data-aos="zoom-in" data-aos-delay="150" data-aos-duration="700" className="lg:col-span-4 flex flex-col items-center justify-center relative py-6 z-10">
+          <div data-aos="zoom-in" data-aos-delay="150" data-aos-duration="700" data-aos-once="true" className="lg:col-span-4 flex flex-col items-center justify-center relative py-6 z-10">
             {/* Concentric Animated Pulse Wave Rings */}
             <div className="absolute w-[360px] xl:w-[420px] aspect-square rounded-full border border-emerald-400/30 pointer-events-none animate-ecosystem-pulse-1" />
             <div className="absolute w-[360px] xl:w-[420px] aspect-square rounded-full border border-teal-400/25 pointer-events-none animate-ecosystem-pulse-2" />
@@ -194,8 +198,8 @@ export default function WhyChooseSection({ whyChoose }) {
             {/* Central Brand Core with ISARVA Emblem */}
             <div
               className={`relative w-44 xl:w-52 aspect-square rounded-3xl bg-gradient-to-br from-[#007a55] via-[#006949] to-[#034d36] text-white border-2 ${activeIdx !== null
-                  ? 'border-emerald-300 shadow-[0_12px_45px_rgba(0,122,85,0.35)] scale-105'
-                  : 'border-emerald-400/50 shadow-[0_10px_35px_rgba(0,122,85,0.22)]'
+                ? 'border-emerald-300 shadow-[0_12px_45px_rgba(0,122,85,0.35)] scale-105'
+                : 'border-emerald-400/50 shadow-[0_10px_35px_rgba(0,122,85,0.22)]'
                 } flex flex-col items-center justify-center p-5 text-center transition-all duration-300 group select-none`}
             >
               {/* ISARVA Brand Emblem */}
@@ -239,51 +243,55 @@ export default function WhyChooseSection({ whyChoose }) {
                   data-aos="fade-left"
                   data-aos-delay={idx * 100 + 80}
                   data-aos-duration="600"
-                  onMouseEnter={() => setActiveIdx(realIdx)}
-                  onMouseLeave={() => setActiveIdx(null)}
-                  className={`card-ecosystem relative rounded-2xl p-5 xl:p-6 transition-all duration-300 cursor-pointer bg-white border ${isHovered
+                  data-aos-once="true"
+                >
+                  <div
+                    onMouseEnter={() => setActiveIdx(realIdx)}
+                    onMouseLeave={() => setActiveIdx(null)}
+                    className={`card-ecosystem relative rounded-2xl p-5 xl:p-6 transition-all duration-300 cursor-pointer bg-white border ${isHovered
                       ? 'border-[#007a55]/70 shadow-[0_24px_50px_-4px_rgba(0,122,85,0.35),0_8px_20px_-2px_rgba(0,122,85,0.18)] translate-x-1'
                       : 'border-emerald-600/25 shadow-[0_12px_32px_-4px_rgba(0,122,85,0.22),0_4px_14px_-2px_rgba(0,122,85,0.12)] hover:border-[#007a55]/60 hover:shadow-[0_24px_50px_-4px_rgba(0,122,85,0.35)]'
-                    } group`}
-                >
-                  {/* Connection Indicator Stub towards Center Hub */}
-                  <div
-                    className={`hidden lg:block absolute -left-3 top-1/2 -translate-y-1/2 w-3 h-[2px] transition-all duration-300 ${isHovered ? 'bg-[#007a55] shadow-xs' : 'bg-emerald-300/60'
-                      }`}
-                  />
-
-                  {/* Header Row: Icon + Node Badge */}
-                  <div className="flex items-center justify-between mb-3.5">
+                      } group`}
+                  >
+                    {/* Connection Indicator Stub towards Center Hub */}
                     <div
-                      className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 ${isHovered
+                      className={`hidden lg:block absolute -left-3 top-1/2 -translate-y-1/2 w-3 h-[2px] transition-all duration-300 ${isHovered ? 'bg-[#007a55] shadow-xs' : 'bg-emerald-300/60'
+                        }`}
+                    />
+
+                    {/* Header Row: Icon + Node Badge */}
+                    <div className="flex items-center justify-between mb-3.5">
+                      <div
+                        className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 ${isHovered
                           ? 'bg-[#007a55] text-white scale-105 shadow-md shadow-emerald-500/25'
                           : 'bg-[#dcf5e9] text-[#007a55] group-hover:bg-[#007a55] group-hover:text-white'
-                        }`}
-                    >
-                      {getIcon(item.iconName)}
+                          }`}
+                      >
+                        {getIcon(item.iconName)}
+                      </div>
+                      <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-800">
+                        0{realIdx + 1}
+                      </span>
                     </div>
-                    <span className="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-800">
-                      0{realIdx + 1}
-                    </span>
-                  </div>
 
-                  {/* Semantic Heading & Paragraph */}
-                  <h3 className="mb-2">
-                    <span>{item.title}</span>
-                  </h3>
-                  <p>
-                    {item.description}
-                  </p>
+                    {/* Semantic Heading & Paragraph */}
+                    <h3 className="mb-2">
+                      <span>{item.title}</span>
+                    </h3>
+                    <p>
+                      {item.description}
+                    </p>
 
-                  {/* Micro Synced Status Footer */}
-                  <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="inline-flex items-center gap-1.5 text-emerald-700 font-mono font-medium">
-                      <span className={`w-1.5 h-1.5 rounded-full ${isHovered ? 'bg-emerald-500 animate-ping' : 'bg-emerald-500'}`} />
-                      Live Sync
-                    </span>
-                    <span className="text-slate-400 font-mono text-xs">
-                      100% Real-Time
-                    </span>
+                    {/* Micro Synced Status Footer */}
+                    <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                      <span className="inline-flex items-center gap-1.5 text-emerald-700 font-mono font-medium">
+                        <span className={`w-1.5 h-1.5 rounded-full ${isHovered ? 'bg-emerald-500 animate-ping' : 'bg-emerald-500'}`} />
+                        Live Sync
+                      </span>
+                      <span className="text-slate-400 font-mono text-xs">
+                        100% Real-Time
+                      </span>
+                    </div>
                   </div>
                 </div>
               );

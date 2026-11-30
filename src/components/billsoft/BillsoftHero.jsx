@@ -82,7 +82,7 @@ export default function BillsoftHero({ onOpenDemoModal, onOpenBrochureModal, onO
               <button
                 type="button"
                 onClick={onOpenBrochureModal}
-                className="billsoft-secondary-btn-white w-full sm:w-auto"
+                className="btn-brand-secondary w-full sm:w-auto"
               >
                 <FileText size={17} className="text-[#FF6B12] shrink-0" />
                 <span>Download Brochure</span>

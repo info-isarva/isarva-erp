@@ -122,7 +122,7 @@ export default function HrmsHero({ onOpenDemoModal, onOpenBrochureModal, onOpenL
               <button
                 type="button"
                 onClick={onOpenBrochureModal}
-                className="hrms-secondary-btn-white w-full sm:w-auto hover:-translate-y-0.5 transition-all duration-200"
+                className="btn-brand-secondary w-full sm:w-auto"
               >
                 <FileText size={17} className="text-[#FF6B12] shrink-0" />
                 <span>Download Brochure</span>
