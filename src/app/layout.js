@@ -52,6 +52,8 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'ISARVA ERP | Complete Business Management Platform',
     description: 'All-in-One ERP Platform featuring Restaurant POS, Accounting (BillSoft), HRMS, and CRM with Indian GST and e-Invoicing compliance.',
+    creator: '@isarva',
+    site: '@isarva',
     images: ['/isarva-og.jpg'],
   },
 };

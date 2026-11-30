@@ -108,7 +108,7 @@ const CONTACT_JSON_LD = {
       ],
       sameAs: [
         'https://linkedin.com/company/isarva',
-        'https://twitter.com/isarvait',
+        'https://x.com/isarva',
         'https://facebook.com/isarvait',
         'https://instagram.com/isarvait',
         'https://youtube.com/@isarvait',
