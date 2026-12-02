@@ -31,3 +31,6 @@ Thumbs.db
 
 # External guides
 deployment_and_implementation_guide.md
+
+# Claude Code (personal settings only; skills are shared)
+.claude/settings.local.json
