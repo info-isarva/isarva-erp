@@ -55,16 +55,16 @@ export default function PricingComparison({ products, activeProduct, onSelectPro
   };
 
   return (
-    // overflow-x-clip (not hidden) so the phone list's sticky plan header still sticks
-    <section id="compare" className="relative section-padding bg-gradient-to-br from-brand-50/70 via-white to-emerald-50/60 overflow-x-clip">
-      {/* Decorative mint shapes */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <section id="compare" className="relative section-padding">
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-brand-50/70 via-white to-emerald-50/60" aria-hidden="true" />
+      {/* Decorative mint shapes (may spill into neighbouring sections) */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <span className="absolute top-1/4 -left-56 w-96 h-96 rounded-full bg-gradient-to-br from-brand-100/80 to-transparent" />
         <span className="absolute -top-40 -right-32 w-96 h-96 rounded-full bg-gradient-to-bl from-brand-200/70 via-brand-100/40 to-transparent" />
         <span className="absolute -bottom-48 left-1/4 w-96 h-96 rounded-full bg-gradient-to-t from-brand-100/60 to-transparent" />
       </div>
 
-      <div className="site-container relative">
+      <div className="site-container relative z-10">
         {/* Split: intro + product switcher left (centered below lg), full comparison table right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-10 xl:gap-x-12 gap-y-8 items-start">
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left lg:col-span-4 min-w-0" data-aos="fade-up">

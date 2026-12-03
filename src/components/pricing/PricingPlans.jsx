@@ -173,7 +173,8 @@ export default function PricingPlans({ products, countryCode, billing, onBilling
   ];
 
   return (
-    <section id="plans" className="relative section-padding bg-gradient-to-b from-white via-emerald-50/50 to-brand-50/40 overflow-clip">
+    <section id="plans" className="relative section-padding">
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-white via-emerald-50/50 to-brand-50/40" aria-hidden="true" />
       {/* Decorative corners: mint waves + dot grids */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <span className="absolute top-1/4 -left-48 w-96 h-96 rounded-full bg-gradient-to-br from-brand-100/80 to-transparent" />
@@ -191,7 +192,7 @@ export default function PricingPlans({ products, countryCode, billing, onBilling
         </span>
       </div>
 
-      <div className="site-container relative">
+      <div className="site-container relative z-10">
         <div className="section-header" data-aos="fade-up">
           <span className="inline-flex items-center gap-3">
             <span className="w-6 h-px bg-brand-500" aria-hidden="true" />

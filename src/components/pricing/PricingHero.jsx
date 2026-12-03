@@ -37,7 +37,8 @@ export default function PricingHero({ countryCode, onSelectCountry, onOpenModal 
   const taxNote = (PRICING_CURRENCY[countryCode] || PRICING_CURRENCY.IN).taxNote;
 
   return (
-    <section className="relative pt-12 pb-10 lg:pt-16 lg:pb-14 bg-white overflow-clip">
+    <section className="relative pt-12 pb-10 lg:pt-16 lg:pb-14">
+      <div className="absolute inset-0 -z-10 bg-white" aria-hidden="true" />
       {/* Soft mint circles in the corners (decorative) */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <span className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-brand-50" />
@@ -46,7 +47,7 @@ export default function PricingHero({ countryCode, onSelectCountry, onOpenModal 
         <span className="absolute -bottom-36 -right-20 w-72 h-72 rounded-full bg-brand-50" />
       </div>
 
-      <div className="site-container relative">
+      <div className="site-container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           {/* LEFT: copy + CTAs (centered below lg, left-aligned from lg) */}
           <div className="relative z-10 flex flex-col items-center text-center lg:items-start lg:text-left lg:col-span-5 min-w-0" data-aos="fade-up">

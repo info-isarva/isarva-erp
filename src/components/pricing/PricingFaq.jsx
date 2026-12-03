@@ -78,7 +78,8 @@ export default function PricingFaq({ faqs, onOpenModal }) {
   };
 
   return (
-    <section id="faqs" className="relative section-padding bg-slate-50 overflow-clip scroll-mt-20">
+    <section id="faqs" className="relative section-padding scroll-mt-20">
+      <div className="absolute inset-0 -z-10 bg-slate-50" aria-hidden="true" />
       <script
         type="application/ld+json"
         // Static site content; "<" escaped so the JSON can never close the script tag
@@ -87,8 +88,6 @@ export default function PricingFaq({ faqs, onOpenModal }) {
 
       {/* Decorative corners: mint blobs + dot grid */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <span className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-gradient-to-br from-brand-200/70 to-brand-50/0" />
-        <span className="absolute -top-24 -left-56 w-96 h-64 rounded-full bg-brand-100/60 rotate-45" />
         <span className="absolute -bottom-32 -right-24 w-96 h-72 rounded-full bg-gradient-to-tl from-brand-300/70 to-brand-100/0 -rotate-45" />
         <span className="absolute -bottom-40 -right-40 w-80 h-80 rounded-full bg-gradient-to-tl from-brand-600 via-brand-400/80 to-brand-200/0" />
         <span className="hidden lg:grid absolute top-12 right-12 grid-cols-6 gap-4">
@@ -98,7 +97,7 @@ export default function PricingFaq({ faqs, onOpenModal }) {
         </span>
       </div>
 
-      <div className="relative site-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-x-14 lg:gap-y-8 items-start">
+      <div className="relative z-10 site-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-x-14 lg:gap-y-8 items-start">
         {/* LEFT: intro + illustration (centered below lg) */}
         <div className="order-1 lg:order-none lg:col-start-1 lg:row-start-1 flex flex-col items-center text-center lg:items-start lg:text-left lg:col-span-5 min-w-0" data-aos="fade-up">
           <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-100">

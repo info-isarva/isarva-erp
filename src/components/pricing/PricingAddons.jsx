@@ -26,17 +26,18 @@ function DotGrid({ className }) {
 
 export default function PricingAddons({ onOpenModal }) {
   return (
-    <section className="relative section-padding bg-white overflow-clip">
+    <section className="relative section-padding">
+      <div className="absolute inset-0 -z-10 bg-white" aria-hidden="true" />
       {/* Decorative mint corners + dot grids */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         <span className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-gradient-to-br from-brand-100/80 to-transparent" />
-        <span className="absolute -bottom-40 -left-24 w-96 h-72 rounded-full bg-gradient-to-tr from-brand-200/70 to-transparent" />
-        <span className="absolute -bottom-40 -right-24 w-96 h-72 rounded-full bg-gradient-to-tl from-brand-200/70 to-transparent" />
+        <span className="absolute -bottom-24 -left-28 w-72 h-72 rounded-full bg-brand-50" />
+        <span className="absolute -bottom-24 -right-28 w-72 h-72 rounded-full bg-brand-50" />
         <DotGrid className="hidden lg:grid absolute top-14 right-14" />
         <DotGrid className="hidden lg:grid absolute bottom-14 left-36" />
       </div>
 
-      <div className="site-container relative">
+      <div className="site-container relative z-10">
         <div className="section-header" data-aos="fade-up">
           <span className="inline-flex items-center gap-4">
             <span className="w-16 sm:w-28 h-px bg-brand-400" aria-hidden="true" />

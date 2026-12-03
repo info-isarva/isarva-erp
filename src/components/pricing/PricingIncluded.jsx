@@ -7,7 +7,7 @@ const ICONS = { Rocket, ShieldCheck, Headphones, RefreshCw, Lock, Smartphone };
 export default function PricingIncluded() {
   return (
     <section className="section-padding bg-white">
-      <div className="site-container">
+      <div className="site-container relative z-10">
         <div className="section-header" data-aos="fade-up">
           <span className="section-eyebrow">In every plan</span>
           <h2>Included at no extra cost</h2>

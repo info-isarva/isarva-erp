@@ -94,7 +94,8 @@ export default function PricingPageContent({ initialCountry = 'IN' }) {
         onOpenModal={handleOpenModal}
       />
 
-      <main>
+      {/* isolate keeps the section backgrounds (-z-10) inside main; overflow-clip trims bubbles only at the page's outer edges */}
+      <main className="relative isolate overflow-clip">
         <PricingHero
           countryCode={countryCode}
           onOpenModal={handleOpenModal}
