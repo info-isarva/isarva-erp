@@ -199,7 +199,7 @@ export default function PricingPlans({ products, countryCode, billing, onBilling
             <span className="w-6 h-px bg-brand-500" aria-hidden="true" />
           </span>
           <h2>
-            Find the right plan for
+            Find the right plan for{' '}
             <br className="hidden sm:block" />
             <span className="relative inline-block text-gradient-brand">
               your business
