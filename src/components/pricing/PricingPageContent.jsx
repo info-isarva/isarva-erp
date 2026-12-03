@@ -5,10 +5,9 @@ import 'aos/dist/aos.css';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import LeadModal from '../LeadModal';
-import FaqSection from '../FaqSection';
+import PricingFaq from './PricingFaq';
 import PricingHero from './PricingHero';
 import PricingPlans from './PricingPlans';
-import PricingSuite from './PricingSuite';
 import PricingComparison from './PricingComparison';
 import PricingIncluded from './PricingIncluded';
 import PricingAddons from './PricingAddons';
@@ -98,23 +97,25 @@ export default function PricingPageContent({ initialCountry = 'IN' }) {
       <main>
         <PricingHero
           countryCode={countryCode}
-          billing={billing}
-          onBillingChange={setBilling}
+          onOpenModal={handleOpenModal}
           onSelectCountry={handleCountryChange}
         />
         <PricingPlans
           products={PRICING_PRODUCTS}
-          activeProduct={activeProduct}
-          onSelectProduct={setActiveProductId}
           countryCode={countryCode}
           billing={billing}
+          onBillingChange={setBilling}
           onOpenModal={handleOpenModal}
         />
-        <PricingSuite countryCode={countryCode} billing={billing} onOpenModal={handleOpenModal} />
-        <PricingComparison activeProduct={activeProduct} onOpenModal={handleOpenModal} />
+        <PricingComparison
+          products={PRICING_PRODUCTS}
+          activeProduct={activeProduct}
+          onSelectProduct={setActiveProductId}
+          onOpenModal={handleOpenModal}
+        />
         <PricingIncluded />
         <PricingAddons onOpenModal={handleOpenModal} />
-        <FaqSection faqs={PRICING_FAQS} />
+        <PricingFaq faqs={PRICING_FAQS} onOpenModal={handleOpenModal} />
       </main>
 
       <Footer

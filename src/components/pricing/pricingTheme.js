@@ -12,6 +12,10 @@ export const MODULE_THEME = {
     card: 'card-shadow-emerald border-emerald-200/80',
     btn: 'btn-pos',
     text: 'text-pos',
+    bar: 'bg-pos',
+    rowActive: 'border-pos/70 bg-pos-light/60',
+    ring: 'ring-2 ring-pos/50',
+    radio: 'border-pos bg-pos text-white',
     chip: 'bg-pos-light text-pos',
     head: 'bg-pos-light text-pos-dark',
     glow: 'bg-gradient-to-b from-pos via-pos/40 to-pos-light',
@@ -27,6 +31,10 @@ export const MODULE_THEME = {
     card: 'card-shadow-blue border-blue-200/80',
     btn: 'btn-billsoft',
     text: 'text-billsoft',
+    bar: 'bg-billsoft',
+    rowActive: 'border-billsoft/70 bg-billsoft-light/60',
+    ring: 'ring-2 ring-billsoft/50',
+    radio: 'border-billsoft bg-billsoft text-white',
     chip: 'bg-billsoft-light text-billsoft',
     head: 'bg-billsoft-light text-billsoft-dark',
     glow: 'bg-gradient-to-b from-billsoft via-billsoft/40 to-billsoft-light',
@@ -42,6 +50,10 @@ export const MODULE_THEME = {
     card: 'card-shadow-purple border-violet-200/80',
     btn: 'btn-hrms',
     text: 'text-hrms',
+    bar: 'bg-hrms',
+    rowActive: 'border-hrms/70 bg-hrms-light/60',
+    ring: 'ring-2 ring-hrms/50',
+    radio: 'border-hrms bg-hrms text-white',
     chip: 'bg-hrms-light text-hrms',
     head: 'bg-hrms-light text-hrms-dark',
     glow: 'bg-gradient-to-b from-hrms via-hrms/40 to-hrms-light',
@@ -57,6 +69,10 @@ export const MODULE_THEME = {
     card: 'card-shadow-orange border-orange-200/80',
     btn: 'btn-crm',
     text: 'text-crm',
+    bar: 'bg-crm',
+    rowActive: 'border-crm/70 bg-crm-light/60',
+    ring: 'ring-2 ring-crm/50',
+    radio: 'border-crm bg-crm text-white',
     chip: 'bg-crm-light text-crm',
     head: 'bg-crm-light text-crm-dark',
     glow: 'bg-gradient-to-b from-crm via-crm/40 to-crm-light',
@@ -65,18 +81,22 @@ export const MODULE_THEME = {
   }
 };
 
-// Returns { amount, suffix } for display, or null when the price is not set yet.
+// Returns { amount, symbol, value, suffix, was } for display, or null when the price is not set yet.
+// `was` = the monthly price struck through when yearly billing is cheaper.
 export function getDisplayPrice(price, countryCode, billing) {
   const p = price?.[countryCode];
   if (!p) return null;
   const { symbol, locale } = PRICING_CURRENCY[countryCode] || PRICING_CURRENCY.IN;
-  const fmt = (n) => `${symbol}${Math.round(n).toLocaleString(locale)}`;
+  const num = (n) => Math.round(n).toLocaleString(locale);
 
   if (billing === 'yearly' && typeof p.yearly === 'number') {
-    return { amount: fmt(p.yearly / 12), suffix: '/month, billed yearly' };
+    const value = num(p.yearly / 12);
+    const was = typeof p.monthly === 'number' && p.monthly > p.yearly / 12 ? `${symbol}${num(p.monthly)}` : null;
+    return { amount: `${symbol}${value}`, symbol, value, suffix: '/month, billed yearly', was };
   }
   if (typeof p.monthly === 'number') {
-    return { amount: fmt(p.monthly), suffix: '/month' };
+    const value = num(p.monthly);
+    return { amount: `${symbol}${value}`, symbol, value, suffix: '/month', was: null };
   }
   return null;
 }

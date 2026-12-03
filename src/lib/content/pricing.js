@@ -19,6 +19,10 @@ export const PRICING_PRODUCTS = [
     lead: 'Restaurant POS',
     href: '/restaurant-pos',
     tagline: 'Billing, KDS, online orders and recipe stock for restaurants, cafes and QSR chains.',
+    // Pricing card (one card per product)
+    subtitle: 'Run your restaurant with ease',
+    price: emptyPrice(),
+    features: ['Fast billing & POS', 'Kitchen display (KDS)', 'Menu & recipe stock', 'Sales reports & analytics'],
     tiers: [
       {
         id: 'starter',
@@ -67,6 +71,9 @@ export const PRICING_PRODUCTS = [
     lead: 'BillSoft Accounting',
     href: '/billsoft',
     tagline: 'GST & VAT accounting, e-invoicing and multi-branch books in one place.',
+    subtitle: 'Smart accounting for your business',
+    price: emptyPrice(),
+    features: ['GST & ZATCA e-invoicing', 'Financial reports', 'Invoicing & billing', 'Multi-branch books'],
     tiers: [
       {
         id: 'starter',
@@ -114,7 +121,11 @@ export const PRICING_PRODUCTS = [
     name: 'HRMS & Payroll',
     lead: 'HRMS',
     href: '/hrms',
+    popular: true, // "Most popular" badge on the /pricing plan cards
     tagline: 'Attendance, payroll and statutory compliance from hire to retire.',
+    subtitle: 'Manage your team with confidence',
+    price: emptyPrice(),
+    features: ['Employee management', 'Payroll processing', 'Attendance & leave', 'Statutory compliance'],
     tiers: [
       {
         id: 'starter',
@@ -162,6 +173,9 @@ export const PRICING_PRODUCTS = [
     lead: 'CRM',
     href: '/crm',
     tagline: 'Leads, pipeline, quotes and follow-ups in one connected record.',
+    subtitle: 'Build stronger customer relationships',
+    price: emptyPrice(),
+    features: ['Lead management', 'Sales pipeline', 'Quotes & follow-ups', 'Business analytics'],
     tiers: [
       {
         id: 'starter',
@@ -207,6 +221,9 @@ export const PRICING_PRODUCTS = [
 
 export const SUITE_BUNDLE = {
   name: 'ISARVA Full Suite',
+  subtitle: 'Everything in one platform',
+  // Card bullets (shorter than `points`)
+  features: ['All four products included', 'One shared dashboard', 'Priority onboarding', 'Dedicated account manager'],
   tagline: 'POS, BillSoft, HRMS and CRM on one shared ledger — one subscription, one login, one support team.',
   price: emptyPrice(),
   points: [
