@@ -169,7 +169,9 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
           <Link href="/" className="flex items-center group shrink-0">
             <img
               src="/images/isarva-logo.png"
-              alt="ISARVA Logo"
+              alt="ISARVA ERP home"
+              width={600}
+              height={240}
               className="h-10 sm:h-12 lg:h-11 xl:h-14 w-auto object-contain group-hover:scale-105 transition-transform"
             />
           </Link>

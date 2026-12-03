@@ -323,7 +323,10 @@ export default function Footer({
             <Link href="/" className="inline-block">
               <img
                 src="/images/isarva-logo.png"
-                alt="ISARVA Logo"
+                alt="ISARVA ERP home"
+                width={600}
+                height={240}
+                loading="lazy"
                 className="h-11 sm:h-12 w-auto object-contain mx-auto lg:mx-0"
               />
             </Link>
@@ -388,9 +391,9 @@ export default function Footer({
 
           {/* Column 2: ERP Solutions (2 cols) */}
           <div className="lg:col-span-2 space-y-3 text-center lg:text-left">
-            <h4>
+            <h3>
               Solutions
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-500 font-medium">
               <li><Link href="/solutions" className="hover:text-[#007a55] transition-colors">All ERP Solutions</Link></li>
               <li><Link href="/erp-features" className="hover:text-[#007a55] transition-colors">ERP Platform Features</Link></li>
@@ -403,9 +406,9 @@ export default function Footer({
 
           {/* Column 3: Company & Regions (2 cols) */}
           <div className="lg:col-span-2 space-y-3 text-center lg:text-left">
-            <h4>
+            <h3>
               Company
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-500 font-medium">
               <li><Link href="/" className="hover:text-[#007a55] transition-colors">Home</Link></li>
               <li><Link href="/about" className="hover:text-[#007a55] transition-colors">About Us</Link></li>
@@ -417,9 +420,9 @@ export default function Footer({
 
           {/* Column 4: Connect & Legal (3 cols) */}
           <div className="lg:col-span-3 space-y-3 text-center lg:text-left">
-            <h4>
+            <h3>
               Connect &amp; Legal
-            </h4>
+            </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-500 font-medium">
               <li>
                 <button

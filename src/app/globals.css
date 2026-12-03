@@ -185,6 +185,20 @@
     letter-spacing: -0.01em;
   }
 
+  /* Footer column titles are <h3> (correct heading order for a11y) but keep the h4 look */
+  footer h3 {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  @media (min-width: 640px) {
+    footer h3 {
+      font-size: 1rem;
+    }
+  }
+
   h6 {
     font-size: 0.75rem;
     /* 12px */
@@ -437,7 +451,7 @@
   justify-content: center;
   gap: 0.5rem;
   background-color: #ffffff;
-  color: #FF6B12;
+  color: #c2410c; /* orange-700: 5.2:1 on white (AA); border stays brand orange */
   font-weight: 700;
   font-size: 0.925rem;
   line-height: 1.35;
@@ -932,7 +946,7 @@
   justify-content: center;
   gap: 0.5rem;
   background: #ffffff;
-  color: #FF6B12;
+  color: #c2410c; /* orange-700: 5.2:1 on white (AA); border stays brand orange */
   font-weight: 700;
   font-size: 0.925rem;
   line-height: 1.35;
@@ -1070,7 +1084,7 @@
   justify-content: center;
   gap: 0.5rem;
   background: #ffffff;
-  color: #FF6B12;
+  color: #c2410c; /* orange-700: 5.2:1 on white (AA); border stays brand orange */
   font-weight: 700;
   font-size: 0.925rem;
   line-height: 1.35;
@@ -1208,7 +1222,7 @@
   justify-content: center;
   gap: 0.5rem;
   background: #ffffff;
-  color: #FF6B12;
+  color: #c2410c; /* orange-700: 5.2:1 on white (AA); border stays brand orange */
   font-weight: 700;
   font-size: 0.925rem;
   line-height: 1.35;
@@ -1346,7 +1360,7 @@
   justify-content: center;
   gap: 0.5rem;
   background: #ffffff;
-  color: #FF6B12;
+  color: #c2410c; /* orange-700: 5.2:1 on white (AA); border stays brand orange */
   font-weight: 700;
   font-size: 0.925rem;
   line-height: 1.35;

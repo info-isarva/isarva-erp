@@ -163,7 +163,7 @@ export default function WhyChooseSection({ whyChoose }) {
                         <span className={`w-1.5 h-1.5 rounded-full ${isHovered ? 'bg-emerald-500 animate-ping' : 'bg-emerald-500'}`} />
                         Live Sync
                       </span>
-                      <span className="text-slate-400 font-mono text-xs">
+                      <span className="text-slate-500 font-mono text-xs">
                         Zero Duplication
                       </span>
                     </div>
@@ -288,7 +288,7 @@ export default function WhyChooseSection({ whyChoose }) {
                         <span className={`w-1.5 h-1.5 rounded-full ${isHovered ? 'bg-emerald-500 animate-ping' : 'bg-emerald-500'}`} />
                         Live Sync
                       </span>
-                      <span className="text-slate-400 font-mono text-xs">
+                      <span className="text-slate-500 font-mono text-xs">
                         100% Real-Time
                       </span>
                     </div>
@@ -367,7 +367,7 @@ export default function WhyChooseSection({ whyChoose }) {
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     Synced
                   </span>
-                  <span className="text-slate-400 font-mono text-xs">
+                  <span className="text-slate-500 font-mono text-xs">
                     Real-Time
                   </span>
                 </div>

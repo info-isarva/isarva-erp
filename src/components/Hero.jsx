@@ -319,6 +319,17 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
   const safeActiveIndex = Math.min(activeSlideIndex, Math.max(0, slides.length - 1));
   const currentSlide = slides[safeActiveIndex] || slides[0] || defaultSlides[0];
 
+  // Performance: only fetch slide images once a slide is shown (plus the next one, so it is ready).
+  // Stacked hidden slides are "in the viewport", so loading="lazy" alone would still fetch all of them.
+  const [loadedSlides, setLoadedSlides] = useState(() => new Set([0, 1]));
+  useEffect(() => {
+    setLoadedSlides((prev) => {
+      const next = (safeActiveIndex + 1) % Math.max(1, slides.length);
+      if (prev.has(safeActiveIndex) && prev.has(next)) return prev;
+      return new Set([...prev, safeActiveIndex, next]);
+    });
+  }, [safeActiveIndex, slides.length]);
+
   // Temporary pause auto-rotation when user interacts with tabs or controls
   const pauseAutoSlide = () => {
     setIsPaused(true);
@@ -501,8 +512,8 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
                     </span>
                   </div>
 
-                  {/* Main Headline */}
-                  <div data-aos="fade-up" data-aos-delay="150" data-aos-duration="700">
+                  {/* Main Headline: no AOS (it is the LCP element; AOS would hide it until JS loads) */}
+                  <div>
                     <HeadlineTag className={index === 0 ? undefined : 'as-h1'}>
                       {slide.headlineMain}{' '}
                       <span
@@ -518,8 +529,8 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
                     </HeadlineTag>
                   </div>
 
-                  {/* Subheadline Description */}
-                  <div data-aos="fade-up" data-aos-delay="250" data-aos-duration="700">
+                  {/* Subheadline Description (no AOS, above the fold) */}
+                  <div>
                     <p className="max-w-xl mx-auto lg:mx-0">
                       {slide.subheadline}
                     </p>
@@ -654,11 +665,8 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
           </div>
 
           {/* RIGHT COLUMN: Interactive Slider Carousel with Floating Module Animation */}
+          {/* No AOS here: the hero image would otherwise stay hidden until JS loads and become a late LCP */}
           <div
-            data-aos="fade-left"
-            data-aos-delay="250"
-            data-aos-duration="800"
-            data-aos-easing="ease-out-cubic"
             className="lg:col-span-5 xl:col-span-5 relative flex flex-col items-center justify-center w-full"
           >
 
@@ -683,12 +691,16 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
                         }`}
                     >
                       {/* Slide Image */}
-                      <img
-                        src={slide.image}
-                        alt={slide.imageAlt}
-                        className="w-full h-full object-cover block"
-                        loading={index === 0 ? "eager" : "lazy"}
-                      />
+                      {loadedSlides.has(index) && (
+                        <img
+                          src={slide.image}
+                          alt={slide.imageAlt}
+                          className="w-full h-full object-cover block"
+                          loading={index === 0 ? 'eager' : 'lazy'}
+                          fetchPriority={index === 0 ? 'high' : 'auto'}
+                          decoding="async"
+                        />
+                      )}
 
                       {/* Subtle bottom vignette gradient for depth */}
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 via-transparent to-transparent pointer-events-none" />
