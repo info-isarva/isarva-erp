@@ -34,7 +34,7 @@ Read only the JSX skeleton you need (grep for `<section` and read that range).
 
 ## 3. CSS policy
 - Zero new CSS by default. Compose existing utilities + standard Tailwind tokens.
-- No arbitrary values (`text-[..]`, `py-[..]`, `w-[..]px`, `bg-[#..]`) — use theme tokens (`brand-500`, `crm-primary`, …).
+- No arbitrary values (`text-[..]`, `py-[..]`, `w-[..]px`, `bg-[#..]`) — use theme tokens (`brand-500`, `bg-crm`, `text-billsoft`, …).
 - If a genuinely new reusable pattern is needed: add ONE class in `globals.css` next to its siblings (grep first to avoid duplicates) and say so in the summary.
 
 ## 4. Wire up

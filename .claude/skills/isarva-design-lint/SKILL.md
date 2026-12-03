@@ -24,7 +24,7 @@ echo; echo "Lint done."
 
 ## Reading results
 - Typography hit: strip size/weight/tracking/leading/color from the `<hN>`/`<p>`; keep layout classes (`truncate`, `mb-*`, `max-w-*`, `mx-auto`). Multi-line `className` may escape the single-line regex — fine, the build-time review catches the rest.
-- Arbitrary value: swap for nearest standard token or theme color (`brand-500`, `billsoft-primary`). `max-w-[1560px]` inside `globals.css` is allowed (CSS is not linted).
+- Arbitrary value: swap for nearest standard token or theme color (`brand-500`, `billsoft`, `crm-light`). `max-w-[1560px]` inside `globals.css` is allowed (CSS is not linted).
 - Shadow: replace with matching `.card-shadow-*`. Small non-card UI (dropdowns, tooltips, the navbar) may keep `shadow-sm`/`shadow-lg`; flag only cards/feature grids.
 - `"use client"` + metadata: move metadata to a server `page.jsx` or sibling `layout.js`.
 

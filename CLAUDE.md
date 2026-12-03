@@ -35,5 +35,6 @@ This file overrides the global WordPress/LocalWP defaults. None of the WP rules 
 | `isarva-design-lint` | Before build / after edits — grep check on changed files |
 | `isarva-seo-og-management` | Adding/editing page metadata, OG images, sitemap |
 | `isarva-cms-data-sync` | Adding/updating products, industries, FAQs, country content |
+| `isarva-visual-review` | "Does it look good/modern?" — screenshot rubric vs current B2B SaaS sites |
 
 Long-form source specs: `GEMINI.md`, `.agents/rules/`, `.agents/skills/isarva-erp-architecture/SKILL.md`.

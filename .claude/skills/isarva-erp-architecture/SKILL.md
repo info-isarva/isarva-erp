@@ -53,7 +53,10 @@ Full spec: `.agents/skills/isarva-erp-architecture/SKILL.md` (read a section onl
 emerald = core ERP/POS/compliance · blue = BillSoft · purple = HRMS · orange = CRM · teal = warehouse/ecosystem · indigo = finance/AI · rose = restaurant POS · dark-* = dark stat panels · faq-emerald = FAQ accordions (idle + open). Pair with a soft matching border (`border-emerald-200/80`). Shadows include the -4px hover lift.
 
 ## Color tokens (`tailwind.config.js`)
-`brand-500 #007a55` · `brand-600 #006c4b` · `brand-700 #005a3e` · `brand-dark #092019` · `brand-light #ecfdf5` · `pos-primary #059669` · `billsoft-primary #2563eb` · `hrms-primary #7c3aed` · `crm-primary #ea580c`.
+Brand scale `brand-50..900` (`brand-500 #007a55` primary). Modules have `{DEFAULT, light, dark}`: `pos #059669` · `billsoft #2563eb` · `hrms #7c3aed` · `crm #ea580c` → use `bg-pos`, `text-billsoft`, `border-hrms`, `bg-crm-light`, `bg-pos-dark`. (`*-primary` tokens do NOT exist.) Confirm others in `tailwind.config.js:24-45`.
+
+## LeadModal
+`LeadModal({ isOpen, onClose, modalType: 'demo'|'started'|'product', selectedProduct, countryCode })` — `selectedProduct` is a product NAME (`'Restaurant POS'`, `'BillSoft Accounting'`, `'HRMS'`, `'CRM'`), not an id. Images: plain `<img>` (site doesn't use `next/image`).
 
 ## Other rules
 - Flags: `FlagIcon` (`src/components/FlagIcon.jsx`, props `country`/`code`), never emojis.
