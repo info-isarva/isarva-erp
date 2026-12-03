@@ -2,7 +2,7 @@ import ContactContent from '../../components/contact/ContactContent';
 
 export const metadata = {
   title: 'Contact Us - Get in Touch with Our Experts | Isarva Infotech',
-  description: "Have a project in mind? We'd love to hear about it. Send us a message and we'll respond within 24 hours. Contact ISARVA Infotech for Restaurant POS, BillSoft Accounting, HRMS, CRM, and cloud ERP solutions.",
+  description: 'Talk to ISARVA about Restaurant POS, BillSoft accounting, HRMS and CRM. Book a free demo or send us a message and we\'ll reply within 24 hours.',
   keywords: 'Contact ISARVA, ERP Consultation, Restaurant POS Support, BillSoft Accounting Demo, HRMS Software Contact, ISARVA Infotech Mangalore Bangalore Dubai UK, Business Management Software',
   alternates: {
     canonical: 'https://www.isarvaerp.com/contact',

@@ -36,5 +36,6 @@ This file overrides the global WordPress/LocalWP defaults. None of the WP rules 
 | `isarva-seo-og-management` | Adding/editing page metadata, OG images, sitemap |
 | `isarva-cms-data-sync` | Adding/updating products, industries, FAQs, country content |
 | `isarva-visual-review` | "Does it look good/modern?" — screenshot rubric vs current B2B SaaS sites |
+| `vercel-react-best-practices` | Writing or reviewing React/Next.js code — including layouts, sections and design components (rendering, animation, images, bundle size, data fetching). Read `SKILL.md` + only the specific `rules/*.md` needed; never read `AGENTS.md` (~27k tokens). The Mandatory Design Rules above win on styling. Ask before adding any package it suggests. |
 
 Long-form source specs: `GEMINI.md`, `.agents/rules/`, `.agents/skills/isarva-erp-architecture/SKILL.md`.

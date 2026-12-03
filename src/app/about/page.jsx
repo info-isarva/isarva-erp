@@ -3,7 +3,7 @@ import AboutPageContent from '../../components/about/AboutPageContent';
 export const metadata = {
   title: 'About Us - Leading IT Solutions Provider | Isarva Infotech',
   description:
-    "Precision in Technology. Purpose in Impact. Learn about Isarva Infotech's legacy of innovation, our expert team, and commitment to delivering exceptional digital solutions since our founding.",
+    'ISARVA Infotech builds cloud ERP, Restaurant POS, accounting, HRMS and CRM software for growing businesses in India and Saudi Arabia. Meet the team behind it.',
   keywords:
     'about us, company profile, IT company, software development company, technology partner, innovation, web design, web development, software development, Next.js, React, WordPress, ERP, CRM, HRMS, custom software, digital transformation',
   alternates: {
@@ -12,7 +12,7 @@ export const metadata = {
   openGraph: {
     title: 'About Us - Leading IT Solutions Provider | Isarva Infotech',
     description:
-      "Precision in Technology. Purpose in Impact. Learn about Isarva Infotech's legacy of innovation, our expert team, and commitment to delivering exceptional digital solutions since our founding.",
+      'ISARVA Infotech builds cloud ERP, Restaurant POS, accounting, HRMS and CRM software for growing businesses in India and Saudi Arabia. Meet the team behind it.',
     url: 'https://www.isarvaerp.com/about',
     siteName: 'Isarva Infotech',
     locale: 'en_IN',

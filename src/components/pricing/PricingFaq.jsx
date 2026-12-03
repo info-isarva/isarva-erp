@@ -107,7 +107,7 @@ export default function PricingFaq({ faqs, onOpenModal }) {
             <span className="section-eyebrow">Pricing FAQ</span>
           </span>
           <h2 className="mt-4">
-            {titleLead}
+            {titleLead}{' '}
             <br />
             <span className="text-gradient-brand">{titleHighlight}</span>
           </h2>
@@ -122,7 +122,7 @@ export default function PricingFaq({ faqs, onOpenModal }) {
 
         {/* Contact strip: below the accordion on phones/tablets, under the illustration (left column) on desktop */}
         <div className="order-3 lg:order-none lg:col-span-5 lg:col-start-1 lg:row-start-2 min-w-0 flex justify-center lg:block">
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-center gap-4 w-full max-w-md lg:max-w-none p-5 rounded-2xl border border-brand-200 bg-gradient-to-r from-brand-50 to-white text-center sm:text-left">
+          <div data-aos="fade-up" className="flex flex-col sm:flex-row sm:flex-wrap items-center gap-4 w-full max-w-md lg:max-w-none p-5 rounded-2xl border border-brand-200 bg-gradient-to-r from-brand-50 to-white text-center sm:text-left">
             <span className="flex items-center justify-center w-12 h-12 rounded-full bg-brand-100 text-brand-700 shrink-0">
               <Headset size={22} aria-hidden="true" />
             </span>
@@ -138,12 +138,14 @@ export default function PricingFaq({ faqs, onOpenModal }) {
         </div>
 
         {/* RIGHT: accordion (always left-aligned) */}
-        <ul className="order-2 lg:order-none flex flex-col gap-4 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 min-w-0 text-left" data-aos="fade-up" data-aos-delay="100">
+        <ul className="order-2 lg:order-none flex flex-col gap-4 lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 min-w-0 text-left">
           {faqs.items.map((item, i) => {
             const isOpen = openIndex === i;
             return (
               <li
                 key={item.q}
+                data-aos="fade-up"
+                data-aos-delay={i * 70}
                 className={`rounded-2xl border bg-white shadow-sm hover:shadow transition-all duration-300 ${
                   isOpen ? 'border-brand-100' : 'border-slate-100 hover:border-brand-200'
                 }`}

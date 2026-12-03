@@ -1,14 +1,15 @@
 import BillsoftPageContent from '../../components/billsoft/BillsoftPageContent';
+import { jsonLdHtml, softwareProduct } from '../../lib/structured-data';
 
 export const metadata = {
-  title: 'BillSoft Accounting Software | GST Invoicing, E-Way Bill & Multi-Branch ERP',
-  description: 'Scale your business with BillSoft ERP. 100% statutory compliant GST billing, automated E-Way bills, sub-second E-Invoicing with signed QR codes, multi-branch inventory, and AI financial analytics in India and Saudi Arabia.',
+  title: 'BillSoft – GST Billing & Accounting Software | ISARVA ERP',
+  description: 'GST billing, e-invoicing with signed QR, e-way bills and multi-branch inventory in one accounting software for India and Saudi Arabia. Book a free demo.',
   keywords: 'BillSoft accounting software, GST billing software India, E-Invoicing IRN software, E-Way bill automation, Multi-branch accounting software, ZATCA Phase 2 billing Saudi Arabia, Inventory ERP, Party ledgers and SOA, Wholesale and retail billing software',
   alternates: {
     canonical: 'https://www.isarvaerp.com/billsoft',
   },
   openGraph: {
-    title: 'BillSoft Accounting Software | GST Invoicing, E-Way Bill & Multi-Branch ERP',
+    title: 'BillSoft – GST Billing & Accounting Software | ISARVA ERP',
     description: 'Transform billing, statutory GST/E-Invoicing, automated E-Way bills, multi-branch inventory, and AI financial reporting with BillSoft ERP in India and Saudi Arabia.',
     url: 'https://www.isarvaerp.com/billsoft',
     siteName: 'ISARVA ERP',
@@ -16,12 +17,12 @@ export const metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/billsoft/dashboard.png',
-        secureUrl: 'https://www.isarvaerp.com/images/billsoft/dashboard.png',
+        url: '/images/og/billsoft-og.jpg',
+        secureUrl: 'https://www.isarvaerp.com/images/og/billsoft-og.jpg',
         width: 1200,
         height: 630,
         alt: 'BillSoft Accounting Software and AI Financial Dashboard',
-        type: 'image/png',
+        type: 'image/jpeg',
       },
     ],
   },
@@ -29,10 +30,23 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'BillSoft Accounting Software – GST Invoicing, E-Way Bill & Multi-Branch ERP',
     description: 'Empower your business with BillSoft ERP: 1-click E-Way bills, sub-second IRN E-invoices, multi-branch stock sync, and AI financial analytics.',
-    images: ['/images/billsoft/dashboard.png'],
+    images: ['/images/og/billsoft-og.jpg'],
   },
 };
 
+const JSON_LD = softwareProduct({
+  path: '/billsoft',
+  name: 'BillSoft Accounting',
+  description: metadata.description,
+  category: 'BusinessApplication',
+  image: '/images/og/billsoft-og.jpg'
+});
+
 export default function BillsoftPage() {
-  return <BillsoftPageContent />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(JSON_LD)} />
+      <BillsoftPageContent />
+    </>
+  );
 }

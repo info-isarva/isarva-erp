@@ -1,15 +1,22 @@
 import MainPageContent from '../../components/MainPageContent';
+import { homeGraph, jsonLdHtml } from '../../lib/structured-data';
 
 export const metadata = {
   title: 'ISARVA ERP Saudi Arabia | Certified ZATCA Phase 2 Cloud ERP',
-  description: 'Certified Bilingual Cloud ERP in Saudi Arabia. Restaurant POS, Accounting (BillSoft), HRMS (GOSI/WPS), and CRM with ZATCA Phase 2 Fatoora e-Invoicing compliance.',
+  description: 'Certified bilingual cloud ERP for Saudi Arabia: Restaurant POS, BillSoft accounting, HRMS (GOSI/WPS) and CRM with ZATCA Phase 2 e-invoicing. Book a demo.',
   keywords: 'ISARVA ERP Saudi Arabia, ZATCA e-Invoicing, Fatoora Phase 2, Saudi Restaurant POS, BillSoft KSA, HRMS GOSI, Riyadh Business Software',
   alternates: {
+    // India (/) and Saudi (/sa) versions of the home page, so Google serves the right one per country
+    languages: {
+      'en-IN': 'https://www.isarvaerp.com/',
+      'en-SA': 'https://www.isarvaerp.com/sa',
+      'x-default': 'https://www.isarvaerp.com/'
+    },
     canonical: 'https://www.isarvaerp.com/sa',
   },
   openGraph: {
     title: 'ISARVA ERP Saudi Arabia | Certified ZATCA Phase 2 Cloud ERP',
-    description: 'Certified Bilingual Cloud ERP in Saudi Arabia. Restaurant POS, Accounting (BillSoft), HRMS (GOSI/WPS), and CRM with ZATCA Phase 2 Fatoora e-Invoicing compliance.',
+    description: 'Certified bilingual cloud ERP for Saudi Arabia: Restaurant POS, BillSoft accounting, HRMS (GOSI/WPS) and CRM with ZATCA Phase 2 e-invoicing. Book a demo.',
     url: 'https://www.isarvaerp.com/sa',
     siteName: 'ISARVA ERP Saudi Arabia',
     locale: 'ar_SA',
@@ -28,11 +35,16 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'ISARVA ERP Saudi Arabia | Certified ZATCA Phase 2 Cloud ERP',
-    description: 'Certified Bilingual Cloud ERP in Saudi Arabia. Restaurant POS, Accounting (BillSoft), HRMS (GOSI/WPS), and CRM with ZATCA Phase 2 Fatoora e-Invoicing compliance.',
+    description: 'Certified bilingual cloud ERP for Saudi Arabia: Restaurant POS, BillSoft accounting, HRMS (GOSI/WPS) and CRM with ZATCA Phase 2 e-invoicing. Book a demo.',
     images: ['/isarva-og.jpg'],
   },
 };
 
 export default function SaudiPage() {
-  return <MainPageContent initialCountry="SA" />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(homeGraph())} />
+      <MainPageContent initialCountry="SA" />
+    </>
+  );
 }

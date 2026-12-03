@@ -1,10 +1,17 @@
 import MainPageContent from '../components/MainPageContent';
+import { homeGraph, jsonLdHtml } from '../lib/structured-data';
 
 export const metadata = {
   title: 'ISARVA ERP – Business Management, POS & Accounting Software',
   description: 'ISARVA ERP helps businesses manage restaurant POS, GST accounting, inventory, payroll, HRMS and CRM in one integrated business management platform.',
   keywords: 'ERP software for businesses in India, Restaurant POS software, GST accounting software, Inventory management software, HRMS and payroll software, CRM software, Multi-branch ERP',
   alternates: {
+    // India (/) and Saudi (/sa) versions of the home page, so Google serves the right one per country
+    languages: {
+      'en-IN': 'https://www.isarvaerp.com/',
+      'en-SA': 'https://www.isarvaerp.com/sa',
+      'x-default': 'https://www.isarvaerp.com/'
+    },
     canonical: 'https://www.isarvaerp.com/',
   },
   openGraph: {
@@ -34,5 +41,10 @@ export const metadata = {
 };
 
 export default function HomePage() {
-  return <MainPageContent initialCountry="IN" />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(homeGraph())} />
+      <MainPageContent initialCountry="IN" />
+    </>
+  );
 }

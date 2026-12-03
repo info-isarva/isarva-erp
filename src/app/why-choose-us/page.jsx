@@ -2,9 +2,9 @@ import React from 'react';
 import WhyChooseUsContent from '../../components/why-choose-us/WhyChooseUsContent';
 
 export const metadata = {
-  title: 'Why Choose ISARVA ERP – Unified Cloud Architecture & Statutory Mastery',
+  title: 'Why Choose ISARVA ERP – GST & ZATCA Ready Cloud ERP',
   description:
-    'Discover why 1,000+ enterprises choose ISARVA ERP over fragmented software and legacy monolithic suites. Native India GST & Saudi ZATCA Phase 2 compliance, zero per-user penalties, 99.98% uptime, and 2-4 week rapid deployment.',
+    'See why 1,000+ businesses choose ISARVA ERP: native GST and ZATCA Phase 2 compliance, no per-user fees, 99.98% uptime and go-live in 2–4 weeks. Book a demo.',
   keywords:
     'Why Choose ISARVA ERP, Cloud ERP Comparison, Best ERP India, Best ERP Saudi Arabia, ZATCA Phase 2 ERP, GST Compliant ERP, Enterprise Resource Planning, Business Management Software, Retail POS & ERP',
   alternates: {
@@ -20,8 +20,8 @@ export const metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/why-us/hero-core-hub.jpg',
-        secureUrl: 'https://www.isarvaerp.com/images/why-us/hero-core-hub.jpg',
+        url: '/images/og/why-choose-us-og.jpg',
+        secureUrl: 'https://www.isarvaerp.com/images/og/why-choose-us-og.jpg',
         width: 1200,
         height: 630,
         alt: 'Why Choose ISARVA ERP Architecture & Solutions Hub',
@@ -34,7 +34,7 @@ export const metadata = {
     title: 'Why Choose ISARVA ERP – Unified Business Intelligence',
     description:
       'Native India GST & Saudi ZATCA compliance, transparent pricing with no per-user penalty, and 2-4 weeks rapid deployment.',
-    images: ['/images/why-us/hero-core-hub.jpg'],
+    images: ['/images/og/why-choose-us-og.jpg'],
   },
 };
 

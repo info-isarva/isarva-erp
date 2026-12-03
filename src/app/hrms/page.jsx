@@ -1,14 +1,15 @@
 import HrmsPageContent from '../../components/hrms/HrmsPageContent';
+import { jsonLdHtml, softwareProduct } from '../../lib/structured-data';
 
 export const metadata = {
-  title: 'ISARVA HRMS & Payroll Software – Biometric Attendance, Statutory Compliance & ESS',
-  description: 'Automate payroll processing, biometric & GPS geofenced attendance, statutory PF, ESI, TDS, and WPS compliance with ISARVA HRMS. Empower teams with web & mobile self-service (ESS).',
+  title: 'ISARVA HRMS – Payroll, Attendance & Compliance Software',
+  description: 'Automate payroll, biometric and GPS attendance, and PF, ESI, TDS and WPS compliance with ISARVA HRMS, plus mobile self-service. Book a free demo.',
   keywords: 'HRMS software India, Payroll software India, Biometric attendance software, GPS attendance app, PF ESI TDS compliance software, Employee self service portal, Cloud payroll ERP, Saudi Arabia WPS payroll',
   alternates: {
     canonical: 'https://www.isarvaerp.com/hrms',
   },
   openGraph: {
-    title: 'ISARVA HRMS & Payroll Software – Biometric Attendance, Statutory Compliance & ESS',
+    title: 'ISARVA HRMS – Payroll, Attendance & Compliance Software',
     description: 'Automate monthly payroll, manage shifts, sync biometric punches, and generate 1-click statutory payslips with ISARVA HRMS.',
     url: 'https://www.isarvaerp.com/hrms',
     siteName: 'ISARVA ERP',
@@ -16,12 +17,12 @@ export const metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/hrms/HRMS-dashboard-v3.png',
-        secureUrl: 'https://www.isarvaerp.com/images/hrms/HRMS-dashboard-v3.png',
+        url: '/images/og/hrms-og.jpg',
+        secureUrl: 'https://www.isarvaerp.com/images/og/hrms-og.jpg',
         width: 1200,
         height: 630,
         alt: 'ISARVA HRMS & Payroll Dashboard Interface',
-        type: 'image/png',
+        type: 'image/jpeg',
       },
     ],
   },
@@ -29,10 +30,23 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'ISARVA HRMS & Payroll Software – Automated Workforce Platform',
     description: 'Automate payroll, track biometric attendance, ensure 100% statutory tax compliance, and empower staff on mobile & web.',
-    images: ['/images/hrms/HRMS-dashboard-v3.png'],
+    images: ['/images/og/hrms-og.jpg'],
   },
 };
 
+const JSON_LD = softwareProduct({
+  path: '/hrms',
+  name: 'ISARVA HRMS & Payroll',
+  description: metadata.description,
+  category: 'BusinessApplication',
+  image: '/images/og/hrms-og.jpg'
+});
+
 export default function HrmsPage() {
-  return <HrmsPageContent />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(JSON_LD)} />
+      <HrmsPageContent />
+    </>
+  );
 }

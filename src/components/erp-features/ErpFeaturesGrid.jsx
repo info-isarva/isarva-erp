@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Check, ChevronDown } from 'lucide-react';
 
 const ERP_MODULES = [
@@ -162,7 +162,7 @@ function ModuleImageVisual({ module }) {
           fill
           sizes="(max-width: 1024px) 100vw, 55vw"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          priority
+          loading="lazy"
         />
 
         {/* Minimal Non-Intrusive Status Pill in Top-Left Corner (Bright White Style) */}
@@ -234,6 +234,9 @@ export default function ErpFeaturesGrid() {
               return (
                 <button
                   key={m.id}
+                  type="button"
+                  id={`erp-tab-${m.id}`}
+                  aria-controls={`erp-panel-${m.id}`}
                   onClick={() => setActiveTab(m.id)}
                   className={`group relative text-left py-4 px-5 transition-all duration-200 ${
                     isActive
@@ -268,32 +271,39 @@ export default function ErpFeaturesGrid() {
 
           {/* Right Column: Tab Content (Text + Operational Visual Image) */}
           <div className="lg:col-span-8 xl:col-span-9">
-            <AnimatePresence mode="wait">
+            {/* All 5 panels are in the HTML (so search engines index every module); inactive ones are `hidden`. */}
+            {ERP_MODULES.map((panel) => {
+              const isActive = panel.id === activeModule.id;
+              return (
               <motion.div
-                key={activeModule.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
+                key={panel.id}
+                id={`erp-panel-${panel.id}`}
+                role="tabpanel"
+                aria-labelledby={`erp-tab-${panel.id}`}
+                hidden={!isActive}
+                initial={false}
+                animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
                 transition={{ duration: 0.25 }}
-                className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-center"
+                // `grid` would override the `hidden` attribute, so inactive panels drop it entirely
+                className={isActive ? 'grid grid-cols-1 xl:grid-cols-12 gap-8 items-center' : 'hidden'}
               >
                 {/* Text Content */}
                 <div className="xl:col-span-5 space-y-5">
                   <div className="space-y-3">
                     <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#007a55] bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/60">
-                      {activeModule.badge}
+                      {panel.badge}
                     </span>
                     <h3>
-                      {activeModule.headline}
+                      {panel.headline}
                     </h3>
                     <p>
-                      {activeModule.description}
+                      {panel.description}
                     </p>
                   </div>
 
                   {/* Checklist with Green Checkmarks */}
                   <ul className="space-y-3.5 pt-2 border-t border-slate-100">
-                    {activeModule.checklist.map((item, idx) => (
+                    {panel.checklist.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-3">
                         <span className="flex-none w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mt-0.5">
                           <Check size={13} strokeWidth={3} />
@@ -307,16 +317,17 @@ export default function ErpFeaturesGrid() {
                   </ul>
 
                   <span className="block text-xs text-slate-400 italic pt-1">
-                    {activeModule.screenshotNote}
+                    {panel.screenshotNote}
                   </span>
                 </div>
 
                 {/* Photorealistic Operations Visual */}
                 <div className="xl:col-span-7">
-                  <ModuleImageVisual module={activeModule} />
+                  <ModuleImageVisual module={panel} />
                 </div>
               </motion.div>
-            </AnimatePresence>
+              );
+            })}
           </div>
 
         </div>
@@ -338,9 +349,11 @@ export default function ErpFeaturesGrid() {
               >
                 {/* Accordion Toggle Header */}
                 <button
+                  type="button"
                   onClick={() => setActiveTab(isOpen ? '' : m.id)}
                   className="w-full py-4 px-5 flex items-center justify-between text-left"
                   aria-expanded={isOpen}
+                  aria-controls={`erp-acc-${m.id}`}
                 >
                   <span className={`text-base leading-snug ${isOpen ? 'font-bold text-slate-900' : 'font-medium text-slate-700'}`}>
                     {m.tabTitle}
@@ -353,15 +366,14 @@ export default function ErpFeaturesGrid() {
                   />
                 </button>
 
-                {/* Accordion Body */}
-                <AnimatePresence>
-                  {isOpen && (
+                {/* Accordion Body: always in the HTML (indexable); collapsed to 0 height when closed */}
                     <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
+                      id={`erp-acc-${m.id}`}
+                      initial={false}
+                      animate={isOpen ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
                       transition={{ duration: 0.3 }}
                       className="overflow-hidden"
+                      aria-hidden={!isOpen}
                     >
                       <div className="p-5 pt-0 border-t border-slate-100 space-y-5">
                         <div className="space-y-3 pt-4">
@@ -399,8 +411,6 @@ export default function ErpFeaturesGrid() {
                         </span>
                       </div>
                     </motion.div>
-                  )}
-                </AnimatePresence>
               </div>
             );
           })}

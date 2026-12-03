@@ -1,8 +1,8 @@
 import PrivacyPolicyContent from '../../components/privacy-policy/PrivacyPolicyContent';
 
 export const metadata = {
-  title: 'Privacy Policy – ISARVA Infotech | Data Protection & Your Rights',
-  description: 'Learn how Isarva Infotech collects, uses, and protects your personal information. We are committed to transparency, data minimization, and your privacy rights under GDPR and Indian data protection laws.',
+  title: 'Privacy Policy – ISARVA Infotech',
+  description: 'How ISARVA Infotech collects, uses and protects your personal data, and your privacy rights under GDPR and Indian data protection law.',
   keywords: 'Privacy Policy, Data Protection, GDPR, Isarva Infotech, Personal Data, Cookie Policy, Data Security, User Rights',
   alternates: {
     canonical: 'https://www.isarvaerp.com/privacy-policy',

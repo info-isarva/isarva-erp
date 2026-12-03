@@ -481,6 +481,8 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
           >
             {slides.map((slide, index) => {
               const isActive = index === safeActiveIndex;
+              // SEO: only the first slide is the page's <h1>; other slides look identical via .as-h1
+              const HeadlineTag = index === 0 ? 'h1' : 'div';
               return (
                 <div
                   key={slide.id}
@@ -501,7 +503,7 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
 
                   {/* Main Headline */}
                   <div data-aos="fade-up" data-aos-delay="150" data-aos-duration="700">
-                    <h1>
+                    <HeadlineTag className={index === 0 ? undefined : 'as-h1'}>
                       {slide.headlineMain}{' '}
                       <span
                         className="bg-clip-text text-transparent inline-block"
@@ -513,7 +515,7 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
                       >
                         {slide.headlineHighlight}
                       </span>
-                    </h1>
+                    </HeadlineTag>
                   </div>
 
                   {/* Subheadline Description */}

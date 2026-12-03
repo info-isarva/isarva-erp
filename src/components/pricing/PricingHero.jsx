@@ -50,16 +50,16 @@ export default function PricingHero({ countryCode, onSelectCountry, onOpenModal 
       <div className="site-container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           {/* LEFT: copy + CTAs (centered below lg, left-aligned from lg) */}
-          <div className="relative z-10 flex flex-col items-center text-center lg:items-start lg:text-left lg:col-span-5 min-w-0" data-aos="fade-up">
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-brand-100">
+          <div className="relative z-10 flex flex-col items-center text-center lg:items-start lg:text-left lg:col-span-5 min-w-0">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-brand-100" data-aos="fade-down">
               <span className="flex items-center justify-center w-5 h-5 rounded-full bg-brand-600 text-white" aria-hidden="true">
                 <Zap size={12} className="fill-current" />
               </span>
               <span className="section-eyebrow">Flexible pricing</span>
             </span>
 
-            <h1 className="mt-5">
-              Simple pricing.
+            <h1 className="mt-5" data-aos="fade-up" data-aos-delay="100">
+              Simple pricing.{' '}
               <br />
               <span className="relative inline-block text-gradient-brand">
                 Big value.
@@ -76,12 +76,12 @@ export default function PricingHero({ countryCode, onSelectCountry, onOpenModal 
               </span>
             </h1>
 
-            <p className="mt-6 max-w-lg">
+            <p className="mt-6 max-w-lg" data-aos="fade-up" data-aos-delay="200">
               Powerful business software for every stage of growth. Pick one product or run the full suite — and never
               pay more just because your team grows.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 mt-8">
+            <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 mt-8" data-aos="fade-up" data-aos-delay="300">
               <button type="button" className="btn-brand-primary" onClick={() => onOpenModal('demo', '')}>
                 Book a demo
                 <ArrowRight size={16} aria-hidden="true" />

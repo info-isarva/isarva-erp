@@ -78,7 +78,7 @@ export default function PricingAddons({ onOpenModal }) {
           })}
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 mt-12">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 mt-12" data-aos="fade-up">
           <span className="text-base font-medium text-slate-800">Need something not listed here?</span>
           <button type="button" className="btn-brand-primary" onClick={() => onOpenModal('demo', '')}>
             Talk to us about add-ons

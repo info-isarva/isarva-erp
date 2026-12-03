@@ -96,6 +96,8 @@ export default function PricingComparison({ products, activeProduct, onSelectPro
                     aria-selected={isActive}
                     aria-controls="compare-panel"
                     tabIndex={isActive ? 0 : -1}
+                    data-aos="fade-up"
+                    data-aos-delay={100 + i * 70}
                     onClick={() => onSelectProduct(product.id)}
                     onKeyDown={(e) => handleKeyDown(e, i)}
                     className={`group relative flex flex-col items-start sm:flex-row sm:items-center gap-2 sm:gap-3 min-h-16 p-3 sm:px-4 rounded-2xl border bg-white text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${

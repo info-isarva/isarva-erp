@@ -71,6 +71,7 @@
 
   /* Headings Typography Hierarchy (Space Grotesk - Exact Match to isarvait.com) */
   h1,
+  .as-h1,
   h2,
   h3,
   h4,
@@ -82,7 +83,8 @@
     letter-spacing: -0.025em;
   }
 
-  h1 {
+  h1,
+  .as-h1 {
     font-size: 2.25rem;
     /* 36px mobile */
     line-height: 1.15;
@@ -92,21 +94,24 @@
   }
 
   @media (min-width: 640px) {
-    h1 {
+    h1,
+    .as-h1 {
       font-size: 2.875rem;
       /* 46px tablet */
     }
   }
 
   @media (min-width: 1024px) {
-    h1 {
+    h1,
+    .as-h1 {
       font-size: 3.5rem;
       /* 56px desktop */
     }
   }
 
   @media (min-width: 1280px) {
-    h1 {
+    h1,
+    .as-h1 {
       font-size: 3.875rem;
       /* 62px xl */
     }

@@ -135,7 +135,8 @@ export default function ContactContent() {
                           <span className="w-2 h-2 bg-emerald-600 rounded-full animate-pulse" />
                           Let&#39;s Connect
                         </div>
-                        <h1 data-aos="fade-up" data-aos-delay="100" data-aos-duration="700" className="mb-4">Get in Touch</h1>
+                        {/* Visual duplicate of the mobile <h1> above (only one h1 per page for SEO) */}
+                        <div data-aos="fade-up" data-aos-delay="100" data-aos-duration="700" className="as-h1 mb-4">Get in Touch</div>
                         <p data-aos="fade-up" data-aos-delay="200" data-aos-duration="700" className="leading-relaxed">
                           Have a project in mind? We&#39;d love to hear about it. Send us a message and we&#39;ll respond within 24 hours.
                         </p>

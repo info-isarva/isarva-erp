@@ -1,16 +1,16 @@
 import SolutionsContent from '../../components/solutions/SolutionsContent';
 
 export const metadata = {
-  title: 'ERP Solutions — Integrated Business Management Suites | ISARVA ERP',
+  title: 'ERP Solutions – POS, Accounting, HRMS & CRM | ISARVA ERP',
   description:
-    'Discover ISARVA ERP solutions: Restaurant POS, BillSoft Accounting, HRMS & Payroll, CRM, Multi-Branch Management and IoT. Unified cloud software with native India GST and Saudi ZATCA compliance.',
+    'Explore ISARVA ERP: Restaurant POS, BillSoft accounting, HRMS & payroll, CRM and multi-branch control, with India GST and Saudi ZATCA built in. Book a demo.',
   keywords:
     'ERP Solutions, Business Management Software, Restaurant POS Software, BillSoft Accounting, GST Invoicing Software, HRMS and Payroll Software, CRM Software India, Multi-Branch ERP, ZATCA e-Invoicing ERP',
   alternates: {
     canonical: 'https://www.isarvaerp.com/solutions',
   },
   openGraph: {
-    title: 'ERP Solutions — Integrated Business Management Suites | ISARVA ERP',
+    title: 'ERP Solutions – POS, Accounting, HRMS & CRM | ISARVA ERP',
     description:
       'From point-of-sale and GST-compliant accounting to multi-branch HRMS and automated customer pipelines — discover how ISARVA ERP connects every corner of your business.',
     url: 'https://www.isarvaerp.com/solutions',
@@ -30,7 +30,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ERP Solutions — Integrated Business Management Suites | ISARVA ERP',
+    title: 'ERP Solutions – POS, Accounting, HRMS & CRM | ISARVA ERP',
     description:
       'From point-of-sale and GST-compliant accounting to multi-branch HRMS and automated customer pipelines.',
     images: ['/isarva-og.jpg'],
@@ -44,7 +44,7 @@ const SOLUTIONS_JSON_LD = {
       '@type': 'CollectionPage',
       '@id': 'https://www.isarvaerp.com/solutions/#webpage',
       url: 'https://www.isarvaerp.com/solutions',
-      name: 'ERP Solutions — Integrated Business Management Suites | ISARVA ERP',
+      name: 'ERP Solutions – POS, Accounting, HRMS & CRM | ISARVA ERP',
       description:
         'Explore the full suite of modular and interconnected cloud business software from ISARVA ERP.',
       breadcrumb: {

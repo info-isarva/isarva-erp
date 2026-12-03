@@ -1,42 +1,79 @@
 import ErpFeaturesPageContent from '../../components/erp-features/ErpFeaturesPageContent';
 
+const title = 'ERP Features – Everything Your Business Needs | ISARVA ERP';
+const description =
+  'Explore ISARVA ERP features: accounting, inventory, manufacturing, sales CRM, HRMS payroll and multi-branch control on one platform, GST & ZATCA ready.';
+const url = 'https://www.isarvaerp.com/erp-features';
+const ogImage = '/images/erp-features/erp-features-og.jpg'; // 1200×630
+
 export const metadata = {
-  title: 'ERP Features — Everything Your Business Needs | Isarva ERP',
-  description:
-    'Explore Isarva ERP features: Financial Management, Inventory, Sales & Purchasing, CRM, HRMS, Project Management, Analytics and Multi-Branch Management — all in one platform.',
+  title,
+  description,
   keywords:
     'ERP features, financial management software, inventory management, CRM software India, HRMS software, project management ERP, analytics reporting ERP, multi-branch ERP',
   alternates: {
-    canonical: 'https://www.isarvaerp.com/erp-features',
+    canonical: url
   },
   openGraph: {
-    title: 'ERP Features — All in One Business Platform | Isarva ERP',
-    description:
-      'Streamline finance, sales, inventory, HR, projects and more with Isarva ERP. Real-time insights, automation and complete business control.',
-    url: 'https://www.isarvaerp.com/erp-features',
+    title,
+    description,
+    url,
     siteName: 'ISARVA ERP',
     locale: 'en_IN',
     type: 'website',
     images: [
       {
-        url: '/images/erp-features/erp-dashboard-hero.jpg',
-        secureUrl: 'https://www.isarvaerp.com/images/erp-features/erp-dashboard-hero.jpg',
+        url: ogImage,
+        secureUrl: `https://www.isarvaerp.com${ogImage}`,
         width: 1200,
         height: 630,
-        alt: 'Isarva ERP Dashboard — All-in-One Business Management',
-        type: 'image/jpeg',
-      },
-    ],
+        alt: 'ISARVA ERP dashboard with revenue, orders and inventory charts',
+        type: 'image/jpeg'
+      }
+    ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ERP Features | Isarva ERP — All-in-One Business Platform',
-    description:
-      'Finance, inventory, sales, CRM, HRMS, projects and analytics — all in one ERP built for Indian businesses.',
-    images: ['/images/erp-features/erp-dashboard-hero.jpg'],
-  },
+    title,
+    description,
+    images: [ogImage]
+  }
+};
+
+// Structured data: page + breadcrumb (static content, "<" escaped so it can never close the script tag)
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: title,
+      description,
+      inLanguage: 'en-IN',
+      isPartOf: { '@type': 'WebSite', name: 'ISARVA ERP', url: 'https://www.isarvaerp.com' },
+      primaryImageOfPage: { '@type': 'ImageObject', url: `https://www.isarvaerp.com${ogImage}`, width: 1200, height: 630 },
+      breadcrumb: { '@id': `${url}#breadcrumb` }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.isarvaerp.com/' },
+        { '@type': 'ListItem', position: 2, name: 'ERP Features', item: url }
+      ]
+    }
+  ]
 };
 
 export default function ErpFeaturesPage() {
-  return <ErpFeaturesPageContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
+      <ErpFeaturesPageContent />
+    </>
+  );
 }
