@@ -150,7 +150,7 @@ export default function ContactContent() {
 
                         <div className="flex gap-4 lg:justify-start justify-center">
                           <a
-                            href="https://www.linkedin.com/company/isarva-infotech-private-limited"
+                            href="https://linkedin.com/company/isarvait"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-12 h-12 rounded-xl bg-white hover:bg-emerald-500 border-2 border-emerald-100 hover:border-emerald-500 flex items-center justify-center text-gray-600 hover:text-white transition-all duration-200 shadow-sm hover:shadow-lg hover:scale-110"
