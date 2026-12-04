@@ -369,7 +369,7 @@ export default function Footer({
                 <Youtube size={15} />
               </a>
               <a
-                href="https://www.instagram.com/isarvainfotech/"
+                href="https://www.instagram.com/isarvait"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"

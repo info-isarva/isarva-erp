@@ -110,7 +110,7 @@ const CONTACT_JSON_LD = {
         'https://linkedin.com/company/isarva',
         'https://x.com/isarva',
         'https://facebook.com/isarvait',
-        'https://instagram.com/isarvait',
+        'https://www.instagram.com/isarvait',
         'https://youtube.com/@isarvait',
       ],
     },
