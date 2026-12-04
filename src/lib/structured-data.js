@@ -12,7 +12,6 @@ export const ORGANIZATION = {
   logo: `${SITE_URL}/favicon.png`,
   sameAs: [
     'https://linkedin.com/company/isarvait',
-    'https://x.com/isarva',
     'https://facebook.com/isarvait',
     'https://www.instagram.com/isarvait',
     'https://youtube.com/@isarvainfotech'
