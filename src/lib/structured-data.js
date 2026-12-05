@@ -11,10 +11,10 @@ export const ORGANIZATION = {
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/favicon.png`,
   sameAs: [
-    'https://linkedin.com/company/isarvait',
-    'https://facebook.com/isarvait',
+    'https://www.linkedin.com/company/isarvait',
+    'https://www.facebook.com/IsarvaInfotech',
     'https://www.instagram.com/isarvait',
-    'https://youtube.com/@isarvainfotech'
+    'https://www.youtube.com/@isarvainfotech'
   ]
 };
 

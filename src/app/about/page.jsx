@@ -75,10 +75,10 @@ const ABOUT_JSON_LD = {
       description:
         'Strategic technology partner providing enterprise ERP, cloud software, retail POS, and custom digital transformation solutions.',
       sameAs: [
-        'https://linkedin.com/company/isarvait',
-        'https://facebook.com/isarvait',
+        'https://www.linkedin.com/company/isarvait',
+        'https://www.facebook.com/IsarvaInfotech',
         'https://www.instagram.com/isarvait',
-        'https://youtube.com/@isarvainfotech',
+        'https://www.youtube.com/@isarvainfotech',
       ],
     },
   ],

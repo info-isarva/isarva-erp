@@ -340,7 +340,7 @@ export default function Footer({
             {/* Circular Social Icons */}
             <div className="flex items-center justify-center lg:justify-start gap-2.5 pt-1">
               <a
-                href="https://linkedin.com/company/isarvait"
+                href="https://www.linkedin.com/company/isarvait"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
