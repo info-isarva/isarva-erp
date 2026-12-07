@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "home-prototype",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["-e", "const D='C:/Users/ISA10236/isarva-erp/prototypes/home/';require('http').createServer((q,s)=>{const f=require('path').basename(q.url.split('?')[0])||'index.html';require('fs').readFile(D+f,(e,d)=>{s.writeHead(e?404:200,{'Content-Type':({png:'image/png',webp:'image/webp',jpg:'image/jpeg',svg:'image/svg+xml'})[f.split('.').pop()]||'text/html'});s.end(d)})}).listen(process.env.PORT||4337)"],
+      "port": 4337
     }
   ]
 }
