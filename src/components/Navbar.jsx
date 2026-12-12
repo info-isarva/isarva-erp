@@ -37,7 +37,6 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
   const router = useRouter();
   const pathname = usePathname() || '/';
 
-  const isHomeActive = pathname === '/';
   const isAboutActive = pathname === '/about';
   const isSolutionsActive =
     pathname === '/solutions' ||
@@ -179,15 +178,6 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-2.5 xl:gap-5 2xl:gap-7 text-xs xl:text-sm font-semibold whitespace-nowrap shrink-0">
             <Link
-              href="/"
-              className={`transition-colors py-2 ${
-                isHomeActive ? 'text-[#007a55] font-bold' : 'text-slate-600 hover:text-[#007a55]'
-              }`}
-            >
-              Home
-            </Link>
-
-            <Link
               href="/about"
               className={`transition-colors py-2 ${
                 isAboutActive ? 'text-[#007a55] font-bold' : 'text-slate-600 hover:text-[#007a55]'
@@ -200,7 +190,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
             <div className="relative" ref={solutionsRef} onMouseLeave={() => setIsSolutionsOpen(false)}>
               <button
                 onMouseEnter={() => setIsSolutionsOpen(true)}
-                onClick={() => setIsSolutionsOpen(!isSolutionsOpen)}
+                onClick={() => setIsSolutionsOpen((prev) => !prev)}
                 className={`flex items-center gap-1 transition-colors py-2 ${
                   isSolutionsActive ? 'text-[#007a55] font-bold' : 'text-slate-600 hover:text-[#007a55]'
                 }`}
@@ -418,15 +408,6 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
       {/* Mobile Menu Dropdown with Smooth Scrolling */}
       {isMobileMenuOpen && (
         <div className="lg:hidden absolute left-0 right-0 top-full z-50 border-t border-slate-100 bg-white px-4 pt-3 pb-8 space-y-3 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain shadow-2xl">
-          <Link
-            href="/"
-            onClick={() => setIsMobileMenuOpen(false)}
-            className={`block py-2 text-base font-semibold transition-colors ${
-              isHomeActive ? 'text-[#007a55] font-bold' : 'text-slate-800 hover:text-[#007a55]'
-            }`}
-          >
-            Home
-          </Link>
           <Link
             href="/about"
             onClick={() => setIsMobileMenuOpen(false)}

@@ -55,7 +55,7 @@
   /* Reusable components */
   .glass { background: rgba(255,255,255,0.70); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); }
   /* Primary button: cursor spotlight + sheen sweep + arrow reveal + magnetic pull (JS) */
-  .btn-primary { --x:50%; --y:50%; --mx:0px; --my:0px; position:relative; isolation:isolate; overflow:hidden; align-items:center; gap:.5rem;
+  .btn-primary { --x:50%; --y:50%; --mx:0px; --my:0px; position:relative; isolation:isolate; overflow:hidden; align-items:center; gap:.5rem; white-space:nowrap;
     background: linear-gradient(135deg,#FB923C,#EA580C); color:#fff; box-shadow: 0 8px 24px rgba(234,88,12,0.30), inset 0 1px 0 rgba(255,255,255,.35);
     transform: translate(var(--mx),var(--my)); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
   .btn-primary::before { content:""; position:absolute; inset:0; z-index:-1; opacity:0; transition: opacity .3s;
@@ -63,7 +63,7 @@
   .btn-primary::after { content:""; position:absolute; top:0; bottom:0; left:-60%; width:40%; z-index:-1; transform: skewX(-20deg);
     background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); }
   .btn-primary .btn-label { transition: transform .35s cubic-bezier(.2,.8,.2,1); transform: translateX(13px); }
-  .btn-primary .btn-arrow { display:inline-flex; width:18px; height:18px; place-items:center; justify-content:center; border-radius:999px; background: rgba(255,255,255,.22);
+  .btn-primary .btn-arrow { display:inline-flex; flex-shrink:0; width:18px; height:18px; place-items:center; justify-content:center; border-radius:999px; background: rgba(255,255,255,.22);
     opacity:0; transform: translateX(-8px) scale(.6); transition: opacity .3s, transform .35s cubic-bezier(.2,.8,.2,1); }
   .btn-primary:hover, .btn-primary:focus-visible { box-shadow: 0 14px 34px rgba(234,88,12,0.45), 0 0 0 4px rgba(251,146,60,.18), inset 0 1px 0 rgba(255,255,255,.4); }
   .btn-primary:hover::before, .btn-primary:focus-visible::before { opacity:1; }
@@ -72,7 +72,8 @@
   .btn-primary:hover .btn-arrow, .btn-primary:focus-visible .btn-arrow { opacity:1; transform: translateX(0) scale(1); }
   .btn-primary:active { transform: translate(var(--mx),var(--my)) scale(.97); }
   @keyframes sheen { to { left: 130%; } }
-  .btn-secondary { background:#fff; color:#3730A3; border:1px solid #3730A3; transition: background .2s, transform .2s; }
+  .btn-secondary { white-space:nowrap; background:#fff; color:#3730A3; border:1px solid #3730A3; transition: background .2s, transform .2s; }
+  .btn-secondary svg { flex-shrink:0; }
   .btn-secondary:hover { background:#F3F1FF; transform: translateY(-1px); }
   .chip { background:#F3F1FF; color:#3730A3; }
 
@@ -340,7 +341,8 @@
   .cta-gold { background: linear-gradient(135deg,#F6E3A8,#C8A24A 60%,#E9C977); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .cta-chip { display:inline-flex; align-items:center; gap:7px; padding:7px 13px; border-radius:999px; font-size:13px; font-weight:600; color:#fff; background: rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); }
   .cta-chip svg { color:#E3C77E; }
-  .cta-ghost { color:#fff; border:1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.08); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .25s, border-color .25s, transform .25s; }
+  .cta-ghost { white-space:nowrap; color:#fff; border:1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.08); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .25s, border-color .25s, transform .25s; }
+  .cta-ghost svg { flex-shrink:0; }
   .cta-ghost:hover { background: rgba(255,255,255,.16); border-color:#fff; transform: translateY(-1px); }
   .cta-contact { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:9px 14px; border-radius:14px; font-size:13.5px; font-weight:600; color:#fff;
     background: rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); transition: background .25s, transform .25s; }
@@ -535,12 +537,12 @@
         <li class="flex items-center gap-2"><span class="tick"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Built for India &amp; GCC business needs</li>
       </ul>
 
-      <div class="reveal mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row lg:justify-start" style="--d:.2s">
-        <a href="#cta" class="btn-primary icon-static inline-flex justify-center rounded-full px-7 py-4 text-base font-semibold" data-magnetic>
+      <div class="reveal mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap lg:justify-start" style="--d:.2s">
+        <a href="#cta" class="btn-primary icon-static inline-flex justify-center rounded-full px-7 py-4 text-base font-semibold lg:px-5 lg:py-3.5 lg:text-[15px] xl:px-7 xl:py-4 xl:text-base" data-magnetic>
           <span class="btn-label">Book a Live Demo</span>
           <span class="btn-arrow" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>
         </a>
-        <a href="#solutions" class="btn-secondary group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-semibold">
+        <a href="#solutions" class="btn-secondary group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-semibold lg:px-5 lg:py-3.5 lg:text-[15px] xl:px-7 xl:py-4 xl:text-base">
           Explore the Platform
           <svg class="transition-transform group-hover:translate-x-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
@@ -1331,7 +1333,7 @@
             <li class="cta-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Expert Consultation</li>
           </ul>
 
-          <div class="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row lg:justify-start">
+          <div class="mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap lg:justify-start">
             <a href="#cta" class="btn-primary inline-flex justify-center rounded-full px-7 py-4 text-base font-semibold" data-magnetic><span class="btn-label">Book a Free Demo</span><span class="btn-arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
             <a href="tel:+919902863697" class="cta-ghost group inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-semibold">Talk to Our Team
               <svg class="transition-transform group-hover:translate-x-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>

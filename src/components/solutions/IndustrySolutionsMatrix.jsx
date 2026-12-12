@@ -72,7 +72,7 @@ const INDUSTRIES_DATA = [
 
 export default function IndustrySolutionsMatrix({ onOpenModal }) {
   return (
-    <section className="section-padding bg-[#f8faf9] border-t border-slate-200/70 relative">
+    <section id="industries" className="section-padding bg-[#f8faf9] border-t border-slate-200/70 relative scroll-mt-24">
       <div className="site-container">
         {/* Section Header */}
         <div data-aos="fade-up" data-aos-duration="600" className="section-header text-center max-w-3xl mx-auto mb-12 sm:mb-16">
@@ -128,7 +128,7 @@ export default function IndustrySolutionsMatrix({ onOpenModal }) {
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => onOpenModal?.('demo', ind.title)}
@@ -137,7 +137,7 @@ export default function IndustrySolutionsMatrix({ onOpenModal }) {
                     <span>Request Industry Demo</span>
                     <ArrowRight size={13} />
                   </button>
-                  <span className="text-[11px] font-mono text-slate-400">
+                  <span className="text-xs font-mono text-slate-400">
                     Pre-Configured
                   </span>
                 </div>
