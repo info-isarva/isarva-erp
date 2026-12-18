@@ -1,17 +1,26 @@
 import './globals.css';
-import { Inter, Space_Grotesk } from 'next/font/google';
+import localFont from 'next/font/local';
 import AosInitializer from '../components/AosInitializer';
 
-const inter = Inter({
-  subsets: ['latin'],
+// Site fonts (self-hosted, Fontshare ITF Free Font License: ./fonts/Fontshare-FFL-License.txt).
+// Body text is Satoshi, headings are Cabinet Grotesk. The CSS variable names are kept
+// (--font-inter = body, --font-space-grotesk = headings) so every existing style keeps working.
+const bodyFont = localFont({
+  src: './fonts/Satoshi-Variable.woff2',
+  weight: '300 900',
+  style: 'normal',
   variable: '--font-inter',
   display: 'swap',
+  fallback: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
+const headingFont = localFont({
+  src: './fonts/CabinetGrotesk-Variable.woff2',
+  weight: '100 900',
+  style: 'normal',
   variable: '--font-space-grotesk',
   display: 'swap',
+  fallback: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
 });
 
 export const metadata = {
@@ -58,7 +67,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`${bodyFont.variable} ${headingFont.variable}`}>
       <head>
         <link rel="icon" href="/favicon.png" sizes="any" />
       </head>

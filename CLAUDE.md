@@ -15,7 +15,7 @@ This file overrides the global WordPress/LocalWP defaults. None of the WP rules 
 3. `npm run build` once at the end of a feature/batch, not after every small edit.
 
 ## Mandatory Design Rules
-- Fonts: `Space Grotesk` headings, `Inter` body — inherited from `@layer base` in `globals.css`. Never set fonts per element.
+- Fonts: `Cabinet Grotesk` headings, `Satoshi` body (self-hosted from `src/app/fonts/` via `next/font/local` in `layout.js`; the CSS variables keep their old names `--font-space-grotesk` = headings, `--font-inter` = body) — inherited from `@layer base` in `globals.css`. Never set fonts per element.
 - On `<h1>`–`<h6>` and `<p>`: zero font-size / weight / tracking / leading / color classes (layout classes like `truncate`, `mb-4`, `max-w-*` are fine).
 - Zero arbitrary Tailwind values (`text-[13px]`, `py-[50px]`, `leading-[1.1]`, `text-[#hex]`). Use standard tokens.
 - Zero `.section-title` / `.section-subtitle` / `.card-title` classes.
