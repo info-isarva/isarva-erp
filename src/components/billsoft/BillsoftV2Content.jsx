@@ -10,6 +10,7 @@ import BillingSales from './billing/BillingSales';
 import BillingPurchase from './billing/BillingPurchase';
 import BillingInventory from './billing/BillingInventory';
 import BillingAccounting from './billing/BillingAccounting';
+import BillingCompliance from './billing/BillingCompliance';
 import BillingBranches from './billing/BillingBranches';
 import BillingFeatures from './billing/BillingFeatures';
 import Footer from '../Footer';
@@ -95,6 +96,7 @@ export default function BillsoftV2Content() {
           <BillingPurchase onOpenDemoModal={handleOpenDemoModal} />
           <BillingInventory onOpenDemoModal={handleOpenDemoModal} />
           <BillingAccounting />
+          <BillingCompliance />
           <BillingBranches onOpenDemoModal={handleOpenDemoModal} />
           <BillingFeatures onOpenDemoModal={handleOpenDemoModal} />
         </main>

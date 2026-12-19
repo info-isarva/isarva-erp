@@ -283,12 +283,14 @@ export default function BillingAccounting() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '0px 0px -40px 0px' }}
                   transition={{ duration: 0.5, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex w-1/2 p-1.5 sm:w-1/3 md:w-1/4 lg:w-1/6"
+                  className="flex w-full p-1.5 sm:w-1/3 md:w-1/4 lg:w-1/6"
                 >
-                  <article className="card-shadow-blue flex-1 rounded-2xl border border-slate-200 bg-white p-4 text-left">
+                  <article className="card-shadow-blue flex flex-1 items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-left sm:block">
                     <IconTile icon={o.icon} tone={o.tone} />
-                    <h4 className="mt-3">{o.title}</h4>
-                    {o.text && <span className="mt-1 block text-sm leading-snug text-slate-600">{o.text}</span>}
+                    <div className="min-w-0 sm:mt-3">
+                      <h4>{o.title}</h4>
+                      {o.text && <span className="mt-1 block text-sm leading-snug text-slate-600">{o.text}</span>}
+                    </div>
                   </article>
                 </motion.li>
               ))}
