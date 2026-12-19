@@ -13,7 +13,7 @@ import {
   RingGeometry,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { ball, createStage, ease, loadMark, paintedTexture, softShadow } from '../../scene3d/stage3d';
+import { ball, createBaker, createStage, ease, loadMark, paintedTexture, softShadow } from '../../scene3d/stage3d';
 
 // The 3D billing counter: products are scanned, the bill adds up on the screen, the invoice prints.
 // This file is loaded on demand: three.js must stay out of the first page load.
@@ -324,6 +324,9 @@ export function createBillingCounter(container, { still = false, onEvent } = {})
   bill.paint(null);
   const paper = buildPaper(bill.texture);
 
+  const bake = createBaker({ blend: true });
+  [parts.counter, ...products, ...coins].forEach((item) => bake(item));
+
   const turntable = new Group();
   turntable.add(parts.counter, paper, ...products);
   const ground = new Mesh(new PlaneGeometry(6.2, 3.8), new MeshBasicMaterial({ map: softShadow(), transparent: true, depthWrite: false, toneMapped: false }));
@@ -396,6 +399,9 @@ export function createBillingCounter(container, { still = false, onEvent } = {})
     still,
     view: { fov: 28, distance: 13, height: 3.9, lookY: 0.62 },
     update,
+    onRest() {
+      still = true;
+    },
   });
   stage.scene.add(turntable, backdrop, ground);
   stage.open();

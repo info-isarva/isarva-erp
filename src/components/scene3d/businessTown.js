@@ -11,7 +11,7 @@ import {
   TorusGeometry,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { ball, createStage, ease, loadMark, paintedTexture, softShadow } from './stage3d';
+import { ball, createBaker, createStage, ease, loadMark, paintedTexture, softShadow } from './stage3d';
 
 // The 3D business town: one bill at the shop or the café reaches every other building through Isarva.
 // This file is loaded on demand: three.js must stay out of the first page load.
@@ -325,6 +325,7 @@ export function createBusinessTown(container, { still = false, country = 'IN' } 
   ripple.position.y = 0.06;
   town.add(hub, ripple);
 
+  const bake = createBaker({ blend: true });
   const trees = [[-0.75, -2.45, 1], [-0.2, -2.1, 0.75], [0.6, -2.5, 0.9], [-2.75, 0, 0.85], [2.75, 0, 0.95], [-1.05, 2.55, 0.65], [1.15, 2.5, 0.7]].map(([x, z, size]) => buildTree(m, x, z, size));
   const { person, bag } = buildPerson(m);
   town.add(person, ...trees);
@@ -349,6 +350,11 @@ export function createBusinessTown(container, { still = false, country = 'IN' } 
     sprite.userData.x = PLACES[name][0];
     town.add(sprite);
   });
+  bake(person, [bag]);
+  bake(crate);
+  bake(warehouse, [crate]);
+  [buildings.shop, buildings.cafe, office, phone, plaque, bag, ...clouds].forEach((item) => bake(item));
+  bake(town, [...Object.values(buildings), plaque, person, ...clouds]);
   let bubbleSize = 1;
 
   const ground = new Mesh(new PlaneGeometry(7.4, 6), new MeshBasicMaterial({ map: softShadow(), transparent: true, depthWrite: false, toneMapped: false }));
@@ -420,9 +426,6 @@ export function createBusinessTown(container, { still = false, country = 'IN' } 
     writePhone(money.format(Math.round(before + bill * counted)), 0.6 + smooth(counted) * 0.4);
     phone.position.y = Math.sin(part(at, FROM_HUB[1], FROM_HUB[1] + 0.4) * Math.PI) * 0.14;
 
-    trees.forEach((tree, i) => {
-      tree.rotation.z = Math.sin(time * 1.3 + i) * 0.04;
-    });
     clouds.forEach((cloud, i) => {
       cloud.position.x = cloud.userData.x + Math.sin(time * 0.35 + i * 2) * 0.25;
     });
@@ -437,6 +440,9 @@ export function createBusinessTown(container, { still = false, country = 'IN' } 
     still,
     view: { fov: 24, distance: 13, height: 10, lookY: 0.3 },
     update,
+    onRest() {
+      still = true;
+    },
     resize({ width, height }) {
       // Labels keep a readable size on small screens
       bubbleSize = MathUtils.clamp(460 / Math.min(width, height), 1, 1.4);

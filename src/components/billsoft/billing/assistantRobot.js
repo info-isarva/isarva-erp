@@ -16,7 +16,7 @@ import {
   TubeGeometry,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { ball, createStage, ease, limb, loadMark, paintedTexture, softShadow, v } from '../../scene3d/stage3d';
+import { ball, createBaker, createStage, ease, limb, loadMark, paintedTexture, softShadow, v } from '../../scene3d/stage3d';
 
 // The 3D assistant. Built from simple shapes, so there is no model or image to download.
 // This file is loaded on demand: three.js must stay out of the first page load.
@@ -295,6 +295,11 @@ export function createAssistantRobot(container, { still = false } = {}) {
   shadow.position.set(-0.1, -1.72, 0.7);
   laptop.position.set(-0.85, -1.66, 1.75);
   laptop.rotation.y = 0.2;
+  const bake = createBaker();
+  [parts.typing, parts.pointing, parts.smiling, parts.open, parts.mouth, laptop].forEach((item) => bake(item));
+  bake(parts.body, [parts.typing, parts.pointing]);
+  bake(parts.headPivot, [parts.face, parts.beacon]);
+
   const desktop = new Group();
   desktop.add(backdrop, parts.robot, laptop, shadow);
   plant.position.y = -1.7;
@@ -367,6 +372,10 @@ export function createAssistantRobot(container, { still = false } = {}) {
     still,
     view: { fov: 28, distance: 11, height: 0.7, lookY: 0.35 },
     update,
+    onRest() {
+      still = true;
+      mood = 'done';
+    },
     resize({ width, height, half }) {
       // Wide stages leave room on the right for the floating list and the plant
       const wide = width >= 480;

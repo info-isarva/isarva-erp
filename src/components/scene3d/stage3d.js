@@ -1,10 +1,12 @@
 import {
+  BufferAttribute,
   CanvasTexture,
   CapsuleGeometry,
   DirectionalLight,
   HemisphereLight,
   MathUtils,
   Mesh,
+  MeshStandardMaterial,
   NeutralToneMapping,
   PerspectiveCamera,
   PMREMGenerator,
@@ -15,6 +17,7 @@ import {
   WebGLRenderer,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 // Shared base of the 3D scenes: light, camera, drawing loop and clean-up.
 // Only import this from files that are loaded on demand: three.js must stay out of the first page load.
@@ -55,6 +58,61 @@ export function paintedTexture(width, height, draw) {
   return { texture, paint };
 }
 
+/**
+ * Joins the parts of a group that never move against each other into a few meshes: far fewer draw calls per frame.
+ * Plain colours are stored per corner, so differently coloured parts share one mesh.
+ * `blend` also rounds the shine to two levels, for scenes made of many small parts.
+ * Returns bake(root, moving): everything inside `moving` is left alone.
+ */
+export function createBaker({ blend = false } = {}) {
+  const shared = new Map();
+
+  const plainMaterial = ({ roughness, metalness }) => {
+    const shine = blend && !metalness ? (roughness > 0.5 ? 0.8 : 0.38) : roughness;
+    const id = `${shine}|${metalness}`;
+    if (!shared.has(id)) shared.set(id, new MeshStandardMaterial({ vertexColors: true, roughness: shine, metalness }));
+    return shared.get(id);
+  };
+
+  return function bake(root, moving = []) {
+    root.updateMatrixWorld(true);
+    const toRoot = root.matrixWorld.clone().invert();
+    const sets = new Map();
+    const collect = (item) => {
+      if (moving.includes(item)) return;
+      if (item.isMesh && !item.material.transparent) {
+        const plain = item.material.isMeshStandardMaterial && !item.material.map && !item.material.emissive.getHex();
+        const material = plain ? plainMaterial(item.material) : item.material;
+        if (!sets.has(material)) sets.set(material, []);
+        sets.get(material).push({ item, plain });
+      }
+      item.children.forEach(collect);
+    };
+    collect(root);
+
+    sets.forEach((members, material) => {
+      const pieces = members.map(({ item, plain }) => {
+        const piece = item.geometry.index ? item.geometry.toNonIndexed() : item.geometry.clone();
+        piece.applyMatrix4(toRoot.clone().multiply(item.matrixWorld));
+        if (plain) {
+          const { r, g, b } = item.material.color;
+          const colors = new Float32Array(piece.attributes.position.count * 3);
+          for (let i = 0; i < colors.length; i += 3) colors.set([r, g, b], i);
+          piece.setAttribute('color', new BufferAttribute(colors, 3));
+        }
+        return piece;
+      });
+      const joined = new Mesh(mergeGeometries(pieces), material);
+      pieces.forEach((piece) => piece.dispose());
+      members.forEach(({ item }) => {
+        item.removeFromParent();
+        item.geometry.dispose();
+      });
+      root.add(joined);
+    });
+  };
+}
+
 export function softShadow() {
   const { texture, paint } = paintedTexture(128, 128, (ctx) => {
     const gradient = ctx.createRadialGradient(64, 64, 4, 64, 64, 64);
@@ -77,8 +135,9 @@ export function loadMark(onReady) {
 /**
  * Sets up the scene inside `container`. Throws when the browser has no WebGL.
  * `view`: { fov, distance, height, lookY }. `update(dt, time)` moves things, `resize(size)` places them.
+ * `onRest` is called when the device is too slow for motion: from then on `update` must draw the still picture.
  */
-export function createStage(container, { still, view, update, resize }) {
+export function createStage(container, { still = false, view, update, resize, onRest }) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   // Drawn a little larger than the screen needs, so small writing stays sharp
   const pixelRatio = MathUtils.clamp(window.devicePixelRatio || 1, 1.5, 2);
@@ -116,12 +175,24 @@ export function createStage(container, { still, view, update, resize }) {
   let detail = 0;
   let slow = 0;
   let skip = false;
+  let lag = 0;
 
   const draw = () => renderer.render(scene, camera);
 
   const step = (dt) => {
     time += dt;
     update(dt, time);
+  };
+
+  // Too slow even with the least detail: a clean still picture beats jerky motion.
+  const rest = () => {
+    still = true;
+    running = false;
+    cancelAnimationFrame(frame);
+    window.removeEventListener('pointermove', handlePointer);
+    onRest?.();
+    step(1);
+    draw();
   };
 
   const tick = (now) => {
@@ -135,6 +206,8 @@ export function createStage(container, { still, view, update, resize }) {
     last = now;
     step(Math.min(gap / 1000, 0.12));
     draw();
+    // Very long gaps come from the browser pausing a background tab, not from a slow device
+    if (gap > 900) return;
     if (detail < 2) {
       slow = gap > 34 ? slow + 1 : Math.max(slow - 1, 0);
       if (slow > 12) {
@@ -142,6 +215,10 @@ export function createStage(container, { still, view, update, resize }) {
         slow = 0;
         if (detail === 1) renderer.setPixelRatio(Math.max(pixelRatio * 0.6, 1));
       }
+    } else {
+      // Below about five frames a second
+      lag = gap > 200 ? lag + 1 : Math.max(lag - 1, 0);
+      if (lag > 20) rest();
     }
   };
 
