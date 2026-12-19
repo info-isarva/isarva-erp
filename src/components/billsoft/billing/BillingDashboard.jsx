@@ -4,21 +4,21 @@ import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, Brain, LineChart, ListChecks, PieChart, TrendingUp } from 'lucide-react';
+import { PredictionCard, ProfitLossCard, RecentSalesCard, TopCustomersCard } from './DashboardCards';
 import { Reveal, ScreenFrame, SectionHead, useLoop } from './shared';
 
 const HOME = { src: '/images/billsoft/hero-billsoft.png', w: 1151, h: 858 };
-const FULL = { src: '/images/billsoft/dashboard.png', w: 1600, h: 803 };
-const PROFIT = { src: '/images/billsoft/profit-loss.png', w: 768, h: 284 };
 const STEP_MS = 4500;
 const CARD_SIZES = "(min-width: 1024px) 1600px, 800px";
 
-// crop = exact card bounds in the screenshot [x, y, width, height] in image pixels.
+// `crop` cuts a card out of a real screenshot: [x, y, width, height] in image pixels.
+// `Card` is a drawn card, used where the only screenshots show SAR amounts.
 const VIEWS = [
   { icon: TrendingUp, text: 'Revenue trend graphs (daily / weekly / monthly)', image: HOME, crop: [21, 387, 594, 317], width: '88%' },
-  { icon: ListChecks, text: 'Live transaction overview', image: FULL, crop: [996, 288, 343, 183], width: '74%' },
-  { icon: PieChart, text: 'P&L summary at a glance', image: PROFIT, crop: [17, 5, 734, 269], width: '90%' },
-  { icon: Brain, text: 'AI predictions to plan ahead', image: FULL, crop: [996, 488, 586, 168], width: '90%' },
-  { icon: LineChart, text: 'Deep analytics for longer views, top customers, and performance splits', image: FULL, crop: [260, 574, 720, 176], width: '92%' },
+  { icon: ListChecks, text: 'Live transaction overview', Card: RecentSalesCard, width: '88%' },
+  { icon: PieChart, text: 'P&L summary at a glance', Card: ProfitLossCard, width: '90%' },
+  { icon: Brain, text: 'AI predictions to plan ahead', Card: PredictionCard, width: '90%' },
+  { icon: LineChart, text: 'Deep analytics for longer views, top customers, and performance splits', Card: TopCustomersCard, width: '90%' },
 ];
 
 // Shows one card cut out of a full screenshot.
@@ -159,11 +159,9 @@ export default function BillingDashboard({ onOpenLightbox }) {
               className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-500 via-billsoft-dark to-indigo-950"
               style={{ aspectRatio: 1.22, perspective: 1200 }}
             >
-              {/* Loads every screenshot early so a card never appears blank */}
+              {/* Loads the screenshot early so its card never appears blank */}
               <div className="pointer-events-none absolute inset-0 opacity-0" aria-hidden="true">
-                {[HOME, FULL, PROFIT].map((img) => (
-                  <Image key={img.src} src={img.src} alt="" width={img.w} height={img.h} quality={90} sizes={CARD_SIZES} className="absolute inset-0 h-full w-full" />
-                ))}
+                <Image src={HOME.src} alt="" width={HOME.w} height={HOME.h} quality={90} sizes={CARD_SIZES} className="absolute inset-0 h-full w-full" />
               </div>
 
               {/* Full dashboard, set back and dimmed */}
@@ -190,7 +188,13 @@ export default function BillingDashboard({ onOpenLightbox }) {
                     className="absolute inset-0 flex items-center justify-center"
                   >
                     <div className="rounded-2xl bg-white/20 p-1.5 sm:rounded-3xl sm:p-2.5" style={{ width: view.width, boxShadow: '0 40px 80px -20px rgba(2, 6, 60, 0.65)' }}>
-                      <ScreenshotCard image={view.image} crop={view.crop} alt={view.text} />
+                      {view.Card ? (
+                        <div className="overflow-hidden rounded-xl bg-white sm:rounded-2xl">
+                          <view.Card label={view.text} />
+                        </div>
+                      ) : (
+                        <ScreenshotCard image={view.image} crop={view.crop} alt={view.text} />
+                      )}
                     </div>
                   </motion.div>
                 </AnimatePresence>
