@@ -2,6 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Next 16 only serves listed qualities; 85 and 90 keep the BillSoft screenshots sharp.
+  images: { qualities: [75, 85, 90] },
   async headers() {
     return [
       {
