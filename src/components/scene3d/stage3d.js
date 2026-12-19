@@ -1,0 +1,212 @@
+import {
+  CanvasTexture,
+  CapsuleGeometry,
+  DirectionalLight,
+  HemisphereLight,
+  MathUtils,
+  Mesh,
+  NeutralToneMapping,
+  PerspectiveCamera,
+  PMREMGenerator,
+  Scene,
+  SphereGeometry,
+  SRGBColorSpace,
+  Vector3,
+  WebGLRenderer,
+} from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+
+// Shared base of the 3D scenes: light, camera, drawing loop and clean-up.
+// Only import this from files that are loaded on demand: three.js must stay out of the first page load.
+
+export const v = (x, y, z) => new Vector3(x, y, z);
+
+// Frame-rate independent easing towards a target.
+export const ease = (from, to, speed, dt) => MathUtils.lerp(from, to, 1 - Math.exp(-speed * dt));
+
+export function limb(from, to, radius, material) {
+  const direction = to.clone().sub(from);
+  const mesh = new Mesh(new CapsuleGeometry(radius, direction.length(), 8, 20), material);
+  mesh.position.copy(from).addScaledVector(direction, 0.5);
+  mesh.quaternion.setFromUnitVectors(v(0, 1, 0), direction.normalize());
+  return mesh;
+}
+
+export function ball(radius, material, x = 0, y = 0, z = 0) {
+  const mesh = new Mesh(new SphereGeometry(radius, 24, 16), material);
+  mesh.position.set(x, y, z);
+  return mesh;
+}
+
+// A texture painted with the 2D canvas; call `paint` again to change it.
+export function paintedTexture(width, height, draw) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  texture.anisotropy = 8;
+  const paint = (...args) => {
+    ctx.clearRect(0, 0, width, height);
+    draw(ctx, ...args);
+    texture.needsUpdate = true;
+  };
+  return { texture, paint };
+}
+
+export function softShadow() {
+  const { texture, paint } = paintedTexture(128, 128, (ctx) => {
+    const gradient = ctx.createRadialGradient(64, 64, 4, 64, 64, 64);
+    gradient.addColorStop(0, 'rgba(30, 64, 175, 0.42)');
+    gradient.addColorStop(0.55, 'rgba(30, 64, 175, 0.14)');
+    gradient.addColorStop(1, 'rgba(30, 64, 175, 0)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 128, 128);
+  });
+  paint();
+  return texture;
+}
+
+export function loadMark(onReady) {
+  const image = new Image();
+  image.onload = () => onReady(image);
+  image.src = '/images/isarva-mark.svg';
+}
+
+/**
+ * Sets up the scene inside `container`. Throws when the browser has no WebGL.
+ * `view`: { fov, distance, height, lookY }. `update(dt, time)` moves things, `resize(size)` places them.
+ */
+export function createStage(container, { still, view, update, resize }) {
+  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+  // Drawn a little larger than the screen needs, so small writing stays sharp
+  const pixelRatio = MathUtils.clamp(window.devicePixelRatio || 1, 1.5, 2);
+  renderer.setPixelRatio(pixelRatio);
+  renderer.toneMapping = NeutralToneMapping;
+  renderer.domElement.style.display = 'block';
+  container.appendChild(renderer.domElement);
+
+  const scene = new Scene();
+  const pmrem = new PMREMGenerator(renderer);
+  const room = new RoomEnvironment();
+  const environment = pmrem.fromScene(room, 0.04);
+  scene.environment = environment.texture;
+  scene.environmentIntensity = 0.75;
+  room.dispose();
+  pmrem.dispose();
+
+  const key = new DirectionalLight('#ffffff', 1.6);
+  key.position.set(-3, 5, 6);
+  const rim = new DirectionalLight('#60a5fa', 2.4);
+  rim.position.set(5, 2, -3);
+  scene.add(new HemisphereLight('#ffffff', '#bfdbfe', 0.7), key, rim);
+
+  const camera = new PerspectiveCamera(view.fov, 1, 0.1, 50);
+  camera.position.set(0, view.height, view.distance);
+  camera.lookAt(0, view.lookY, 0);
+
+  const pointer = { x: 0, y: 0, seen: false };
+  let running = false;
+  let disposed = false;
+  let frame = 0;
+  let time = 0;
+  let last = 0;
+  // Computers without a graphics card get less detail, then every second frame only.
+  let detail = 0;
+  let slow = 0;
+  let skip = false;
+
+  const draw = () => renderer.render(scene, camera);
+
+  const step = (dt) => {
+    time += dt;
+    update(dt, time);
+  };
+
+  const tick = (now) => {
+    if (!running) return;
+    frame = requestAnimationFrame(tick);
+    if (detail === 2) {
+      skip = !skip;
+      if (skip) return;
+    }
+    const gap = Math.max(now - last, 0);
+    last = now;
+    step(Math.min(gap / 1000, 0.12));
+    draw();
+    if (detail < 2) {
+      slow = gap > 34 ? slow + 1 : Math.max(slow - 1, 0);
+      if (slow > 12) {
+        detail += 1;
+        slow = 0;
+        if (detail === 1) renderer.setPixelRatio(Math.max(pixelRatio * 0.6, 1));
+      }
+    }
+  };
+
+  const fit = () => {
+    const { clientWidth: width, clientHeight: height } = container;
+    if (!width || !height) return;
+    renderer.setSize(width, height);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    const half = Math.tan(MathUtils.degToRad(view.fov / 2)) * view.distance * camera.aspect;
+    resize?.({ width, height, half });
+    if (!running) draw();
+  };
+
+  const handlePointer = (event) => {
+    if (event.pointerType === 'touch') return;
+    const box = container.getBoundingClientRect();
+    pointer.seen = true;
+    pointer.x = MathUtils.clamp((event.clientX - (box.left + box.width * 0.4)) / (window.innerWidth * 0.5), -1, 1);
+    pointer.y = MathUtils.clamp((event.clientY - (box.top + box.height * 0.4)) / (window.innerHeight * 0.5), -1, 1);
+  };
+
+  const observer = new ResizeObserver(fit);
+
+  return {
+    scene,
+    pointer,
+    // Call once everything is in the scene.
+    open() {
+      if (still) step(1);
+      observer.observe(container);
+      fit();
+      if (!still) window.addEventListener('pointermove', handlePointer, { passive: true });
+    },
+    // For changes that arrive later, such as the logo.
+    refresh() {
+      if (!disposed && !running) draw();
+    },
+    setRunning(next) {
+      if (still || disposed || next === running) return;
+      running = next;
+      if (running) {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      } else {
+        cancelAnimationFrame(frame);
+      }
+    },
+    dispose() {
+      disposed = true;
+      running = false;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('pointermove', handlePointer);
+      scene.traverse((item) => {
+        item.geometry?.dispose();
+        [item.material].flat().forEach((material) => {
+          material?.map?.dispose();
+          material?.dispose();
+        });
+      });
+      environment.dispose();
+      renderer.dispose();
+      renderer.forceContextLoss();
+      renderer.domElement.remove();
+    },
+  };
+}

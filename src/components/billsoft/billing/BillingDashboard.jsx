@@ -1,141 +1,142 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
-import { ArrowRight, Brain, LineChart, ListChecks, PieChart, TrendingUp } from 'lucide-react';
-import { PredictionCard, ProfitLossCard, RecentSalesCard, TopCustomersCard } from './DashboardCards';
+import React, { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, Brain, ChevronDown, LineChart, ListChecks, PieChart, TrendingUp } from 'lucide-react';
+import { PredictionCard, ProfitLossCard, RecentSalesCard, RevenueCard, TopCustomersCard } from './DashboardCards';
 import { Reveal, ScreenFrame, SectionHead, useLoop } from './shared';
 
-const HOME = { src: '/images/billsoft/hero-billsoft.png', w: 1151, h: 858 };
 const STEP_MS = 4500;
-const CARD_SIZES = "(min-width: 1024px) 1600px, 800px";
+// Revenue stays longer, so its graph can morph through daily, weekly and monthly.
+const REVENUE_MS = 7000;
 
-// `crop` cuts a card out of a real screenshot: [x, y, width, height] in image pixels.
-// `Card` is a drawn card, used where the only screenshots show SAR amounts.
+// `area` places the card on the dashboard (6 columns).
 const VIEWS = [
-  { icon: TrendingUp, text: 'Revenue trend graphs (daily / weekly / monthly)', image: HOME, crop: [21, 387, 594, 317], width: '88%' },
-  { icon: ListChecks, text: 'Live transaction overview', Card: RecentSalesCard, width: '88%' },
-  { icon: PieChart, text: 'P&L summary at a glance', Card: ProfitLossCard, width: '90%' },
-  { icon: Brain, text: 'AI predictions to plan ahead', Card: PredictionCard, width: '90%' },
-  { icon: LineChart, text: 'Deep analytics for longer views, top customers, and performance splits', Card: TopCustomersCard, width: '90%' },
+  { icon: TrendingUp, text: 'Revenue trend graphs (daily / weekly / monthly)', Card: RevenueCard, area: 'order-1 col-span-3 xl:col-span-4' },
+  { icon: ListChecks, text: 'Live transaction overview', Card: RecentSalesCard, area: 'order-3 col-span-2' },
+  { icon: PieChart, text: 'P&L summary at a glance', Card: ProfitLossCard, area: 'order-2 col-span-3 xl:col-span-2' },
+  { icon: Brain, text: 'AI predictions to plan ahead', Card: PredictionCard, area: 'order-4 col-span-2' },
+  { icon: LineChart, text: 'Deep analytics for longer views, top customers, and performance splits', Card: TopCustomersCard, area: 'order-5 col-span-2' },
 ];
 
-// Shows one card cut out of a full screenshot.
-function ScreenshotCard({ image, crop, alt }) {
-  const [x, y, w, h] = crop;
-  return (
-    <div className="relative overflow-hidden rounded-xl bg-white sm:rounded-2xl" style={{ aspectRatio: w / h }}>
-      <Image
-        src={image.src}
-        alt={alt}
-        width={image.w}
-        height={image.h}
-        quality={90}
-        sizes={CARD_SIZES}
-        loading="eager"
-        className="absolute max-w-none"
-        style={{ width: `${(image.w / w) * 100}%`, height: 'auto', left: `${(-x / w) * 100}%`, top: `${(-y / h) * 100}%` }}
-      />
-    </div>
-  );
+// Tablets and up show the whole dashboard; phones open one card under its point.
+function useWide() {
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 768px)');
+    const update = () => setWide(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  return wide;
 }
 
 export default function BillingDashboard({ onOpenLightbox }) {
   const [active, setActive] = useState(0);
   const [touched, setTouched] = useState(false);
-  const [ref, looping] = useLoop();
+  // How often each card was spotlighted again; a new number replays that card.
+  const [plays, setPlays] = useState(() => VIEWS.map(() => 0));
   const reduced = useReducedMotion();
-  const stageRef = useRef(null);
-  const playing = looping && !touched;
-  const view = VIEWS[active];
+  const [ref, looping] = useLoop();
+  const wide = useWide();
+  // Phones never auto-advance: opening a card there would push the page around.
+  const playing = looping && wide && !touched;
 
-  // Pointer parallax: the lifted card moves more than the screen behind it.
-  const px = useSpring(useMotionValue(0), { stiffness: 80, damping: 18 });
-  const py = useSpring(useMotionValue(0), { stiffness: 80, damping: 18 });
-  const backX = useTransform(px, (v) => v * -14);
-  const backY = useTransform(py, (v) => v * -10);
-  const cardX = useTransform(px, (v) => v * 26);
-  const cardY = useTransform(py, (v) => v * 18);
-  const cardRotateY = useTransform(px, (v) => v * 10);
-  const cardRotateX = useTransform(py, (v) => v * -8);
+  const stepMs = active === 0 ? REVENUE_MS : STEP_MS;
+
+  const spotlight = useCallback((i) => {
+    setActive(i);
+    if (!reduced) setPlays((list) => list.map((n, at) => (at === i ? n + 1 : n)));
+  }, [reduced]);
 
   useEffect(() => {
     if (!playing) return undefined;
-    const timer = setTimeout(() => setActive((i) => (i + 1) % VIEWS.length), STEP_MS);
+    const timer = setTimeout(() => spotlight((active + 1) % VIEWS.length), stepMs);
     return () => clearTimeout(timer);
-  }, [playing, active]);
+  }, [playing, active, stepMs, spotlight]);
 
   const handlePick = (i) => {
     setTouched(true);
-    setActive(i);
+    if (i !== active) spotlight(i);
   };
 
-  const handleMove = (event) => {
-    if (reduced || event.pointerType !== 'mouse') return;
-    const box = stageRef.current.getBoundingClientRect();
-    px.set((event.clientX - box.left) / box.width - 0.5);
-    py.set((event.clientY - box.top) / box.height - 0.5);
-  };
-
-  const handleLeave = () => {
-    px.set(0);
-    py.set(0);
-  };
+  // The revenue graph morphs by itself; the other cards start again from a fresh mount.
+  const renderCard = (Card, i) =>
+    i === 0 ? <Card playing={looping && active === 0} /> : <Card key={plays[i]} replay={plays[i] > 0} />;
 
   return (
     <section id="dashboard" className="scroll-mt-20 border-y border-slate-200 bg-blue-50 section-padding-sm !py-10 lg:!py-14">
       <div className="site-container">
         <SectionHead label="Smart Dashboard" title="See Your Business Clearly" tagline="One screen for sales, money, and trends — no guesswork." />
 
-        <div ref={ref} className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
-          <div className="text-left lg:col-span-5">
+        <div ref={ref} className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+          <div className="text-left lg:col-span-4">
             <Reveal>
-              <p className="mb-6">
+              <p className="mb-5">
                 Your dashboard shows what is happening in the business right now. Track revenue trends, daily
                 transactions, P&amp;L summary, and AI predictions, then open deep analytics when you need a closer look.
               </p>
             </Reveal>
 
-            <ul className="mb-6 space-y-1">
-              {VIEWS.map(({ icon: Icon, text }, i) => {
+            <ul className="mb-6 space-y-2 md:grid md:grid-cols-2 md:gap-2 md:space-y-0 lg:block lg:space-y-1">
+              {VIEWS.map(({ icon: Icon, text, Card }, i) => {
                 const isActive = i === active;
                 return (
-                  <li key={text}>
+                  <li
+                    key={text}
+                    className={`relative overflow-hidden rounded-2xl border transition-colors md:last:col-span-2 duration-300 ${
+                      isActive ? 'border-blue-300 bg-white' : 'border-slate-200 bg-white/60 hover:bg-white lg:border-transparent lg:bg-transparent'
+                    }`}
+                  >
                     <button
                       type="button"
                       onClick={() => handlePick(i)}
                       aria-pressed={isActive}
-                      className={`group relative flex w-full items-center gap-4 rounded-2xl p-3 text-left text-base transition-colors duration-300 ${
+                      className={`flex w-full items-center gap-3 p-3 text-left text-base transition-colors duration-300 ${
                         isActive ? 'font-semibold text-slate-900' : 'font-medium text-slate-600 hover:text-slate-900'
                       }`}
                     >
-                      {isActive && (
-                        <motion.span
-                          layoutId="billingDashboardActive"
-                          transition={{ type: 'spring', stiffness: 260, damping: 30 }}
-                          className="absolute inset-0 overflow-hidden rounded-2xl border border-blue-200 bg-white"
-                        >
-                          {playing && (
-                            <motion.span
-                              key={active}
-                              initial={{ scaleX: 0 }}
-                              animate={{ scaleX: 1 }}
-                              transition={{ duration: STEP_MS / 1000, ease: 'linear' }}
-                              className="absolute inset-x-0 bottom-0 h-1 origin-left bg-billsoft"
-                            />
-                          )}
-                        </motion.span>
-                      )}
                       <span
-                        className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${
                           isActive ? 'bg-billsoft text-white' : 'bg-blue-100 text-billsoft'
                         }`}
                       >
-                        <Icon size={20} />
+                        <Icon size={19} />
                       </span>
-                      <span className="relative">{text}</span>
+                      <span className="min-w-0 flex-1 leading-snug">{text}</span>
+                      <ChevronDown
+                        size={18}
+                        className={`shrink-0 text-slate-500 transition-transform duration-300 md:hidden ${isActive ? 'rotate-180' : ''}`}
+                        aria-hidden="true"
+                      />
                     </button>
+
+                    {playing && isActive && (
+                      <motion.span
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: stepMs / 1000, ease: 'linear' }}
+                        className="absolute inset-x-0 bottom-0 h-1 origin-left bg-billsoft"
+                        aria-hidden="true"
+                      />
+                    )}
+
+                    <AnimatePresence initial={false}>
+                      {isActive && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                          className="md:hidden"
+                        >
+                          <div className="border-t border-slate-200 p-4">
+                            {renderCard(Card, i)}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </li>
                 );
               })}
@@ -143,7 +144,7 @@ export default function BillingDashboard({ onOpenLightbox }) {
 
             <button
               type="button"
-              onClick={() => onOpenLightbox(HOME.src, 'Isarva Billing Software dashboard')}
+              onClick={() => onOpenLightbox('/images/billsoft/hero-billsoft.png', 'Isarva Billing Software dashboard')}
               className="billsoft-primary-btn-blue w-full sm:w-auto"
             >
               <span>Explore the Dashboard</span>
@@ -151,54 +152,35 @@ export default function BillingDashboard({ onOpenLightbox }) {
             </button>
           </div>
 
-          <Reveal className="order-first lg:order-none lg:col-span-7">
-            <div
-              ref={stageRef}
-              onPointerMove={handleMove}
-              onPointerLeave={handleLeave}
-              className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-500 via-billsoft-dark to-indigo-950"
-              style={{ aspectRatio: 1.22, perspective: 1200 }}
-            >
-              {/* Loads the screenshot early so its card never appears blank */}
-              <div className="pointer-events-none absolute inset-0 opacity-0" aria-hidden="true">
-                <Image src={HOME.src} alt="" width={HOME.w} height={HOME.h} quality={90} sizes={CARD_SIZES} className="absolute inset-0 h-full w-full" />
-              </div>
-
-              {/* Full dashboard, set back and dimmed */}
-              <motion.div style={{ x: backX, y: backY }} className="absolute left-12 top-12 w-full opacity-30" aria-hidden="true">
-                <div style={{ transform: 'rotateX(8deg) rotateY(-12deg) rotateZ(2deg)' }}>
-                  <ScreenFrame>
-                    <Image src={HOME.src} alt="" width={HOME.w} height={HOME.h} sizes="(min-width: 1024px) 55vw, 92vw" className="h-auto w-full" />
-                  </ScreenFrame>
-                </div>
-              </motion.div>
-
-              {/* The matching card, lifted out of the screen */}
-              <motion.div
-                style={{ x: cardX, y: cardY, rotateX: cardRotateX, rotateY: cardRotateY, transformStyle: 'preserve-3d' }}
-                className="absolute inset-0"
-              >
-                <AnimatePresence initial={false}>
-                  <motion.div
-                    key={active}
-                    initial={{ opacity: 0, scale: 0.72, y: 50, rotateX: 24 }}
-                    animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
-                    exit={{ opacity: 0, scale: 1.06, y: -36 }}
-                    transition={{ type: 'spring', stiffness: 150, damping: 21 }}
-                    className="absolute inset-0 flex items-center justify-center"
-                  >
-                    <div className="rounded-2xl bg-white/20 p-1.5 sm:rounded-3xl sm:p-2.5" style={{ width: view.width, boxShadow: '0 40px 80px -20px rgba(2, 6, 60, 0.65)' }}>
-                      {view.Card ? (
-                        <div className="overflow-hidden rounded-xl bg-white sm:rounded-2xl">
-                          <view.Card label={view.text} />
+          {/* The whole dashboard, with the chosen card in the spotlight */}
+          <Reveal className="hidden md:order-first md:block lg:order-none lg:col-span-8">
+            <div className="rounded-2xl" style={{ boxShadow: '0 30px 60px -24px rgba(37, 99, 235, 0.35)' }}>
+              <ScreenFrame>
+                <div className="grid grid-cols-6 gap-3 bg-slate-50 p-4 text-left">
+                  {VIEWS.map(({ text, Card, area }, i) => {
+                    const isActive = i === active;
+                    return (
+                      <motion.div
+                        key={text}
+                        onClick={() => handlePick(i)}
+                        initial={false}
+                        animate={{
+                          scale: isActive ? 1.025 : 1,
+                          boxShadow: isActive ? '0 18px 36px -12px rgba(37, 99, 235, 0.4)' : '0 1px 2px 0 rgba(15, 23, 42, 0.05)',
+                        }}
+                        transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+                        className={`relative min-w-0 cursor-pointer rounded-xl border bg-white p-4 outline outline-2 transition-colors duration-300 ${area} ${
+                          isActive ? 'z-10 border-transparent outline-billsoft' : 'border-slate-200 outline-transparent hover:border-blue-300'
+                        }`}
+                      >
+                        <div className={`h-full transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-85'}`}>
+                          {renderCard(Card, i)}
                         </div>
-                      ) : (
-                        <ScreenshotCard image={view.image} crop={view.crop} alt={view.text} />
-                      )}
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </motion.div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </ScreenFrame>
             </div>
           </Reveal>
         </div>

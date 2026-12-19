@@ -1,10 +1,13 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useCallback, useState } from 'react';
 import Image from 'next/image';
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowRight, BarChart3, Building2, FileText, PackageCheck, Send, Zap } from 'lucide-react';
-import { Badge, DotBackground, Reveal, ScreenFrame } from './shared';
+import Scene3D from '../../scene3d/Scene3D';
+import { Badge, DotBackground, Reveal, ScreenFrame, useLoop } from './shared';
+
+const loadCounter = () => import('./billingCounter').then((scene) => scene.createBillingCounter);
 
 const PILLS = [
   { text: 'Multi-Branch Ready', tone: 'border-emerald-200 bg-emerald-50 text-emerald-800', dot: 'bg-emerald-600' },
@@ -20,18 +23,19 @@ const TRUST = [
   { icon: Building2, title: 'Multi-Branch', text: 'One system for every location' },
 ];
 
-function FloatingBadge({ icon: Icon, title, text, className, depth, delay, still }) {
+// `pops` goes up each time the counter does what the badge says, and the badge jumps.
+function FloatingBadge({ icon: Icon, title, text, className, delay, pops }) {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      style={{ z: depth }}
       className={`absolute ${className}`}
     >
       <motion.div
-        animate={still ? undefined : { y: [0, -8, 0] }}
-        transition={{ duration: 5, delay, repeat: Infinity, ease: 'easeInOut' }}
+        key={pops}
+        animate={pops ? { scale: [1, 1.12, 1], y: [0, -8, 0] } : undefined}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
         className="flex items-center gap-2.5 rounded-2xl border bg-white px-3 py-2.5 text-left card-shadow-blue sm:px-4 sm:py-3"
       >
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-billsoft text-white">
@@ -47,25 +51,9 @@ function FloatingBadge({ icon: Icon, title, text, className, depth, delay, still
 }
 
 export default function BillingHero({ onOpenDemoModal, onOpenBrochureModal }) {
-  const reduced = useReducedMotion();
-  const stageRef = useRef(null);
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const spring = { stiffness: 90, damping: 18 };
-  const rotateY = useSpring(useTransform(px, [-0.5, 0.5], [-15, -3]), spring);
-  const rotateX = useSpring(useTransform(py, [-0.5, 0.5], [9, 1]), spring);
-
-  const handleMove = (event) => {
-    if (reduced || event.pointerType !== 'mouse') return;
-    const box = stageRef.current.getBoundingClientRect();
-    px.set((event.clientX - box.left) / box.width - 0.5);
-    py.set((event.clientY - box.top) / box.height - 0.5);
-  };
-
-  const handleLeave = () => {
-    px.set(0);
-    py.set(0);
-  };
+  const [stageRef, looping] = useLoop();
+  const [pops, setPops] = useState({ scan: 0, invoice: 0 });
+  const handleEvent = useCallback((name) => setPops((all) => ({ ...all, [name]: all[name] + 1 })), []);
 
   return (
     <section id="overview" className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-blue-50 via-slate-50 to-white section-padding-sm !py-10 lg:!py-14">
@@ -128,36 +116,22 @@ export default function BillingHero({ onOpenDemoModal, onOpenBrochureModal }) {
             </div>
           </div>
 
-          <div
-            ref={stageRef}
-            onPointerMove={handleMove}
-            onPointerLeave={handleLeave}
-            className="relative w-full px-2 pb-10 pt-6 sm:px-8 lg:col-span-5 lg:px-0 lg:pl-2"
-            style={{ perspective: 1300 }}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 60, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-              style={{ rotateX: reduced ? 0 : rotateX, rotateY: reduced ? 0 : rotateY, transformStyle: 'preserve-3d' }}
-              className="relative"
-            >
-              <div className="absolute inset-0 rounded-3xl bg-blue-300/50" style={{ transform: 'translate3d(22px, 26px, -70px)' }} aria-hidden="true" />
-              <ScreenFrame className="card-shadow-blue">
-                <Image
-                  src="/images/billsoft/hero-billsoft.png"
-                  alt="Isarva Billing Software dashboard with revenue, orders, tax and recent sales"
-                  width={1151}
-                  height={858}
-                  priority
-                  quality={85}
-                  sizes="(min-width: 1024px) 40vw, 92vw"
-                  className="h-auto w-full"
-                />
-              </ScreenFrame>
-              <FloatingBadge icon={Send} title="Invoice Sent" text="Email & WhatsApp" depth={70} delay={0.7} still={reduced} className="-top-5 right-3 sm:-right-6" />
-              <FloatingBadge icon={PackageCheck} title="Stock Updated" text="Live across branches" depth={110} delay={0.95} still={reduced} className="-bottom-7 left-4 sm:-left-6 lg:left-8" />
-            </motion.div>
+          <div ref={stageRef} className="relative mx-auto aspect-square w-full max-w-lg lg:col-span-5 lg:max-w-none">
+            <span className="sr-only">A billing counter scanning products, adding up the bill and printing a GST invoice.</span>
+            <Scene3D
+              load={loadCounter}
+              running={looping}
+              onEvent={handleEvent}
+              fallback={
+                <div className="absolute inset-0 flex items-center">
+                  <ScreenFrame className="card-shadow-blue">
+                    <Image src="/images/billsoft/hero-billsoft.png" alt="" width={1151} height={858} sizes="(min-width: 1024px) 40vw, 92vw" className="h-auto w-full" />
+                  </ScreenFrame>
+                </div>
+              }
+            />
+            <FloatingBadge icon={Send} title="Invoice Sent" text="Email & WhatsApp" delay={0.7} pops={pops.invoice} className="-top-3 right-0 sm:top-2" />
+            <FloatingBadge icon={PackageCheck} title="Stock Updated" text="Live across branches" delay={0.95} pops={pops.scan} className="-bottom-6 left-0 sm:bottom-2" />
           </div>
         </div>
       </div>

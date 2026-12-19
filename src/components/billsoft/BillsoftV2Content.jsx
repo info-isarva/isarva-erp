@@ -6,6 +6,7 @@ import { MotionConfig } from 'framer-motion';
 import BillingHero from './billing/BillingHero';
 import BillingWhy from './billing/BillingWhy';
 import BillingDashboard from './billing/BillingDashboard';
+import BillingAssistant from './billing/BillingAssistant';
 import BillingSales from './billing/BillingSales';
 import BillingPurchase from './billing/BillingPurchase';
 import BillingInventory from './billing/BillingInventory';
@@ -92,6 +93,7 @@ export default function BillsoftV2Content() {
           <BillingHero onOpenDemoModal={handleOpenDemoModal} onOpenBrochureModal={handleOpenBrochureModal} />
           <BillingWhy />
           <BillingDashboard onOpenLightbox={handleOpenLightbox} />
+          <BillingAssistant onOpenDemoModal={handleOpenDemoModal} />
           <BillingSales onOpenDemoModal={handleOpenDemoModal} />
           <BillingPurchase onOpenDemoModal={handleOpenDemoModal} />
           <BillingInventory onOpenDemoModal={handleOpenDemoModal} />

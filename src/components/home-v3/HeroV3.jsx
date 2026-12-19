@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import ErpOverviewVisual from '../hero-visuals/ErpOverviewVisual';
+import ErpTownVisual from '../hero-visuals/ErpTownVisual';
 import RestaurantPosVisual from '../hero-visuals/RestaurantPosVisual';
 import BillsoftVisual from '../hero-visuals/BillsoftVisual';
 import HrmsVisual from '../hero-visuals/HrmsVisual';
@@ -10,7 +10,7 @@ import CrmVisual from '../hero-visuals/CrmVisual';
 
 // Slides whose picture is drawn in code instead of a photo (matched by the image path, so a new image set in /admin still wins).
 const CODED_VISUALS = {
-  '/images/hero-erp-overview.jpg': ErpOverviewVisual,
+  '/images/hero-erp-overview.jpg': ErpTownVisual,
   '/images/hero-restaurant-pos.jpg': RestaurantPosVisual,
   '/images/hero-billsoft.jpg': BillsoftVisual,
   '/images/hero-hrms.jpg': HrmsVisual,
@@ -42,6 +42,7 @@ import {
   Cpu
 } from 'lucide-react';
 import FlagIcon from '../FlagIcon';
+import HeroBackdrop, { HeroSun } from './HeroBackdrop';
 
 const ICON_MAP = {
   Layers,
@@ -436,16 +437,8 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
   }, [safeActiveIndex]);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#eaf5f0] via-[#f2faf6] to-[#e4f4ed] section-padding-sm border-b border-[#d2ecdf]">
-      {/* Subtle Ambient Radial Glows tailored to current theme color */}
-      <div
-        className="absolute top-0 right-1/4 w-[600px] h-[600px] rounded-full blur-3xl pointer-events-none transition-colors duration-1000 opacity-20 animate-hero-breathe"
-        style={{ backgroundColor: currentSlide.themeColor }}
-      />
-      <div
-        className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-[#007a55]/10 rounded-full blur-3xl pointer-events-none animate-hero-breathe"
-        style={{ animationDelay: '3.5s' }}
-      />
+    <section className="relative overflow-hidden bg-white section-padding-sm border-b border-slate-200">
+      <HeroBackdrop slideId={currentSlide.id} />
 
       <div className="site-container relative z-10">
 
@@ -697,6 +690,7 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
             >
               {/* Stacked slides: the old one hides at once and only the new one fades in, so two never show together */}
               <div className={`relative w-full overflow-hidden ${CODED_VISUALS[currentSlide.image] ? 'aspect-square sm:aspect-[16/10] lg:aspect-square bg-transparent' : 'aspect-[16/11] sm:aspect-[16/10] bg-slate-100'}`}>
+                {CODED_VISUALS[currentSlide.image] && <HeroSun slideId={currentSlide.id} />}
                 {slides.map((slide, index) => {
                   const isActive = index === safeActiveIndex;
                   return (

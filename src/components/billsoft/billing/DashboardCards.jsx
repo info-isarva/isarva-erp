@@ -1,28 +1,176 @@
-import React from 'react';
+'use client';
 
-// Dashboard cards drawn in the app's own style with sample rupee figures.
-// SVG, so each card scales like a screenshot and stays sharp on any screen.
-const INK = '#0f172a';
-const MUTED = '#64748b';
-const LINE = '#e2e8f0';
-const BLUE = '#2563eb';
-const SOFT = '#dbeafe';
-const GREEN = '#047857';
+import React, { useEffect, useRef, useState } from 'react';
+import { animate, motion, useInView, useReducedMotion } from 'framer-motion';
 
-function Card({ height, label, children }) {
+// The five dashboard cards, with sample figures that agree with each other:
+// revenue ₹10,00,000 → gross profit ₹3,20,000 − expenses ₹1,95,000 = net profit ₹1,25,000 (12.5%).
+// The prediction is 5% above that, and customer shares are of the same revenue.
+// `replay` means the card was mounted again to play its animation once more.
+const EASE = [0.22, 1, 0.36, 1];
+const ONCE = { once: true, margin: '0px 0px -60px 0px' };
+const format = (n) => Math.round(n).toLocaleString('en-IN');
+
+// Counts up the first time it is seen, then runs from the old value to the new one when `to` changes.
+// The final value is in the HTML, so it is right without motion too.
+function CountUp({ to, prefix = '', replay = false }) {
+  const ref = useRef(null);
+  const shown = useRef(0);
+  const seen = useInView(ref, ONCE);
+  const reduced = useReducedMotion();
+  // Never changes after mount, so React leaves the animated text alone.
+  const [firstText] = useState(() => prefix + format(replay ? 0 : to));
+
+  useEffect(() => {
+    if (!seen) return undefined;
+    const show = (v) => {
+      shown.current = v;
+      if (ref.current) ref.current.textContent = prefix + format(v);
+    };
+    if (reduced) {
+      show(to);
+      return undefined;
+    }
+    const controls = animate(shown.current, to, { duration: 1.2, ease: EASE, onUpdate: show });
+    return () => controls.stop();
+  }, [seen, reduced, to, prefix]);
+
+  return <span ref={ref} className="tabular-nums">{firstText}</span>;
+}
+
+function Header({ title, note }) {
   return (
-    <svg viewBox={`0 0 440 ${height}`} role="img" aria-label={label} className="block h-auto w-full" fill={INK} fontSize="14">
-      {children}
-    </svg>
+    <div className="mb-3 flex items-baseline justify-between gap-2">
+      <span className="text-sm font-bold text-slate-900">{title}</span>
+      {note && <span className="shrink-0 text-xs text-slate-600">{note}</span>}
+    </div>
   );
 }
 
-function Title({ children, note }) {
+function Change({ children }) {
+  return <span className="text-xs font-semibold text-emerald-700">{children}</span>;
+}
+
+function Ring({ percent }) {
+  const length = 2 * Math.PI * 26;
   return (
-    <>
-      <text x="20" y="34" fontSize="17" fontWeight="700">{children}</text>
-      {note && <text x="420" y="34" textAnchor="end" fill={MUTED} fontSize="13">{note}</text>}
-    </>
+    <span className="relative flex h-16 w-16 shrink-0 items-center justify-center">
+      <svg viewBox="0 0 64 64" className="absolute inset-0 -rotate-90" aria-hidden="true">
+        <circle cx="32" cy="32" r="26" fill="none" strokeWidth="7" className="stroke-blue-100" />
+        <motion.circle
+          cx="32" cy="32" r="26" fill="none" strokeWidth="7" strokeLinecap="round" className="stroke-billsoft"
+          strokeDasharray={length}
+          initial={{ strokeDashoffset: length }}
+          whileInView={{ strokeDashoffset: length * (1 - percent / 100) }}
+          viewport={ONCE}
+          transition={{ duration: 1.1, delay: 0.2, ease: EASE }}
+        />
+      </svg>
+      <span className="text-xs font-bold text-slate-900">{percent}%</span>
+    </span>
+  );
+}
+
+// Every view has the same number of points, so the line can morph from one to the next.
+// Today matches the recent sales below, and this month matches the P&L card.
+const RANGES = [
+  { name: 'Daily', labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], values: [44000, 36000, 47000, 41000, 50000, 54540], change: '9.1%' },
+  { name: 'Weekly', labels: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 5', 'Wk 6'], values: [225000, 198000, 216000, 204000, 246000, 267540], change: '8.8%' },
+  { name: 'Monthly', labels: ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'], values: [720000, 780000, 750000, 860000, 920000, 1000000], change: '8.7%' },
+].map((range) => {
+  const min = Math.min(...range.values);
+  const max = Math.max(...range.values);
+  const points = range.values.map((v, i) => [
+    Math.round((i / (range.values.length - 1)) * 100),
+    Math.round(74 - ((v - min) / (max - min)) * 62),
+  ]);
+  const line = points.reduce((d, [x, y], i) => {
+    if (i === 0) return `M${x} ${y}`;
+    const [px, py] = points[i - 1];
+    const mid = Math.round((px + x) / 2);
+    return `${d} C${mid} ${py} ${mid} ${y} ${x} ${y}`;
+  }, '');
+  return { ...range, total: range.values[range.values.length - 1], line, area: `${line} L100 100 L0 100 Z`, endY: points[points.length - 1][1] };
+});
+const MONTHLY = RANGES.length - 1;
+const RANGE_MS = 2200;
+const MORPH = { duration: 0.9, ease: EASE };
+
+// While in the spotlight the graph morphs Daily → Weekly → Monthly, unless the visitor picks a range.
+export function RevenueCard({ playing = false }) {
+  const [view, setView] = useState(MONTHLY);
+  const [picked, setPicked] = useState(false);
+  const { total, change, labels, line, area, endY } = RANGES[view];
+
+  useEffect(() => {
+    if (!playing || picked) return undefined;
+    setView(0);
+    const timers = [1, 2].map((v) => setTimeout(() => setView(v), v * RANGE_MS));
+    return () => timers.forEach(clearTimeout);
+  }, [playing, picked]);
+
+  const handleRange = (i) => {
+    setPicked(true);
+    setView(i);
+  };
+
+  return (
+    <div className="flex h-full flex-col">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <span className="text-sm font-bold text-slate-900">Revenue trend</span>
+        <span className="flex gap-1 text-xs font-medium text-slate-600">
+          {RANGES.map(({ name }, i) => (
+            <button
+              key={name}
+              type="button"
+              onClick={() => handleRange(i)}
+              aria-pressed={i === view}
+              className={`rounded-md px-1.5 py-1 transition-colors duration-300 ${
+                i === view ? 'bg-blue-100 font-semibold text-billsoft-dark' : 'hover:bg-slate-100'
+              }`}
+            >
+              {name}
+            </button>
+          ))}
+        </span>
+      </div>
+      <span className="flex flex-wrap items-baseline gap-x-2">
+        <span className="text-2xl font-bold text-slate-900"><CountUp to={total} prefix="₹" /></span>
+        <Change>▲ {change}</Change>
+      </span>
+      <div className="relative mr-1.5 mt-3 min-h-28 flex-1" aria-hidden="true">
+        <span className="absolute inset-0 flex flex-col justify-between">
+          {[0, 1, 2, 3].map((i) => <span key={i} className="h-px bg-slate-200" />)}
+        </span>
+        <motion.div
+          className="absolute inset-0"
+          initial={{ clipPath: 'inset(-8px 100% -8px 0)' }}
+          whileInView={{ clipPath: 'inset(-8px -8px -8px 0)' }}
+          viewport={ONCE}
+          transition={{ duration: 1.4, delay: 0.2, ease: 'easeInOut' }}
+        >
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-full w-full overflow-visible">
+            <motion.path initial={false} animate={{ d: area }} transition={MORPH} className="fill-blue-100/70" />
+            <motion.path initial={false} animate={{ d: line }} transition={MORPH} fill="none" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="stroke-billsoft" />
+          </svg>
+          <motion.span
+            className="absolute right-0 -mr-1.5 -mt-1.5 h-3 w-3 rounded-full bg-billsoft ring-2 ring-white"
+            initial={false}
+            animate={{ top: `${endY}%` }}
+            transition={MORPH}
+          />
+        </motion.div>
+      </div>
+      <motion.span
+        key={view}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+        className="mt-2 flex justify-between text-xs text-slate-600"
+      >
+        {labels.map((label) => <span key={label}>{label}</span>)}
+      </motion.span>
+    </div>
   );
 }
 
@@ -32,114 +180,119 @@ const SALES = [
   { doc: 'SAL-0146', customer: 'City Electronics', amount: '₹26,800', paid: false },
 ];
 
-export function RecentSalesCard({ label }) {
+export function RecentSalesCard() {
   return (
-    <Card height={222} label={label}>
-      <Title note="Today">Recent sales</Title>
-      <g fill={MUTED} fontSize="13">
-        <text x="20" y="66">Document</text>
-        <text x="112" y="66">Customer</text>
-        <text x="320" y="66" textAnchor="end">Amount</text>
-        <text x="420" y="66" textAnchor="end">Status</text>
-      </g>
-      {SALES.map((s, i) => {
-        const y = 78 + i * 46;
-        return (
-          <g key={s.doc}>
-            <line x1="20" x2="420" y1={y} y2={y} stroke={LINE} />
-            <text x="20" y={y + 28} fontWeight="500">{s.doc}</text>
-            <text x="112" y={y + 28}>{s.customer}</text>
-            <text x="320" y={y + 28} textAnchor="end" fontWeight="700">{s.amount}</text>
-            <rect x="352" y={y + 11} width="68" height="25" rx="12.5" fill={s.paid ? '#d1fae5' : '#fef3c7'} />
-            <text x="386" y={y + 28} textAnchor="middle" fontSize="13" fontWeight="600" fill={s.paid ? GREEN : '#92400e'}>
-              {s.paid ? 'Paid' : 'Due'}
-            </text>
-          </g>
-        );
-      })}
-    </Card>
+    <div>
+      <Header title="Recent sales" note="Today" />
+      <ul className="divide-y divide-slate-100">
+        {SALES.map((s, i) => (
+          <motion.li
+            key={s.doc}
+            initial={{ opacity: 0, y: -10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={ONCE}
+            transition={{ duration: 0.45, delay: 0.3 + (SALES.length - i) * 0.15, ease: EASE }}
+            className="flex items-center justify-between gap-2 py-2"
+          >
+            <span className="min-w-0">
+              <span className="block text-xs font-semibold text-slate-900">{s.customer}</span>
+              <span className="block text-xs text-slate-600">{s.doc}</span>
+            </span>
+            <span className="shrink-0 text-right">
+              <span className="block text-xs font-bold tabular-nums text-slate-900">{s.amount}</span>
+              <span className={`text-xs font-semibold ${s.paid ? 'text-emerald-700' : 'text-amber-700'}`}>{s.paid ? 'Paid' : 'Due'}</span>
+            </span>
+          </motion.li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
-// Revenue ₹10,00,000 → gross profit ₹3,20,000 − expenses ₹1,95,000 = net profit ₹1,25,000 (12.5%).
-export function ProfitLossCard({ label }) {
-  const ring = 2 * Math.PI * 27;
+export function ProfitLossCard({ replay }) {
   return (
-    <Card height={216} label={label}>
-      <Title note="This month">Profit &amp; Loss Summary</Title>
-      <text x="20" y="76" fill={MUTED}>Gross profit</text>
-      <text x="20" y="106" fontSize="21" fontWeight="700">₹3,20,000</text>
-      <text x="20" y="132" fontSize="13" fontWeight="600" fill={GREEN}>▲ 8.2%</text>
-      <line x1="146" x2="146" y1="60" y2="146" stroke={LINE} />
-      <text x="164" y="76" fill={MUTED}>Expenses</text>
-      <text x="164" y="106" fontSize="21" fontWeight="700">₹1,95,000</text>
-      <text x="164" y="132" fontSize="13" fontWeight="600" fill={GREEN}>▼ 3.1%</text>
-      <line x1="290" x2="290" y1="60" y2="146" stroke={LINE} />
-      <text x="355" y="70" textAnchor="middle" fill={MUTED}>Net margin</text>
-      <circle cx="355" cy="114" r="27" fill="none" stroke={SOFT} strokeWidth="7" />
-      <circle
-        cx="355" cy="114" r="27" fill="none" stroke={BLUE} strokeWidth="7" strokeLinecap="round"
-        strokeDasharray={`${ring * 0.125} ${ring}`} transform="rotate(-90 355 114)"
-      />
-      <text x="355" y="119" textAnchor="middle" fontSize="13" fontWeight="700">12.5%</text>
-      <line x1="20" x2="420" y1="166" y2="166" stroke={LINE} />
-      <text x="20" y="195" fontWeight="600">Net profit</text>
-      <text x="420" y="195" textAnchor="end" fontSize="16" fontWeight="700" fill={BLUE}>₹1,25,000</text>
-    </Card>
+    <div className="flex h-full flex-col">
+      <Header title="Profit & Loss" note="This month" />
+      <div className="flex flex-1 items-center justify-between gap-3">
+        <div className="space-y-3">
+          <span className="block">
+            <span className="block text-xs text-slate-600">Gross profit</span>
+            <span className="mr-1.5 font-bold text-slate-900"><CountUp to={320000} prefix="₹" replay={replay} /></span>
+            <Change>▲ 8.2%</Change>
+          </span>
+          <span className="block">
+            <span className="block text-xs text-slate-600">Expenses</span>
+            <span className="mr-1.5 font-bold text-slate-900"><CountUp to={195000} prefix="₹" replay={replay} /></span>
+            <Change>▼ 3.1%</Change>
+          </span>
+        </div>
+        <span className="flex flex-col items-center gap-1.5">
+          <Ring percent={12.5} />
+          <span className="text-xs text-slate-600">Net margin</span>
+        </span>
+      </div>
+      <span className="mt-3 flex items-baseline justify-between gap-2 border-t border-slate-200 pt-3">
+        <span className="text-sm font-semibold text-slate-900">Net profit</span>
+        <span className="text-lg font-bold text-billsoft"><CountUp to={125000} prefix="₹" replay={replay} /></span>
+      </span>
+    </div>
   );
 }
 
-// 5% above this month: ₹10,00,000 → ₹10,50,000 and 160 → 168 orders.
-export function PredictionCard({ label }) {
-  const ring = 2 * Math.PI * 27;
+export function PredictionCard({ replay }) {
   return (
-    <Card height={190} label={label}>
-      <Title note="Next 30 days">AI prediction</Title>
-      <text x="20" y="76" fill={MUTED}>Predicted revenue</text>
-      <text x="20" y="106" fontSize="21" fontWeight="700">₹10,50,000</text>
-      <text x="20" y="130" fontSize="13" fontWeight="600" fill={GREEN}>▲ 5.0%</text>
-      <path d="M20 168 C45 166 55 152 78 156 S112 146 134 142" fill="none" stroke={BLUE} strokeWidth="2.5" strokeLinecap="round" />
-      <line x1="164" x2="164" y1="60" y2="168" stroke={LINE} />
-      <text x="182" y="76" fill={MUTED}>Orders</text>
-      <text x="182" y="106" fontSize="21" fontWeight="700">168</text>
-      <text x="182" y="130" fontSize="13" fontWeight="600" fill={GREEN}>▲ 5.0%</text>
-      <path d="M182 168 C200 160 212 164 228 154 S252 150 268 142" fill="none" stroke={BLUE} strokeWidth="2.5" strokeLinecap="round" />
-      <line x1="290" x2="290" y1="60" y2="168" stroke={LINE} />
-      <text x="355" y="76" textAnchor="middle" fill={MUTED}>Confidence</text>
-      <circle cx="355" cy="124" r="27" fill="none" stroke={SOFT} strokeWidth="7" />
-      <circle
-        cx="355" cy="124" r="27" fill="none" stroke={BLUE} strokeWidth="7" strokeLinecap="round"
-        strokeDasharray={`${ring * 0.82} ${ring}`} transform="rotate(-90 355 124)"
-      />
-      <text x="355" y="129" textAnchor="middle" fontSize="13" fontWeight="700">82%</text>
-    </Card>
+    <div>
+      <Header title="AI prediction" note="Next 30 days" />
+      <span className="block text-xs text-slate-600">Predicted revenue</span>
+      <span className="flex flex-wrap items-baseline gap-x-2">
+        <span className="text-lg font-bold text-slate-900"><CountUp to={1050000} prefix="₹" replay={replay} /></span>
+        <Change>▲ 5.0%</Change>
+      </span>
+      <div className="mt-3 flex items-end justify-between gap-2">
+        <span>
+          <span className="block text-xs text-slate-600">Orders</span>
+          <span className="block text-lg font-bold text-slate-900"><CountUp to={168} replay={replay} /></span>
+          <Change>▲ 5.0%</Change>
+        </span>
+        <span className="flex flex-col items-center gap-1">
+          <Ring percent={72} />
+          <span className="text-xs text-slate-600">Confidence</span>
+        </span>
+      </div>
+    </div>
   );
 }
 
-// Share of the same ₹10,00,000 revenue.
 const CUSTOMERS = [
   { name: 'Sharma Traders', amount: '₹2,40,000', share: 24 },
   { name: 'Lakshmi Stores', amount: '₹1,80,000', share: 18 },
   { name: 'City Electronics', amount: '₹1,20,000', share: 12 },
 ];
 
-export function TopCustomersCard({ label }) {
+export function TopCustomersCard() {
   return (
-    <Card height={218} label={label}>
-      <Title note="Last 30 days">Top customers by revenue</Title>
-      {CUSTOMERS.map((c, i) => {
-        const y = 56 + i * 52;
-        return (
-          <g key={c.name}>
-            <text x="20" y={y + 18} fill={MUTED}>{i + 1}</text>
-            <text x="42" y={y + 18} fontWeight="500">{c.name}</text>
-            <text x="366" y={y + 18} textAnchor="end" fontWeight="700">{c.amount}</text>
-            <text x="420" y={y + 18} textAnchor="end" fill={MUTED}>{c.share}%</text>
-            <rect x="42" y={y + 29} width="378" height="7" rx="3.5" fill={SOFT} />
-            <rect x="42" y={y + 29} width={378 * (c.share / 100)} height="7" rx="3.5" fill={BLUE} />
-          </g>
-        );
-      })}
-    </Card>
+    <div>
+      <Header title="Top customers" note="By revenue" />
+      <ul className="space-y-3">
+        {CUSTOMERS.map((c, i) => (
+          <li key={c.name}>
+            <span className="flex items-baseline justify-between gap-2 text-xs">
+              <span className="font-semibold text-slate-900">{c.name}</span>
+              <span className="text-slate-600">{c.share}%</span>
+            </span>
+            <span className="block text-xs tabular-nums text-slate-600">{c.amount}</span>
+            <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-blue-100">
+              <motion.span
+                className="block h-full rounded-full bg-billsoft"
+                initial={{ width: 0 }}
+                whileInView={{ width: `${c.share}%` }}
+                viewport={ONCE}
+                transition={{ duration: 0.9, delay: 0.3 + i * 0.12, ease: EASE }}
+              />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
