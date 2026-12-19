@@ -4,8 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import 'aos/dist/aos.css';
 import Navbar from './Navbar';
-import Hero from './Hero';
-import ProductsSection from './ProductsSection';
+import HeroV3 from './home-v3/HeroV3';
+import ProductsSectionV3 from './home-v3/ProductsSectionV3';
 import WhyChooseSection from './WhyChooseSection';
 import ComplianceSection from './compliance/ComplianceSection';
 import IndustriesSection from './IndustriesSection';
@@ -117,17 +117,18 @@ export default function MainPageContent({ initialCountry = 'IN' }) {
       />
 
       {/* Hero Section */}
-      <Hero
+      <HeroV3
         hero={content.hero}
         products={content.products}
         onOpenModal={handleOpenModal}
       />
 
       {/* 4 Products Section */}
-      <ProductsSection
+      <ProductsSectionV3
         header={content?.productsHeader}
         products={content.products}
         onOpenModal={handleOpenModal}
+        country={countryCode}
       />
 
       {/* Why Choose ERP Section */}
