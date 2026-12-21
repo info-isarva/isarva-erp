@@ -11,7 +11,7 @@ const MANUFACTURING_FAQS = [
   },
   {
     q: 'Can we manage outsourced job-work and GST ITC-04 challans?',
-    a: 'Yes. You can issue raw materials to external job-work vendors via GST-compliant Delivery Challans, track vendor-wise pending balances and 1-year statutory aging alerts, record partial receipts with processing bills, and generate ITC-04 reconciliation data directly inside BillSoft.',
+    a: 'Yes. You can issue raw materials to external job-work vendors via GST-compliant Delivery Challans, track vendor-wise pending balances and 1-year statutory aging alerts, record partial receipts with processing bills, and generate ITC-04 reconciliation data directly inside Billing Software.',
   },
   {
     q: 'Does it support both Make-to-Order and batch/process manufacturing?',
@@ -31,7 +31,7 @@ const MANUFACTURING_FAQS = [
   },
   {
     q: 'Does it integrate with GST E-Invoicing, E-Way Bills, and Saudi ZATCA?',
-    a: 'Yes. Because Manufacturing shares a single database with BillSoft Accounting, finished goods invoices automatically trigger sub-second GST IRN generation, Part A/B E-Way Bills in India, and ZATCA Phase 2 cryptographic clearance in Saudi Arabia.',
+    a: 'Yes. Because Manufacturing shares a single database with Billing Software, finished goods invoices automatically trigger sub-second GST IRN generation, Part A/B E-Way Bills in India, and ZATCA Phase 2 cryptographic clearance in Saudi Arabia.',
   },
   {
     q: 'How long does it take to migrate our BOMs and go live?',

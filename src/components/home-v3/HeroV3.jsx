@@ -159,7 +159,7 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
     },
     {
       id: 'billsoft',
-      tabLabel: 'BillSoft Accounting',
+      tabLabel: 'Billing Software',
       tabIcon: BarChart3,
       themeColor: '#2563eb',
       lightBg: 'rgba(37, 99, 235, 0.08)',
@@ -168,12 +168,12 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
       headlineHighlight: 'Financial Accounting',
       subheadline:
         'Generate IRN and QR code-ready tax invoices in a single click. Manage purchases, stock inventory, receivables, TDS/TCS returns, and balance sheets effortlessly with 100% statutory compliance.',
-      primaryCtaText: 'Explore BillSoft',
+      primaryCtaText: 'Explore Billing Software',
       secondaryCtaText: 'Book Accounting Demo',
       modalType: 'demo',
-      productName: 'BillSoft Accounting',
+      productName: 'Billing Software',
       image: '/images/hero-billsoft.jpg',
-      imageAlt: 'BillSoft Financial Accounting and GST e-Invoicing Dashboard on Laptop',
+      imageAlt: 'Billing Software and GST e-Invoicing Dashboard on Laptop',
       highlights: [
         'Direct GST Portal e-Invoice & IRN',
         'Live Stock Valuation & Reorder Alerts',

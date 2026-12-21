@@ -43,7 +43,7 @@ const ICON_MAP = {
 
 const MODULE_NODES = [
   { name: 'POS', label: 'Restaurant POS', dot: 'bg-emerald-500', border: 'border-emerald-200', bg: 'bg-emerald-50/90', text: 'text-emerald-800' },
-  { name: 'BillSoft', label: 'Accounting', dot: 'bg-blue-500', border: 'border-blue-200', bg: 'bg-blue-50/90', text: 'text-blue-800' },
+  { name: 'Billing', label: 'Accounting', dot: 'bg-blue-500', border: 'border-blue-200', bg: 'bg-blue-50/90', text: 'text-blue-800' },
   { name: 'HRMS', label: 'Payroll & HR', dot: 'bg-purple-500', border: 'border-purple-200', bg: 'bg-purple-50/90', text: 'text-purple-800' },
   { name: 'CRM', label: 'Sales & Leads', dot: 'bg-amber-500', border: 'border-amber-200', bg: 'bg-amber-50/90', text: 'text-amber-800' },
 ];

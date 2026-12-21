@@ -147,7 +147,7 @@ export default function BillsoftInvoiceVisual({ active = true, country = 'IN', l
       preserveAspectRatio="xMidYMid meet"
       className="absolute inset-0 w-full h-full hidden sm:block lg:hidden"
       role="img"
-      aria-label={label || 'ISARVA BillSoft: a tax invoice gets its IRN and QR, an e-way bill is created and the payment is received'}
+      aria-label={label || 'ISARVA Billing Software: a tax invoice gets its IRN and QR, an e-way bill is created and the payment is received'}
     >
       <defs>
         <filter id="bsv-paper" x="-12%" y="-10%" width="124%" height="125%">
@@ -289,7 +289,7 @@ export default function BillsoftInvoiceVisual({ active = true, country = 'IN', l
       preserveAspectRatio="xMidYMid meet"
       className="absolute inset-0 w-full h-full block sm:hidden lg:block"
       role="img"
-      aria-label={label || 'ISARVA BillSoft: a tax invoice gets its IRN and QR, an e-way bill is created and the payment is received'}
+      aria-label={label || 'ISARVA Billing Software: a tax invoice gets its IRN and QR, an e-way bill is created and the payment is received'}
     >
       <defs>
         <filter id="bsc-paper" x="-12%" y="-10%" width="124%" height="125%">

@@ -31,7 +31,7 @@ function CellValue({ value, theme, isPopular }) {
 }
 
 // Shorter tab labels for phones (full names from the sm breakpoint up)
-const SHORT_NAMES = { billsoft: 'BillSoft' };
+const SHORT_NAMES = { billsoft: 'Billing Software' };
 
 // Arrow keys move between tabs (row on phones, column on lg)
 // Badge column in a 5-col overlay that mirrors the fixed table (features = 2 cols, each plan = 1)

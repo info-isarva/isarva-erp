@@ -17,7 +17,7 @@ const STEPS = [
     label: 'text-pos'
   },
   {
-    module: 'BillSoft',
+    module: 'Billing',
     title: 'GST invoice created',
     detail: 'INV-2219 · e-invoice IRN',
     icon: FileCheck2,

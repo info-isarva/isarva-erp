@@ -386,7 +386,7 @@ export default function Footer({
             <ul className="space-y-2.5 text-xs sm:text-sm text-slate-500 font-medium">
               <li><Link href="/solutions" className="hover:text-[#007a55] transition-colors">All ERP Solutions</Link></li>
               <li><Link href="/erp-features" className="hover:text-[#007a55] transition-colors">ERP Platform Features</Link></li>
-              <li><Link href="/billsoft" className="hover:text-[#007a55] transition-colors">Accounting (BillSoft)</Link></li>
+              <li><Link href="/billsoft" className="hover:text-[#007a55] transition-colors">Billing Software</Link></li>
               <li><Link href="/restaurant-pos" className="hover:text-[#007a55] transition-colors">Restaurant POS</Link></li>
               <li><Link href="/hrms" className="hover:text-[#007a55] transition-colors">HRMS &amp; Payroll</Link></li>
               <li><Link href="/crm" className="hover:text-[#007a55] transition-colors">CRM &amp; Sales</Link></li>

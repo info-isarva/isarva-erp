@@ -459,7 +459,7 @@ export default function ManufacturingWorkflow({ onOpenModal }) {
                 {/* Bottom Action Row */}
                 <div className="pt-4 border-t border-slate-200/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <span className="text-xs sm:text-sm font-medium text-slate-600">
-                    Synced in real time with BillSoft Accounting, Inventory &amp; HRMS
+                    Synced in real time with Billing Software, Inventory &amp; HRMS
                   </span>
                   <button
                     type="button"

@@ -5,7 +5,7 @@ export const saudiContent = {
   meta: {
     siteName: 'ISARVA ERP — Saudi Arabia',
     tagline: 'ZATCA Phase 2 Approved Cloud ERP & Touch POS',
-    description: 'All-in-One Cloud ERP Platform with ZATCA (Fatoora) Phase 2 e-Invoicing, Bilingual Arabic/English Restaurant POS, BillSoft Accounting, HRMS with Saudi Labor Law, and CRM.',
+    description: 'All-in-One Cloud ERP Platform with ZATCA (Fatoora) Phase 2 e-Invoicing, Bilingual Arabic/English Restaurant POS, Billing Software, HRMS with Saudi Labor Law, and CRM.',
     phone: '+91 9902863697',
     email: 'marketing@isarvait.com',
     address: 'Serving Saudi Arabia & GCC | Offices: Mangalore, Bangalore, Dubai (UAE) & UK',
@@ -21,7 +21,7 @@ export const saudiContent = {
     badge: 'ZATCA PHASE 2 APPROVED ERP & POS',
     headlineMain: 'Next-Generation Cloud ERP &',
     headlineHighlight: 'ZATCA e-Invoicing Suite',
-    subheadline: 'Empower your restaurant, retail, and commercial enterprise in Saudi Arabia with ISARVA ERP. Fully certified for ZATCA (Fatoora) Phase 2 integration, Phase 1 QR generation, bilingual Arabic/English touch POS, BillSoft Accounting, HRMS, and CRM.',
+    subheadline: 'Empower your restaurant, retail, and commercial enterprise in Saudi Arabia with ISARVA ERP. Fully certified for ZATCA (Fatoora) Phase 2 integration, Phase 1 QR generation, bilingual Arabic/English touch POS, Billing Software, HRMS, and CRM.',
     primaryCtaText: 'Get Started in Saudi Arabia',
     primaryCtaLink: '#get-started',
     secondaryCtaText: 'Book ZATCA Demo',
@@ -43,7 +43,7 @@ export const saudiContent = {
         badge: 'ZATCA PHASE 2 APPROVED ERP & POS',
         headlineMain: 'Next-Generation Cloud ERP &',
         headlineHighlight: 'ZATCA e-Invoicing Suite',
-        subheadline: 'Empower your restaurant, retail, and commercial enterprise in Saudi Arabia with ISARVA ERP. Fully certified for ZATCA (Fatoora) Phase 2 integration, Phase 1 QR generation, bilingual Arabic/English touch POS, BillSoft Accounting, HRMS, and CRM.',
+        subheadline: 'Empower your restaurant, retail, and commercial enterprise in Saudi Arabia with ISARVA ERP. Fully certified for ZATCA (Fatoora) Phase 2 integration, Phase 1 QR generation, bilingual Arabic/English touch POS, Billing Software, HRMS, and CRM.',
         primaryCtaText: 'Get Started in Saudi Arabia',
         secondaryCtaText: 'Book ZATCA Demo',
         image: '/images/hero-erp-overview.jpg',
@@ -90,15 +90,15 @@ export const saudiContent = {
       },
       {
         id: 'billsoft',
-        tabLabel: 'BillSoft Accounting',
+        tabLabel: 'Billing Software',
         badge: 'ACCOUNTING & ZATCA COMPLIANCE',
         headlineMain: 'Automated ZATCA Phase 2 e-Invoicing &',
         headlineHighlight: 'Financial Accounting',
         subheadline: 'Generate bilingual Arabic/English tax invoices with cryptographic stamps, UUIDs, and ZATCA compliance checks in real time. Full ledger, VAT 15% return filing, stock inventory, and multi-branch balance sheets.',
-        primaryCtaText: 'Explore BillSoft',
+        primaryCtaText: 'Explore Billing Software',
         secondaryCtaText: 'Book Accounting Demo',
         image: '/images/hero-billsoft.jpg',
-        imageAlt: 'BillSoft Financial Accounting and ZATCA Phase 2 e-Invoicing Dashboard',
+        imageAlt: 'Billing Software and ZATCA Phase 2 e-Invoicing Dashboard',
         highlights: [
           'ZATCA Phase 2 API Direct Integration',
           'Live Stock Valuation & Reorder Alerts',
@@ -186,11 +186,11 @@ export const saudiContent = {
     },
     {
       id: 'billsoft',
-      title: 'BillSoft Accounting (ZATCA)',
+      title: 'Billing Software (ZATCA)',
       subtitle: 'Complete Accounting &\nFatoora Suite',
       color: '#2563eb',
       themeClass: 'billsoft',
-      buttonText: 'Explore BillSoft KSA',
+      buttonText: 'Explore Billing Software KSA',
       buttonLink: '/billsoft',
       iconName: 'BarChart3',
       image: '/images/hero-billsoft-isarva.jpg',
@@ -373,7 +373,7 @@ export const saudiContent = {
       },
       {
         q: 'Can I use only one module?',
-        a: 'You can enquire about individual solutions such as Restaurant POS, BillSoft Accounting, HRMS or CRM. The sales team can confirm available standalone packages and integration options.'
+        a: 'You can enquire about individual solutions such as Restaurant POS, Billing Software, HRMS or CRM. The sales team can confirm available standalone packages and integration options.'
       },
       {
         q: 'How can I get a demo?',

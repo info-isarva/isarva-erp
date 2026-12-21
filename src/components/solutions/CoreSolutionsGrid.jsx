@@ -6,7 +6,7 @@ import Link from 'next/link';
 const SOLUTION_TABS = [
   { id: 'all', label: 'All Solutions' },
   { id: 'pos', label: 'Restaurant POS' },
-  { id: 'billsoft', label: 'BillSoft Accounting' },
+  { id: 'billsoft', label: 'Billing Software' },
   { id: 'hrms', label: 'HRMS & Payroll' },
   { id: 'crm', label: 'CRM & Sales' },
 ];
@@ -45,7 +45,7 @@ const SOLUTIONS_DATA = [
   {
     id: 'billsoft',
     category: 'billsoft',
-    title: 'BillSoft Accounting Software',
+    title: 'Billing Software',
     tagline: 'GST, billing & ledger',
     badge: 'Statutory GST & e-Invoicing',
     description:
@@ -56,7 +56,7 @@ const SOLUTIONS_DATA = [
     cardShadow: 'card-shadow-blue',
     icon: BarChart3,
     link: '/billsoft',
-    actionText: 'Explore BillSoft Accounting',
+    actionText: 'Explore Billing Software',
     features: [
       '1-click IRN e-invoicing & dynamic QR generation',
       'Automated GSTR-1, 2B, 3B filing & reconciliation',

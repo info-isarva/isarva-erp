@@ -26,6 +26,8 @@ import {
 
 /** Map site product labels to CRM category ids when names differ. */
 const PRODUCT_CATEGORY_ALIASES = {
+  'billing software': 77,
+  'isarva billing software': 77,
   'billsoft application': 77,
   'billsoft accounting': 77,
   'billsoft accounting software': 77,
@@ -46,7 +48,7 @@ function getCleanProductName(productName) {
   const needle = String(productName).trim().toLowerCase();
   if (needle.includes('hrms')) return 'HRMS';
   if (needle.includes('restaurant') || needle.includes('pos')) return 'Restaurant POS';
-  if (needle.includes('billsoft') || needle.includes('bill-soft')) return 'Billsoft';
+  if (needle.includes('billsoft') || needle.includes('bill-soft') || needle.includes('billing')) return 'Billing Software';
   if (needle.includes('crm')) return 'CRM';
   return productName.replace(/Software/i, '').trim();
 }

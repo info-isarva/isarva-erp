@@ -23,7 +23,7 @@ const SITE_SEARCH_PAGES = [
   { label: 'Home', href: '/', keywords: 'home erp platform' },
   { label: 'About Us', href: '/about', keywords: 'about company isarva' },
   { label: 'All Solutions', href: '/solutions', keywords: 'solutions overview' },
-  { label: 'BillSoft Accounting', href: '/billsoft', keywords: 'billsoft accounting billing gst invoice' },
+  { label: 'Billing Software', href: '/billsoft', keywords: 'billsoft accounting billing gst invoice' },
   { label: 'Restaurant POS', href: '/restaurant-pos', keywords: 'pos restaurant food cafe' },
   { label: 'HRMS & Payroll', href: '/hrms', keywords: 'hrms payroll hr attendance' },
   { label: 'CRM & Sales', href: '/crm', keywords: 'crm sales pipeline leads' },
@@ -228,7 +228,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
                       <BarChart3 size={16} />
                     </div>
                     <div>
-                      <div className="text-sm font-bold text-slate-900 group-hover:text-blue-700">BillSoft Accounting Software</div>
+                      <div className="text-sm font-bold text-slate-900 group-hover:text-blue-700">Billing Software</div>
                       <div className="text-xs text-slate-500">GST, billing &amp; ledger</div>
                     </div>
                   </Link>
@@ -452,7 +452,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
                   : 'border-slate-200 text-slate-700 hover:text-blue-600'
               }`}
             >
-              BillSoft Accounting Software
+              Billing Software
             </Link>
             <Link
               href="/hrms"

@@ -15,7 +15,7 @@ import FlagIcon from '../FlagIcon';
 const CONNECTED_MODULES = [
   {
     icon: BarChart3,
-    title: 'BillSoft Accounting & GST',
+    title: 'Billing Software & GST',
     href: '/billsoft',
     description:
       'Auto-calculate finished goods COGS, post raw material consumption ledgers, and issue E-Invoices (IRN), E-Way Bills, and ITC-04 challans.',

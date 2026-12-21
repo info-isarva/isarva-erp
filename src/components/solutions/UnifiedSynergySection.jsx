@@ -21,7 +21,7 @@ const SYNERGY_FLOWS = [
   },
   {
     step: '02',
-    event: 'BillSoft Auto-Generates Ledger',
+    event: 'Billing Software Auto-Generates Ledger',
     description: 'Statutory GST/ZATCA invoice generated, tax booked, and ledger debited.',
     impact: 'Zero Manual Entry',
   },
@@ -115,7 +115,7 @@ export default function UnifiedSynergySection() {
                 <span>One Central Platform</span>
               </h3>
               <p className="mb-6 text-emerald-100">
-                POS, BillSoft, HRMS, CRM, and Inventory all share the exact same real-time Postgres database.
+                POS, Billing Software, HRMS, CRM, and Inventory all share the exact same real-time Postgres database.
               </p>
 
               <div className="space-y-3">

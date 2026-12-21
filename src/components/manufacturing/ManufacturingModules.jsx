@@ -53,7 +53,7 @@ const MODULES = [
     shadowClass: 'card-shadow-blue',
     borderClass: 'border-blue-200/80',
     highlights: [
-      'Convert CRM/BillSoft sales orders directly into Manufacturing Orders',
+      'Convert CRM/Billing Software sales orders directly into Manufacturing Orders',
       'Automated MRP suggestions to trigger vendor POs for missing materials',
       'Track planned vs. actual start dates, output quantities, and variances',
       'Support both quick single-step assemblies and multi-stage runs',
@@ -106,7 +106,7 @@ const MODULES = [
       'Generate GST-compliant Job-Work Delivery Challans for outward material',
       'Monitor vendor-wise pending material balances and 1-year aging alerts',
       'Record partial receipts, processing charges, and vendor TDS automatically',
-      'Export ITC-04 reconciliation summaries directly from BillSoft',
+      'Export ITC-04 reconciliation summaries directly from Billing Software',
     ],
     metrics: [
       { label: 'GST Challans', value: 'ITC-04 Ready' },

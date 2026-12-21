@@ -134,7 +134,7 @@ export default function ManufacturingHero({ onOpenModal }) {
             </h1>
 
             <p className="mb-7 max-w-xl mx-auto lg:mx-0 w-full">
-              Manage multi-level Bills of Materials, manufacturing orders, shop-floor job cards, vendor job-work, and stage-wise quality checks — synced directly with BillSoft GST &amp; ZATCA accounting.
+              Manage multi-level Bills of Materials, manufacturing orders, shop-floor job cards, vendor job-work, and stage-wise quality checks — synced directly with Isarva Billing Software for GST &amp; ZATCA accounting.
             </p>
 
             {/* Primary & Secondary Action Buttons */}

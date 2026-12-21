@@ -9,15 +9,15 @@ const ERP_MODULES = [
   {
     id: 'accounting',
     tabTitle: 'Accounting and Finance',
-    badge: 'BillSoft Financial Engine',
+    badge: 'Billing & Financial Engine',
     headline: 'Automate GST e-invoicing and real-time financial accounting',
     image: '/images/erp-features/erp-accounting-finance.jpg',
     imageAlt: 'ISARVA ERP Financial Ledgers and Corporate Accounting Audit',
-    statBadge: 'BillSoft Financial Engine',
+    statBadge: 'Billing & Financial Engine',
     statHighlight: 'Real-Time P&L & Balance Sheet Audit',
     statSub: '100% Tax ITC Reconciliation • Direct GST & ZATCA Portal Sync',
     description:
-      'Eliminate manual accounting errors with instant GST e-invoicing, IRN generation, and automated financial ledgers. ISARVA BillSoft provides real-time P&L, balance sheets, accounts payable, accounts receivable, and cash flow telemetry across all branches.',
+      'Eliminate manual accounting errors with instant GST e-invoicing, IRN generation, and automated financial ledgers. ISARVA Billing Software provides real-time P&L, balance sheets, accounts payable, accounts receivable, and cash flow telemetry across all branches.',
     checklist: [
       {
         title: 'Direct GST & ZATCA e-invoicing',

@@ -14,12 +14,12 @@ export default function BillsoftWhatsAppWidget() {
         
         {/* Tooltip on hover */}
         <div className="absolute right-16 top-1/2 -translate-y-1/2 bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none mr-2">
-          Chat with BillSoft Accounting Specialist
+          Chat with a Billing Software Specialist
         </div>
 
         {/* WhatsApp Floating Button */}
         <a
-          href="https://wa.me/919902863697?text=Hi%20ISARVA%20Team%2C%20I%20would%20like%20to%20learn%20more%20about%20BillSoft%20Accounting%20Software."
+          href="https://wa.me/919902863697?text=Hi%20ISARVA%20Team%2C%20I%20would%20like%20to%20learn%20more%20about%20Isarva%20Billing%20Software."
           target="_blank"
           rel="noopener noreferrer"
           className="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-[0_4px_16px_rgba(37,211,102,0.4)] hover:shadow-[0_8px_24px_rgba(37,211,102,0.6)] active:scale-95 transition-all duration-200"

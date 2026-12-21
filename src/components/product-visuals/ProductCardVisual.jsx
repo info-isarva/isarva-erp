@@ -163,7 +163,7 @@ function Billsoft({ t, delay }) {
   const [ref, s] = useStory(6, delay);
   const chip = s >= 5 ? 'done' : s === 4 ? 'busy' : 'draft';
   return (
-    <Peek id="bs" glow="#3b82f6" label="BillSoft tax invoice getting its IRN and QR code" svgRef={ref}>
+    <Peek id="bs" glow="#3b82f6" label="Billing Software tax invoice getting its IRN and QR code" svgRef={ref}>
       <text x={28} y={33} fontSize={10} fontWeight={800} fill="#0f172a" letterSpacing="0.4">TAX INVOICE</text>
       <text x={28} y={44} fontSize={8} fontWeight={600} fill="#64748b">INV-2418 · 18 Dec</text>
       {t.invoice.map(([l, r], i) => (

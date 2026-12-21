@@ -67,8 +67,8 @@ export const PRICING_PRODUCTS = [
   },
   {
     id: 'billsoft',
-    name: 'BillSoft Accounting',
-    lead: 'BillSoft Accounting',
+    name: 'Billing Software',
+    lead: 'Billing Software',
     href: '/billsoft',
     tagline: 'GST & VAT accounting, e-invoicing and multi-branch books in one place.',
     subtitle: 'Smart accounting for your business',
@@ -188,7 +188,7 @@ export const PRICING_PRODUCTS = [
         popular: true,
         bestFor: 'Scaling sales teams',
         price: emptyPrice(),
-        highlights: ['Automated lead distribution', 'Quotes in under 60 seconds', 'WhatsApp & email from the record', 'Quote-to-invoice in BillSoft']
+        highlights: ['Automated lead distribution', 'Quotes in under 60 seconds', 'WhatsApp & email from the record', 'Quote-to-invoice in Billing Software']
       },
       {
         id: 'enterprise',
@@ -211,7 +211,7 @@ export const PRICING_PRODUCTS = [
         group: 'Quotes & insights',
         rows: [
           { label: 'Quotations', values: ['Basic', true, true] },
-          { label: 'Quote-to-invoice in BillSoft', values: [false, true, true] },
+          { label: 'Quote-to-invoice in Billing Software', values: [false, true, true] },
           { label: 'Sales velocity & revenue analytics', values: [false, false, true] }
         ]
       }
@@ -224,7 +224,7 @@ export const SUITE_BUNDLE = {
   subtitle: 'Everything in one platform',
   // Card bullets (shorter than `points`)
   features: ['All four products included', 'One shared dashboard', 'Priority onboarding', 'Dedicated account manager'],
-  tagline: 'POS, BillSoft, HRMS and CRM on one shared ledger — one subscription, one login, one support team.',
+  tagline: 'POS, Billing Software, HRMS and CRM on one shared ledger — one subscription, one login, one support team.',
   price: emptyPrice(),
   points: [
     'All four products, connected in real time',

@@ -67,15 +67,15 @@ export const indiaContent = {
       },
       {
         id: 'billsoft',
-        tabLabel: 'BillSoft Accounting',
+        tabLabel: 'Billing Software',
         badge: 'ACCOUNTING & GST COMPLIANCE',
         headlineMain: 'Automated GST e-Invoicing &',
         headlineHighlight: 'Financial Accounting',
         subheadline: 'Complete financial management with GST, VAT and multi-currency support. Generate IRN and QR code-ready tax invoices in a single click with consolidated ledgers.',
-        primaryCtaText: 'Explore BillSoft',
+        primaryCtaText: 'Explore Billing Software',
         secondaryCtaText: 'Book Accounting Demo',
         image: '/images/hero-billsoft.jpg',
-        imageAlt: 'BillSoft Financial Accounting and GST e-Invoicing Dashboard on Laptop',
+        imageAlt: 'Billing Software and GST e-Invoicing Dashboard on Laptop',
         highlights: [
           'Direct GST Portal e-Invoice & IRN',
           'Profit & Loss and Balance Sheet',
@@ -176,11 +176,11 @@ export const indiaContent = {
   products: [
     {
       id: 'billsoft',
-      title: 'BillSoft Accounting',
+      title: 'Billing Software',
       subtitle: 'Complete Financial\nManagement',
       color: '#2563eb',
       themeClass: 'billsoft',
-      buttonText: 'Explore BillSoft',
+      buttonText: 'Explore Billing Software',
       buttonLink: '/billsoft',
       iconName: 'BarChart3',
       image: '/images/billsoft-card-preview.jpg',
@@ -272,7 +272,7 @@ export const indiaContent = {
       {
         id: 'wc5',
         title: 'Connected Core Modules',
-        description: 'Seamless data exchange between BillSoft Accounting, Restaurant POS, HRMS, CRM, and Inventory.',
+        description: 'Seamless data exchange between Billing Software, Restaurant POS, HRMS, CRM, and Inventory.',
         iconName: 'Layers'
       },
       {

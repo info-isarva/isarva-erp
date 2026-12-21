@@ -147,7 +147,7 @@ export default function ProductsSectionV3({ header, products, onOpenModal, count
   const formatCardTitle = (title) => {
     if (!title) return '';
     const clean = title.replace(/\s*\([^)]*\)/g, '').trim();
-    if (clean === 'BillSoft Accounting' || clean.includes('BillSoft')) {
+    if (clean.includes('BillSoft') || clean.includes('Billing')) {
       return (
         <>
           <span className="block whitespace-nowrap">Billing</span>
