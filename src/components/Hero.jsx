@@ -421,7 +421,7 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
   }, [safeActiveIndex]);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#eaf5f0] via-[#f2faf6] to-[#e4f4ed] section-padding-sm border-b border-[#d2ecdf]">
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#eaf5f0] via-[#f2faf6] to-[#e4f4ed] section-padding-sm">
       {/* Subtle Ambient Radial Glows tailored to current theme color */}
       <div
         className="absolute top-0 right-1/4 w-[600px] h-[600px] rounded-full blur-3xl pointer-events-none transition-colors duration-1000 opacity-20 animate-hero-breathe"
@@ -627,7 +627,7 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
                       className="btn-brand-secondary w-full sm:w-auto group"
                     >
                       <span className="w-6 h-6 rounded-full bg-[#FF6B12] text-white flex items-center justify-center text-xs pl-0.5 shrink-0 shadow-2xs group-hover:bg-[#ea580c] transition-colors">
-                        ▶
+                        â–¶
                       </span>
                       <span>{slide.secondaryCtaText}</span>
                     </button>

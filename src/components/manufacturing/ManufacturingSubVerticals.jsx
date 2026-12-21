@@ -88,7 +88,7 @@ const SUB_VERTICALS = [
 
 export default function ManufacturingSubVerticals() {
   return (
-    <section className="section-padding bg-white border-b border-slate-200/70 relative">
+    <section className="section-padding bg-white relative">
       <div className="site-container">
         <div className="section-header">
           <span className="section-eyebrow">BUILT FOR YOUR FACTORY MODEL</span>

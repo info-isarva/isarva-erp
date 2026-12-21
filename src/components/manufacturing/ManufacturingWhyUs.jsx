@@ -50,7 +50,7 @@ const CONNECTED_MODULES = [
 
 export default function ManufacturingWhyUs({ onOpenModal }) {
   return (
-    <section className="section-padding bg-slate-50 border-b border-slate-200/70 relative">
+    <section className="section-padding bg-slate-50 relative">
       <div className="site-container">
         <div className="section-header">
           <span className="section-eyebrow">CONNECTED ENTERPRISE ECOSYSTEM</span>

@@ -33,14 +33,14 @@ export default function BillsoftCoverage({ onOpenLightbox }) {
   ];
 
   return (
-    <section id="coverage" className="section-padding bg-white border-b border-gray-200 scroll-mt-20">
+    <section id="coverage" className="section-padding bg-white scroll-mt-20">
       <div className="site-container">
         
         {/* Section Header */}
         <div data-aos="fade-up" data-aos-duration="600" className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 mb-4">
             <span className="w-2 h-2 rounded-full bg-[#2563eb]" />
-            <span className="section-eyebrow text-[#2563eb]">360° ENTERPRISE COVERAGE</span>
+            <span className="section-eyebrow text-[#2563eb]">360Â° ENTERPRISE COVERAGE</span>
           </div>
           <h2 className="mb-4">
             What BillSoft Covers Across Your Organization

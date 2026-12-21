@@ -30,16 +30,16 @@ export default function BillingHero({ onOpenDemoModal, onOpenBrochureModal }) {
   const handleEvent = useCallback((name) => setPops((all) => ({ ...all, [name]: all[name] + 1 })), []);
 
   return (
-    <section id="overview" className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-blue-50 via-slate-50 to-white section-padding-sm !py-10 lg:!py-14">
+    <section id="overview" className="relative overflow-hidden bg-gradient-to-b from-blue-50 via-slate-50 to-white section-padding-sm !py-10 lg:!py-14">
       <DotBackground />
       <div className="site-container relative">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
             <Badge className="mb-6">Next-Gen GST Billing &amp; Multi-Branch Platform</Badge>
             <h1 className="mb-5 max-w-2xl">
-              Empower Your Business With{' '}
+              Fast GST Billing,{' '}
               <span className="bg-gradient-to-r from-billsoft via-billsoft-dark to-sky-600 bg-clip-text text-transparent">
-                Isarva Billing Software
+                Inventory &amp; Accounting Software
               </span>
             </h1>
             <p className="mb-6 max-w-xl">

@@ -175,7 +175,7 @@ export default function ManufacturingModules({ onOpenModal }) {
   return (
     <section
       id="modules"
-      className="section-padding bg-slate-50 border-b border-slate-200/70 relative scroll-mt-20"
+      className="section-padding bg-slate-50 relative scroll-mt-20"
     >
       <div className="site-container">
         <div className="section-header">

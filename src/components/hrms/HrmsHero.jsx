@@ -5,7 +5,7 @@ import { ShieldCheck, RefreshCw, Headphones, ZoomIn, ArrowRight, FileText } from
 
 export default function HrmsHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLightbox }) {
   return (
-    <section id="overview" className="relative section-padding-sm overflow-hidden border-b border-gray-200 bg-gradient-to-b from-[#FAF5FF] via-[#FDFBFF] to-white scroll-mt-20">
+    <section id="overview" className="relative section-padding-sm overflow-hidden bg-gradient-to-b from-[#FAF5FF] via-[#FDFBFF] to-white scroll-mt-20">
       {/* Exact Radial Dot Grid Background with Purple Tint */}
       <div
         className="absolute inset-0 opacity-[0.35] pointer-events-none"
@@ -36,7 +36,7 @@ export default function HrmsHero({ onOpenDemoModal, onOpenBrochureModal, onOpenL
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7c3aed]" />
               </span>
               <span className="section-eyebrow text-[#7c3aed]">
-                ⚡ Unified Workforce &amp; Automated Payroll Platform
+                âš¡ Unified Workforce &amp; Automated Payroll Platform
               </span>
             </div>
 

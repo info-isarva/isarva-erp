@@ -16,7 +16,7 @@ import FlagIcon from '../FlagIcon';
 
 export default function BentoBenefitsGrid({ onOpenModal }) {
   return (
-    <section id="why-isarva-bento" className="section-padding bg-gradient-to-b from-[#e8f6f0] via-slate-50 to-white relative overflow-hidden border-b border-emerald-200/60">
+    <section id="why-isarva-bento" className="section-padding bg-gradient-to-b from-[#e8f6f0] via-slate-50 to-white relative overflow-hidden">
       {/* Soft Background Elements */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-200/30 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-teal-200/25 rounded-full blur-3xl pointer-events-none" />

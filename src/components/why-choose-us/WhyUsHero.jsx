@@ -23,7 +23,7 @@ export default function WhyUsHero({ onOpenModal }) {
   };
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#e8f6f0] via-[#f1faf5] to-white section-padding-sm border-b border-emerald-200/70">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#e8f6f0] via-[#f1faf5] to-white section-padding-sm">
       {/* Background Radial Glow & Grid Pattern */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-emerald-200/40 rounded-full blur-[140px]" />

@@ -1,12 +1,14 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import ErpTownVisual from '../hero-visuals/ErpTownVisual';
-import RestaurantPosVisual from '../hero-visuals/RestaurantPosVisual';
-import BillsoftVisual from '../hero-visuals/BillsoftVisual';
-import HrmsVisual from '../hero-visuals/HrmsVisual';
-import CrmVisual from '../hero-visuals/CrmVisual';
+
+const RestaurantPosVisual = dynamic(() => import('../hero-visuals/RestaurantPosVisual'));
+const BillsoftVisual = dynamic(() => import('../hero-visuals/BillsoftVisual'));
+const HrmsVisual = dynamic(() => import('../hero-visuals/HrmsVisual'));
+const CrmVisual = dynamic(() => import('../hero-visuals/CrmVisual'));
 
 // Slides whose picture is drawn in code instead of a photo (matched by the image path, so a new image set in /admin still wins).
 const CODED_VISUALS = {
@@ -437,7 +439,7 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
   }, [safeActiveIndex]);
 
   return (
-    <section className="relative overflow-hidden bg-white section-padding-sm border-b border-slate-200">
+    <section className="relative overflow-hidden bg-white section-padding-sm">
       <HeroBackdrop slideId={currentSlide.id} />
 
       <div className="site-container relative z-10">

@@ -5,7 +5,7 @@ import { ShieldCheck, RefreshCw, Headphones, ZoomIn, ArrowRight, FileText } from
 
 export default function CrmHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLightbox }) {
   return (
-    <section id="overview" className="relative section-padding-sm overflow-hidden border-b border-gray-200 bg-gradient-to-b from-[#F0F9FF] via-[#FAFDFF] to-white scroll-mt-20">
+    <section id="overview" className="relative section-padding-sm overflow-hidden bg-gradient-to-b from-[#F0F9FF] via-[#FAFDFF] to-white scroll-mt-20">
       {/* Exact Radial Dot Grid Background from Source */}
       <div
         className="absolute inset-0 opacity-[0.35] pointer-events-none"
@@ -36,7 +36,7 @@ export default function CrmHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLi
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#008CDB]" />
               </span>
               <span className="section-eyebrow text-[#008CDB]">
-                ⚡ High-Velocity Sales &amp; Customer Intelligence Platform
+                âš¡ High-Velocity Sales &amp; Customer Intelligence Platform
               </span>
             </div>
 
@@ -100,7 +100,7 @@ export default function CrmHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLi
                 className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs sm:text-sm font-semibold shadow-2xs hover:-translate-y-0.5 hover:shadow-xs transition-all duration-200 cursor-default"
               >
                 <span className="w-2 h-2 rounded-full bg-[#10B981] shrink-0" />
-                <span>Customer 360°</span>
+                <span>Customer 360Â°</span>
               </span>
             </div>
 

@@ -85,7 +85,7 @@ export default function PosWorkflow() {
   ];
 
   return (
-    <section id="workflow" className="section-padding bg-white border-b border-gray-200 scroll-mt-20">
+    <section id="workflow" className="section-padding bg-white scroll-mt-20">
       <div className="site-container">
 
         {/* Section Header */}

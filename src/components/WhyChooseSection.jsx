@@ -66,7 +66,7 @@ export default function WhyChooseSection({ whyChoose }) {
   return (
     <section
       id="why-choose"
-      className="relative section-padding bg-gradient-to-b from-[#f0f8f4] via-[#e7f4ee] to-[#f2f9f5] border-y border-[#d3eade]/70 overflow-hidden scroll-mt-20 section-ecosystem"
+      className="relative section-padding bg-gradient-to-b from-[#f0f8f4] via-[#e7f4ee] to-[#f2f9f5] overflow-hidden scroll-mt-20 section-ecosystem"
     >
       <span id="features" className="absolute -top-24" />
 

@@ -5,7 +5,7 @@ import { WifiOff, RefreshCw, Headphones, ZoomIn, ArrowRight, FileText } from 'lu
 
 export default function PosHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLightbox }) {
   return (
-    <section id="overview" className="relative section-padding-sm overflow-hidden border-b border-gray-200 bg-gradient-to-b from-[#ECFDF5] via-[#F7FEFA] to-white scroll-mt-20">
+    <section id="overview" className="relative section-padding-sm overflow-hidden bg-gradient-to-b from-[#ECFDF5] via-[#F7FEFA] to-white scroll-mt-20">
       {/* Exact Radial Dot Grid Background with Emerald Accent */}
       <div
         className="absolute inset-0 opacity-[0.32] pointer-events-none"
@@ -32,7 +32,7 @@ export default function PosHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLi
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#059669]" />
               </span>
               <span className="section-eyebrow text-[#059669]">
-                ⚡ All-in-One Restaurant Floor &amp; Cloud POS Platform
+                âš¡ All-in-One Restaurant Floor &amp; Cloud POS Platform
               </span>
             </div>
 

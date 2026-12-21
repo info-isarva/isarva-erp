@@ -6,7 +6,7 @@ import { TrendingUp, Cpu, Users, Lightbulb, Sparkles } from 'lucide-react';
 
 export default function AboutForefrontStats() {
   return (
-    <section className="bg-white overflow-hidden border-y border-[#10b981]/10">
+    <section className="bg-white overflow-hidden">
       <div className="flex flex-col lg:flex-row">
 
         {/* Left Column: Dark Green Stats Bar */}

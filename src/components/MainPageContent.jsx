@@ -1,19 +1,19 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
-import 'aos/dist/aos.css';
 import Navbar from './Navbar';
 import HeroV3 from './home-v3/HeroV3';
 import ProductsSectionV3 from './home-v3/ProductsSectionV3';
-import WhyChooseSection from './WhyChooseSection';
-import ComplianceSection from './compliance/ComplianceSection';
-import IndustriesSection from './IndustriesSection';
-import TestimonialsSection from './TestimonialsSection';
-import FaqSection from './FaqSection';
-import Footer from './Footer';
-import LeadModal from './LeadModal';
 import { getDefaultContentForCountry } from '../lib/content';
+
+const WhyChooseSection = dynamic(() => import('./WhyChooseSection'));
+const ComplianceSection = dynamic(() => import('./compliance/ComplianceSection'));
+const IndustriesSection = dynamic(() => import('./IndustriesSection'));
+const FaqSection = dynamic(() => import('./FaqSection'));
+const Footer = dynamic(() => import('./Footer'));
+const LeadModal = dynamic(() => import('./LeadModal'), { ssr: false });
 
 export default function MainPageContent({ initialCountry = 'IN' }) {
   const router = useRouter();
@@ -24,24 +24,6 @@ export default function MainPageContent({ initialCountry = 'IN' }) {
     type: 'started',
     selectedProduct: ''
   });
-
-  // Dynamically initialize AOS on client mount
-  useEffect(() => {
-    let aosInstance = null;
-    import('aos').then((module) => {
-      aosInstance = module.default || module;
-      aosInstance.init({
-        duration: 700,
-        easing: 'ease-out-cubic',
-        once: false,
-        offset: 50,
-        delay: 50,
-      });
-      setTimeout(() => {
-        aosInstance?.refresh();
-      }, 150);
-    });
-  }, []);
 
   // Keep countryCode in sync with initialCountry if route changes
   useEffect(() => {
@@ -158,13 +140,15 @@ export default function MainPageContent({ initialCountry = 'IN' }) {
       />
 
       {/* Interactive Modal for Get Started & Demo */}
-      <LeadModal
-        isOpen={modalState.isOpen}
-        onClose={handleCloseModal}
-        modalType={modalState.type}
-        selectedProduct={modalState.selectedProduct}
-        countryCode={countryCode}
-      />
+      {modalState.isOpen && (
+        <LeadModal
+          isOpen={modalState.isOpen}
+          onClose={handleCloseModal}
+          modalType={modalState.type}
+          selectedProduct={modalState.selectedProduct}
+          countryCode={countryCode}
+        />
+      )}
     </div>
   );
 }

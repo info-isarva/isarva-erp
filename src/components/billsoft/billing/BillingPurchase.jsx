@@ -80,7 +80,7 @@ export default function BillingPurchase({ onOpenDemoModal }) {
   }, [moving, active]);
 
   return (
-    <section id="purchase" className="scroll-mt-20 overflow-x-clip border-y border-slate-200 bg-slate-50 section-padding-sm !py-10 lg:!py-14">
+    <section id="purchase" className="scroll-mt-20 overflow-x-clip bg-slate-50 section-padding-sm !py-10 lg:!py-14">
       <div className="site-container">
         <SectionHead
           label="Purchase Module"

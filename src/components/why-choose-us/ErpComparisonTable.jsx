@@ -81,7 +81,7 @@ export default function ErpComparisonTable({ onOpenModal }) {
   const [mobileFilter, setMobileFilter] = useState('all');
 
   return (
-    <section id="erp-comparison" className="section-padding bg-gradient-to-b from-white via-[#f0f9f4] to-[#edf7f2] border-b border-emerald-200/70 relative overflow-hidden">
+    <section id="erp-comparison" className="section-padding bg-gradient-to-b from-white via-[#f0f9f4] to-[#edf7f2] relative overflow-hidden">
       {/* Soft atmospheric glow */}
       <div className="absolute top-1/3 left-1/4 w-[600px] h-[600px] bg-emerald-200/25 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-teal-200/20 rounded-full blur-[130px] pointer-events-none" />

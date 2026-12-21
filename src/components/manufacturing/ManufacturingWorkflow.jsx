@@ -185,7 +185,7 @@ export default function ManufacturingWorkflow({ onOpenModal }) {
   return (
     <section
       id="workflow"
-      className="section-padding bg-white border-b border-slate-200/70 relative scroll-mt-20"
+      className="section-padding bg-white relative scroll-mt-20"
     >
       <div className="site-container">
         {/* Two-Column Editorial Section Header (Left Eyebrow Box + Title, Right Intro) */}

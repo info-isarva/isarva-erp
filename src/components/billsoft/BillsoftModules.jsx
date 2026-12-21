@@ -88,7 +88,7 @@ export default function BillsoftModules({ onOpenLightbox }) {
   ];
 
   return (
-    <section id="modules" className="section-padding bg-slate-50 border-b border-gray-200 scroll-mt-20">
+    <section id="modules" className="section-padding bg-slate-50 scroll-mt-20">
       <div className="site-container">
         
         {/* Section Header */}

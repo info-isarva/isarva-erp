@@ -101,7 +101,7 @@ export default function EeatPillars() {
   };
 
   return (
-    <section className="section-padding bg-gradient-to-b from-[#edf7f2] via-[#f7fbf9] to-white border-b border-emerald-200/70 relative overflow-hidden">
+    <section className="section-padding bg-gradient-to-b from-[#edf7f2] via-[#f7fbf9] to-white relative overflow-hidden">
       {/* Soft atmospheric ambient glow */}
       <div
         className="absolute -top-32 left-1/4 rounded-full blur-3xl pointer-events-none bg-emerald-200/30"

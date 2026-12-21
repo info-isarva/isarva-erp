@@ -5,7 +5,7 @@ import { ShieldCheck, Zap, Building2, ZoomIn, FileText, CheckCircle2, ArrowRight
 
 export default function BillsoftHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLightbox }) {
   return (
-    <section id="overview" className="relative section-padding-sm overflow-hidden border-b border-gray-200 bg-gradient-to-b from-[#EFF6FF] via-[#F8FAFC] to-white scroll-mt-20">
+    <section id="overview" className="relative section-padding-sm overflow-hidden bg-gradient-to-b from-[#EFF6FF] via-[#F8FAFC] to-white scroll-mt-20">
       {/* Radial Dot Grid Background with Royal Blue Accent */}
       <div
         className="absolute inset-0 opacity-[0.30] pointer-events-none"
@@ -32,7 +32,7 @@ export default function BillsoftHero({ onOpenDemoModal, onOpenBrochureModal, onO
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2563eb]" />
               </span>
               <span className="section-eyebrow text-[#2563eb]">
-                ⚡ Next-Gen GST Invoicing &amp; Multi-Branch ERP Platform
+                âš¡ Next-Gen GST Invoicing &amp; Multi-Branch ERP Platform
               </span>
             </div>
 

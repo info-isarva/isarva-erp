@@ -98,7 +98,7 @@ export default function HrmsModules({ onOpenLightbox }) {
   ];
 
   return (
-    <section id="modules" className="section-padding bg-gray-50/70 relative overflow-hidden border-b border-gray-200 scroll-mt-20">
+    <section id="modules" className="section-padding bg-gray-50/70 relative overflow-hidden scroll-mt-20">
       <div className="site-container relative z-10">
         
         {/* Exact Section Header from Source Theme */}
@@ -158,7 +158,7 @@ export default function HrmsModules({ onOpenLightbox }) {
                       className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(15,23,42,0.04)] hover:shadow-md hover:border-[#7c3aed] transition-all duration-200"
                     >
                       <div className="w-5 h-5 rounded-md bg-purple-100 text-[#7c3aed] flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">
-                        ✓
+                        âœ“
                       </div>
                       <span className="text-gray-700 text-xs sm:text-sm font-medium leading-snug">
                         {bullet}

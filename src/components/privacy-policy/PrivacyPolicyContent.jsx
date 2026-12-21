@@ -318,7 +318,7 @@ const FAQ_ITEMS = [
 function HeroBanner() {
   return (
     <section
-      className="relative overflow-hidden border-b border-slate-200/60"
+      className="relative overflow-hidden"
       style={{
         background: 'linear-gradient(135deg, #f0fdf8 0%, #ecfdf5 25%, #f8fafc 50%, #eff6ff 75%, #f5f3ff 100%)',
       }}
@@ -374,7 +374,7 @@ function HeroBanner() {
 
 function PrinciplesSection() {
   return (
-    <section className="section-padding bg-white relative border-b border-slate-100">
+    <section className="section-padding bg-white relative">
       <div className="site-container">
         <div data-aos="fade-up" data-aos-duration="600" className="section-header">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[#007a55] mx-auto shadow-2xs">
@@ -607,7 +607,7 @@ function FaqAccordion({ items }) {
   useSyncedFaqHeights(gridRef, items.length);
 
   return (
-    <section id="privacy-faqs" className="section-padding relative overflow-hidden border-t border-slate-200/60 scroll-mt-20"
+    <section id="privacy-faqs" className="section-padding relative overflow-hidden scroll-mt-20"
       style={{
         background: 'linear-gradient(180deg, #f8fafc 0%, #f0fdf8 45%, #f8fafc 100%)',
       }}
@@ -737,7 +737,7 @@ function FaqAccordion({ items }) {
 
 function ContactBanner() {
   return (
-    <section className="section-padding relative overflow-hidden bg-white border-t border-slate-200/60">
+    <section className="section-padding relative overflow-hidden bg-white">
       <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
           {/* Left: Get In Touch */}
@@ -851,7 +851,7 @@ function ContactBanner() {
 
 function WorkWithUsBanner() {
   return (
-    <section className="section-padding-sm relative overflow-hidden bg-gradient-to-r from-emerald-50/80 via-white to-blue-50/50 border-t border-slate-200/60">
+    <section className="section-padding-sm relative overflow-hidden bg-gradient-to-r from-emerald-50/80 via-white to-blue-50/50">
       <div data-aos="fade-up" data-aos-duration="700" className="site-container text-center space-y-4">
         <span className="section-eyebrow">WORK WITH US</span>
         <h2>{renderTitleWithGradient('Ready to build something secure and scalable?')}</h2>

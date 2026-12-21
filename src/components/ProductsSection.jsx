@@ -207,7 +207,7 @@ export default function ProductsSection({ header, products, onOpenModal }) {
   };
 
   return (
-    <section id="products" className="section-padding bg-slate-50/60 border-t border-slate-100">
+    <section id="products" className="section-padding bg-slate-50/60">
       <div className="site-container">
 
         {/* Section Header */}

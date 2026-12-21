@@ -6,7 +6,7 @@ import { renderTitleWithGradient } from '../../lib/render-title';
 
 export default function SolutionsHero() {
   return (
-    <section className="relative section-padding-sm bg-gradient-to-b from-[#f0f8f4] via-[#e7f4ee] to-[#f4faf6] border-b border-[#d3eade]/70 overflow-hidden">
+    <section className="relative section-padding-sm bg-gradient-to-b from-[#f0f8f4] via-[#e7f4ee] to-[#f4faf6] overflow-hidden">
       {/* Soft atmospheric glow orbs */}
       <div className="absolute -top-32 left-1/4 w-[550px] h-[550px] bg-emerald-200/35 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-1/2 right-10 w-[500px] h-[500px] bg-teal-200/25 rounded-full blur-3xl pointer-events-none" />

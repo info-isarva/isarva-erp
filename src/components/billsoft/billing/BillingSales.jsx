@@ -124,7 +124,7 @@ export default function BillingSales({ onOpenDemoModal }) {
                       <motion.span
                         layoutId="billingSalesActive"
                         transition={{ type: 'spring', stiffness: 170, damping: 26 }}
-                        className="absolute inset-0 rounded-3xl bg-blue-50"
+                        className="card-shadow-blue absolute inset-0 rounded-3xl border border-blue-200/80 bg-blue-50"
                       />
                     )}
                     <div className="relative">

@@ -66,8 +66,67 @@ export default function BillingDashboard({ onOpenLightbox }) {
     i === 0 ? <Card playing={looping && active === 0} /> : <Card key={plays[i]} replay={plays[i] > 0} />;
 
   return (
-    <section id="dashboard" className="scroll-mt-20 border-y border-slate-200 bg-blue-50 section-padding-sm !py-10 lg:!py-14">
-      <div className="site-container">
+    <section
+      id="dashboard"
+      className="relative overflow-hidden scroll-mt-20 bg-gradient-to-b from-white via-emerald-50/70 to-white section-padding-sm !py-10 lg:!py-14"
+    >
+      {/* Option 1: Emerald/Teal Blueprint Grid & Analytics Flow — distinct from the blue/violet AI Assistant section */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        {/* Soft emerald & teal center-right mesh glow (kept away from top/bottom edges so sections blend seamlessly) */}
+        <div className="absolute top-6 right-1/4 h-80 w-80 rounded-full bg-emerald-200/40 blur-3xl" />
+        <div className="absolute top-1/2 right-12 h-80 w-80 -translate-y-1/2 rounded-full bg-teal-200/35 blur-3xl" />
+        <div className="absolute top-1/3 left-1/3 h-72 w-72 rounded-full bg-emerald-100/45 blur-3xl" />
+
+        {/* Architectural blueprint grid, masked cleanly toward edges */}
+        <div
+          className="absolute inset-0 opacity-45"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(5, 150, 105, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(5, 150, 105, 0.08) 1px, transparent 1px)',
+            backgroundSize: '44px 44px',
+            maskImage: 'radial-gradient(ellipse 85% 75% at 62% 50%, black 25%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(ellipse 85% 75% at 62% 50%, black 25%, transparent 100%)',
+          }}
+        />
+
+        {/* Subtle glowing data-flow contour curves sweeping across the right */}
+        <svg
+          viewBox="0 0 1200 520"
+          preserveAspectRatio="none"
+          className="absolute inset-0 h-full w-full"
+        >
+          <defs>
+            <linearGradient id="dashFlowLine1" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#34d399" stopOpacity="0" />
+              <stop offset="45%" stopColor="#059669" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#0d9488" stopOpacity="0.06" />
+            </linearGradient>
+            <linearGradient id="dashFlowLine2" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#6ee7b7" stopOpacity="0" />
+              <stop offset="55%" stopColor="#0d9488" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#14b8a6" stopOpacity="0.04" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M 280 480 C 480 430, 620 260, 820 230 S 1050 130, 1220 60"
+            fill="none"
+            stroke="url(#dashFlowLine1)"
+            strokeWidth="2.5"
+          />
+          <path
+            d="M 360 510 C 560 450, 700 310, 900 280 S 1100 180, 1240 120"
+            fill="none"
+            stroke="url(#dashFlowLine2)"
+            strokeWidth="1.5"
+          />
+        </svg>
+
+        {/* Top & bottom white fade masks so adjacent sections meet seamlessly with zero hard edge */}
+        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent" />
+      </div>
+
+      <div className="site-container relative z-10">
         <SectionHead label="Smart Dashboard" title="See Your Business Clearly" tagline="One screen for sales, money, and trends — no guesswork." />
 
         <div ref={ref} className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">

@@ -72,7 +72,7 @@ export default function ContactNextSteps({ onOpenDemoModal }) {
   return (
     <section
       id="what-happens-next"
-      className="section-padding bg-gradient-to-b from-white via-[#f2fbf6] to-white relative overflow-hidden border-t border-emerald-100/80"
+      className="section-padding bg-gradient-to-b from-white via-[#f2fbf6] to-white relative overflow-hidden"
     >
       {/* Subtle architectural mesh */}
       <div className="absolute inset-0 bg-mesh-green opacity-20 pointer-events-none" />

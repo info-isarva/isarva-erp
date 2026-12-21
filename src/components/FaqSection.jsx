@@ -245,7 +245,7 @@ export default function FaqSection({ faqs }) {
   return (
     <section
       id="faqs"
-      className="section-padding relative overflow-hidden scroll-mt-20 border-t border-slate-200/60"
+      className="section-padding relative overflow-hidden scroll-mt-20"
       style={{
         background: 'linear-gradient(180deg, #f8fafc 0%, #f0fdf8 45%, #f8fafc 100%)',
       }}

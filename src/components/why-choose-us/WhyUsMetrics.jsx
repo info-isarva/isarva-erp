@@ -32,7 +32,7 @@ const METRICS = [
 
 export default function WhyUsMetrics() {
   return (
-    <section className="section-padding bg-gradient-to-b from-white via-[#f0f9f4] to-[#e8f6f0] border-b border-emerald-200/60 relative overflow-hidden">
+    <section className="section-padding bg-gradient-to-b from-white via-[#f0f9f4] to-[#e8f6f0] relative overflow-hidden">
       {/* Background Subtle Ambient Glow */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-emerald-200/30 rounded-full blur-[120px]" />

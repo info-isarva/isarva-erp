@@ -57,7 +57,7 @@ export default function CrmCapabilities() {
       ),
     },
     {
-      title: 'Customer 360° Profile',
+      title: 'Customer 360Â° Profile',
       tag: 'Deep Context',
       tagColor: 'bg-rose-100 text-rose-700 border-rose-200',
       iconBg: 'bg-gradient-to-br from-rose-400 to-pink-600',
@@ -85,7 +85,7 @@ export default function CrmCapabilities() {
   ];
 
   return (
-    <section id="features" className="section-padding bg-gradient-to-b from-slate-50/60 via-white to-slate-50/60 border-b border-gray-200 scroll-mt-20">
+    <section id="features" className="section-padding bg-gradient-to-b from-slate-50/60 via-white to-slate-50/60 scroll-mt-20">
       <div className="site-container">
 
         {/* Exact Section Header from Source Theme */}

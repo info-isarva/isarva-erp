@@ -69,7 +69,7 @@ export default function BillsoftCapabilities() {
   ];
 
   return (
-    <section id="capabilities" className="section-padding bg-white border-b border-gray-200 scroll-mt-20">
+    <section id="capabilities" className="section-padding bg-white scroll-mt-20">
       <div className="site-container">
 
         {/* Section Header */}

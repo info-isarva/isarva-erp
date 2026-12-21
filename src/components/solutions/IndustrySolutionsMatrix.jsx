@@ -72,7 +72,7 @@ const INDUSTRIES_DATA = [
 
 export default function IndustrySolutionsMatrix({ onOpenModal }) {
   return (
-    <section id="industries" className="section-padding bg-[#f8faf9] border-t border-slate-200/70 relative scroll-mt-24">
+    <section id="industries" className="section-padding bg-[#f8faf9] relative scroll-mt-24">
       <div className="site-container">
         {/* Section Header */}
         <div data-aos="fade-up" data-aos-duration="600" className="section-header text-center max-w-3xl mx-auto mb-12 sm:mb-16">

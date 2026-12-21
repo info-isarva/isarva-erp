@@ -47,7 +47,7 @@ export default function HrmsFaq() {
   ];
 
   return (
-    <section id="faq" className="section-padding bg-gray-50 border-b border-gray-200 scroll-mt-20">
+    <section id="faq" className="section-padding bg-gray-50 scroll-mt-20">
       <div className="site-container">
 
         {/* Section Header */}

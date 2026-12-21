@@ -106,7 +106,7 @@ export default function BillingBranches({ onOpenDemoModal }) {
   };
 
   return (
-    <section id="branches" className="scroll-mt-20 border-y border-slate-200 bg-indigo-50 section-padding-sm !py-10 lg:!py-14">
+    <section id="branches" className="scroll-mt-20 bg-indigo-50 section-padding-sm !py-10 lg:!py-14">
       <div className="site-container">
         <SectionHead
           label="Users & Multi-Branch"

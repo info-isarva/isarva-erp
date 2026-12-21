@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, MapPin, MessageCircle } from 'lucide-react';
+import { Check, MapPin, Mail } from 'lucide-react';
 
 // Hero slide "HRMS": an employee punches in by face, today's attendance turns Present,
 // and the month's payslip is built from it and shared. Drawn in code, no frame.
@@ -263,8 +263,8 @@ export default function HrmsVisual({ active = true, country = 'IN', label }) {
         </g>
         <g style={fade(shared, 3)}>
           <rect x={RX + RW - 120} y={SLIP_Y + 108} width={104} height={20} rx={10} fill="#dcfce7" />
-          <MessageCircle x={RX + RW - 112} y={SLIP_Y + 113} width={10} height={10} color="#15803d" strokeWidth={2.4} />
-          <text x={RX + RW - 99} y={SLIP_Y + 121.5} fontSize={8} fontWeight={800} fill="#15803d">Sent on WhatsApp</text>
+          <Mail x={RX + RW - 112} y={SLIP_Y + 113} width={10} height={10} color="#15803d" strokeWidth={2.4} />
+          <text x={RX + RW - 99} y={SLIP_Y + 121.5} fontSize={8} fontWeight={800} fill="#15803d">Sent by email</text>
         </g>
       </g>
     </svg>
@@ -354,8 +354,8 @@ export default function HrmsVisual({ active = true, country = 'IN', label }) {
         </g>
         <g style={{ opacity: shared ? 1 : 0, transition: 'opacity 0.3s ease' }}>
           <rect x={262} y={179} width={80} height={18} rx={9} fill="#dcfce7" />
-          <MessageCircle x={268} y={183} width={10} height={10} color="#15803d" strokeWidth={2.4} />
-          <text x={281} y={191.5} fontSize={8.5} fontWeight={800} fill="#15803d">WhatsApp ✓</text>
+          <Mail x={268} y={183} width={10} height={10} color="#15803d" strokeWidth={2.4} />
+          <text x={281} y={191.5} fontSize={8.5} fontWeight={800} fill="#15803d">Emailed ✓</text>
         </g>
         {[...d.earnings.map((e) => [...e, false]), ...d.deductions.map((e) => [...e, true])].map(([l, v, ded], i) => (
           <g key={l} style={fade(slipRow(Math.min(2, Math.floor(i / 2))), 3)}>

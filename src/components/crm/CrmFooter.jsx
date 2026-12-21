@@ -53,7 +53,7 @@ export default function CrmFooter({ onOpenDemoModal, onOpenBrochureModal }) {
   };
 
   return (
-    <footer className="bg-gradient-to-b from-white via-slate-50 to-sky-50/40 border-t border-slate-200/90 pt-16 pb-12">
+    <footer className="bg-gradient-to-b from-white via-slate-50 to-sky-50/40 pt-16 pb-12">
       <div className="site-container">
 
         {/* Top Footer Row */}
@@ -114,7 +114,7 @@ export default function CrmFooter({ onOpenDemoModal, onOpenBrochureModal }) {
 
         {/* Bottom Legal & Back to Top Row */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-medium">
-          <p>© {new Date().getFullYear()} ISARVA INFOTECH PRIVATE LIMITED. All rights reserved.</p>
+          <p>Â© {new Date().getFullYear()} ISARVA INFOTECH PRIVATE LIMITED. All rights reserved.</p>
 
           <div className="flex items-center gap-6">
             <Link href="/" className="hover:text-slate-900 transition-colors">

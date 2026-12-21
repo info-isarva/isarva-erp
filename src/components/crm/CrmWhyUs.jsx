@@ -106,7 +106,7 @@ export default function CrmWhyUs() {
   ];
 
   return (
-    <section id="why-us" className="section-padding bg-white border-b border-gray-200 relative overflow-hidden scroll-mt-20">
+    <section id="why-us" className="section-padding bg-white relative overflow-hidden scroll-mt-20">
       {/* Background ambient blurs matching source theme */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-sky-100/40 rounded-full blur-3xl pointer-events-none -z-10" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-blue-50/50 rounded-full blur-3xl pointer-events-none -z-10" />
@@ -171,7 +171,7 @@ export default function CrmWhyUs() {
               {/* Bottom Feature Metric Assurance */}
               <div className="pt-4 border-t border-gray-100 flex items-center justify-center gap-2 w-full">
                 <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-black shrink-0">
-                  ✓
+                  âœ“
                 </div>
                 <span className="text-xs font-semibold text-gray-700">
                   {item.metric}

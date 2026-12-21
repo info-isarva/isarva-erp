@@ -66,9 +66,9 @@ export default function CrmWorkflow() {
     },
     {
       step: '05',
-      phase: 'Customer 360°',
+      phase: 'Customer 360Â°',
       title: 'Build Relationships',
-      description: 'Access full 360° customer history across web and mobile to retain, upsell, and maximize customer LTV.',
+      description: 'Access full 360Â° customer history across web and mobile to retain, upsell, and maximize customer LTV.',
       metric: 'Full Account Dossier',
       color: 'from-rose-400 to-pink-600',
       hoverBorder: 'hover:border-rose-500 hover:shadow-rose-500/20',
@@ -82,7 +82,7 @@ export default function CrmWorkflow() {
   ];
 
   return (
-    <section id="workflow" className="section-padding bg-gradient-to-b from-slate-50/50 via-white to-slate-50/50 border-b border-gray-200 relative overflow-hidden scroll-mt-20">
+    <section id="workflow" className="section-padding bg-gradient-to-b from-slate-50/50 via-white to-slate-50/50 relative overflow-hidden scroll-mt-20">
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-sky-200/30 blur-3xl pointer-events-none rounded-full" />
       <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-purple-200/30 blur-3xl pointer-events-none rounded-full" />
 

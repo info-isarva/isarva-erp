@@ -32,10 +32,50 @@ const DONE_AT = 2500;
 const NEXT_AT = 4800;
 
 const QUESTIONS = [
-  { icon: Box, tone: 'bg-blue-100 text-blue-600', text: 'How much stock do I have left of each product?', topic: 'Stock Levels', topicIcon: BarChart3 },
-  { icon: FileText, tone: 'bg-emerald-100 text-emerald-700', text: 'Which invoices are still unpaid?', topic: 'Unpaid Invoices', topicIcon: FileText },
-  { icon: User, tone: 'bg-violet-100 text-violet-600', text: 'How much is a customer overdue?', topic: 'Customer Overdue', topicIcon: Users },
-  { icon: BadgePercent, tone: 'bg-orange-100 text-orange-700', text: 'What tax changes apply to my business?', topic: 'Tax Updates', topicIcon: BadgePercent },
+  {
+    icon: Box,
+    tone: 'bg-blue-100 text-blue-600',
+    shadow: 'card-shadow-blue',
+    border: 'border-blue-200/80 hover:border-blue-300',
+    active: 'border-blue-500 bg-blue-50/80',
+    bar: 'bg-billsoft',
+    text: 'How much stock do I have left of each product?',
+    topic: 'Stock Levels',
+    topicIcon: BarChart3,
+  },
+  {
+    icon: FileText,
+    tone: 'bg-emerald-100 text-emerald-700',
+    shadow: 'card-shadow-emerald',
+    border: 'border-emerald-200/80 hover:border-emerald-300',
+    active: 'border-emerald-500 bg-emerald-50/80',
+    bar: 'bg-emerald-600',
+    text: 'Which invoices are still unpaid?',
+    topic: 'Unpaid Invoices',
+    topicIcon: FileText,
+  },
+  {
+    icon: User,
+    tone: 'bg-violet-100 text-violet-600',
+    shadow: 'card-shadow-purple',
+    border: 'border-violet-200/80 hover:border-violet-300',
+    active: 'border-violet-500 bg-violet-50/80',
+    bar: 'bg-violet-600',
+    text: 'How much is a customer overdue?',
+    topic: 'Customer Overdue',
+    topicIcon: Users,
+  },
+  {
+    icon: BadgePercent,
+    tone: 'bg-orange-100 text-orange-700',
+    shadow: 'card-shadow-orange',
+    border: 'border-orange-200/80 hover:border-orange-300',
+    active: 'border-orange-500 bg-orange-50/80',
+    bar: 'bg-orange-600',
+    text: 'What tax changes apply to my business?',
+    topic: 'Tax Updates',
+    topicIcon: BadgePercent,
+  },
 ];
 
 const MCP_POINTS = [
@@ -183,7 +223,8 @@ export default function BillingAssistant({ onOpenDemoModal }) {
       id="ai-assistant"
       className="relative scroll-mt-20 overflow-hidden bg-gradient-to-br from-white via-blue-50 to-violet-100 section-padding-sm !py-10 lg:!py-14"
     >
-      <div className="site-container" ref={ref}>
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white to-transparent" aria-hidden="true" />
+      <div className="site-container relative z-10" ref={ref}>
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
           <Reveal className="flex flex-col items-center text-center lg:col-span-5 lg:items-start lg:text-left">
             <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-300/60 bg-blue-100 px-4 py-2 text-sm font-semibold text-slate-900">
@@ -255,7 +296,7 @@ export default function BillingAssistant({ onOpenDemoModal }) {
               </div>
               <p className="mb-4">A chat button sits inside the app on every page. Click it and ask:</p>
               <ul className="grid flex-1 gap-3 sm:grid-cols-2">
-                {QUESTIONS.map(({ icon: Icon, tone, text }, i) => {
+                {QUESTIONS.map(({ icon: Icon, tone, shadow, border, active, bar, text }, i) => {
                   const isCurrent = i === current;
                   return (
                     <li key={text} className="flex">
@@ -263,8 +304,8 @@ export default function BillingAssistant({ onOpenDemoModal }) {
                         type="button"
                         onClick={() => handleAsk(i)}
                         aria-pressed={isCurrent}
-                        className={`relative flex w-full items-center gap-3 overflow-hidden rounded-2xl p-3.5 text-left outline outline-2 transition-colors duration-300 ${
-                          isCurrent ? 'bg-blue-100 outline-billsoft' : 'bg-blue-50 outline-transparent hover:bg-blue-100'
+                        className={`${shadow} relative flex w-full items-center gap-3 overflow-hidden rounded-2xl border-2 p-3.5 text-left transition-colors duration-300 ${
+                          isCurrent ? active : `bg-white ${border}`
                         }`}
                       >
                         <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tone}`}>
@@ -277,7 +318,7 @@ export default function BillingAssistant({ onOpenDemoModal }) {
                             initial={{ scaleX: 0 }}
                             animate={{ scaleX: 1 }}
                             transition={{ duration: DONE_AT / 1000, ease: 'linear' }}
-                            className="absolute inset-x-0 bottom-0 h-1 origin-left bg-billsoft"
+                            className={`absolute inset-x-0 bottom-0 h-1 origin-left ${bar}`}
                             aria-hidden="true"
                           />
                         )}
