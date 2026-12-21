@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -69,6 +69,27 @@ export function useLoop() {
   const inView = useInView(ref, { margin: '-80px 0px' });
   const reduced = useReducedMotion();
   return [ref, inView && !reduced];
+}
+
+// Counts the beats of the open step while the scene is on screen; `beats` holds the times (ms) of
+// each step. With reduced motion every scene shows its finished picture.
+export function useBeats(step, beats) {
+  const [ref, playing] = useLoop();
+  const reduced = useReducedMotion();
+  const [beat, setBeat] = useState({ step: 0, phase: 0 });
+
+  useEffect(() => {
+    if (reduced) {
+      setBeat({ step, phase: 9 });
+      return undefined;
+    }
+    if (!playing) return undefined;
+    setBeat({ step, phase: 0 });
+    const timers = beats[step].map((ms, i) => setTimeout(() => setBeat({ step, phase: i + 1 }), ms));
+    return () => timers.forEach(clearTimeout);
+  }, [step, playing, reduced, beats]);
+
+  return [ref, beat.step === step ? beat.phase : 0, playing];
 }
 
 // Browser-style frame used around product screenshots.

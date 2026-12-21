@@ -1,4 +1,4 @@
-import BillsoftPageContent from '../../components/billsoft/BillsoftPageContent';
+import BillsoftV2Content from '../../components/billsoft/BillsoftV2Content';
 import { jsonLdHtml, softwareProduct } from '../../lib/structured-data';
 
 export const metadata = {
@@ -46,7 +46,7 @@ export default function BillsoftPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(JSON_LD)} />
-      <BillsoftPageContent />
+      <BillsoftV2Content />
     </>
   );
 }

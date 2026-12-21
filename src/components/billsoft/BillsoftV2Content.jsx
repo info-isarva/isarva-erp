@@ -19,7 +19,7 @@ import BillsoftWhatsAppWidget from './BillsoftWhatsAppWidget';
 import { BillsoftLightboxModal, BillsoftBrochureModal, BillsoftDemoModal } from './BillsoftModals';
 import { getDefaultContentForCountry } from '../../lib/content';
 
-// /billsoft-version2: the redesigned BillSoft page. The live page is BillsoftPageContent.
+// /billsoft: the redesigned BillSoft page. The earlier page is kept in BillsoftPageContent.
 export default function BillsoftV2Content() {
   const [countryCode, setCountryCode] = useState('IN');
   const [content, setContent] = useState(() => getDefaultContentForCountry('IN'));

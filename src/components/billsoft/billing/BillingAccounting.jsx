@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ShoppingCart,
@@ -90,29 +90,131 @@ function FlowDown({ looping, dot = 'bg-blue-500', line = 'bg-blue-200', delay = 
           />
         )}
       </div>
-      {arrow && <ChevronDown size={16} strokeWidth={2.6} className="-mt-1.5 text-blue-400" />}
+      {arrow && <ChevronDown size={16} strokeWidth={2.6} className="-mt-2.5 text-blue-400" />}
     </div>
   );
 }
 
-// Horizontal connector between the side cards and the engine (desktop only).
+// Phones: one line runs down the left, every card joins it, and it ends in an arrow on the Accounting Module.
+// Each card draws its own piece; `index` 0-7 makes a single dot run down the whole line.
+const RAIL_PIECES = 8;
+const RAIL_SECONDS = 0.6;
+
+function PhoneRail({ index, tone, looping, side = false, twoWay = false }) {
+  const first = index === 0;
+  const last = index === RAIL_PIECES - 1;
+  const join = side ? 'top-11' : 'top-9'; // level with the middle of the card's icon
+  const cycle = { duration: RAIL_SECONDS, delay: index * RAIL_SECONDS, repeat: Infinity, repeatDelay: (RAIL_PIECES - 1) * RAIL_SECONDS, ease: 'linear' };
+
+  return (
+    <div className="sm:hidden" aria-hidden="true">
+      <div className={`absolute left-3 -ml-px w-0.5 bg-blue-300 ${first ? join : 'top-0'} ${last ? '-bottom-8' : '-bottom-4'}`}>
+        {looping && (
+          <motion.span
+            className="absolute left-1/2 z-10 -ml-1 h-2 w-2 rounded-full bg-blue-600"
+            initial={{ top: '0%', opacity: 0 }}
+            animate={{ top: ['0%', '100%'], opacity: [0, 1, 1, 0] }}
+            transition={{ ...cycle, opacity: { ...cycle, times: [0, 0.02, 0.98, 1] } }}
+          />
+        )}
+        {last && <ChevronDown size={16} strokeWidth={2.6} className="absolute -bottom-1.5 left-1/2 -ml-2 text-blue-400" />}
+      </div>
+      <div className={`absolute left-3 -mt-px h-0.5 w-5 ${join} ${TONES[tone].line}`}>
+        <span className={`absolute -left-1 top-1/2 -mt-1 h-2 w-2 rounded-full ${TONES[tone].dot}`} />
+        {twoWay && <ChevronRight size={16} strokeWidth={2.6} className="absolute -right-1 top-1/2 -mt-2 text-blue-400" />}
+      </div>
+    </div>
+  );
+}
+
+// Desktop: every module has its own line and arrow into the Accounting Module. Drawn in real pixels,
+// from the middle of each module card to its own spot along the top of the engine card.
+const LINK_HEIGHT = 96;
+const LINK_COLOURS = {
+  blue: ['stroke-blue-400', 'fill-blue-500'],
+  violet: ['stroke-violet-400', 'fill-violet-500'],
+  amber: ['stroke-amber-400', 'fill-amber-500'],
+  emerald: ['stroke-emerald-400', 'fill-emerald-500'],
+  rose: ['stroke-rose-400', 'fill-rose-500'],
+  purple: ['stroke-purple-400', 'fill-purple-500'],
+};
+
+function linkPath(i, width) {
+  const gap = 16; // gap between module cards
+  const column = (width - gap * 5) / 6;
+  const from = column / 2 + i * (column + gap);
+  // The engine sits between two side cards (a quarter each) and two 144px links.
+  const left = width / 4 + 144 + 28;
+  const to = left + (i * (width - left * 2)) / 5;
+  // Outer modules run lowest, so no two lines cross.
+  const lane = [62, 41, 20, 20, 41, 62][i];
+  const bend = Math.min(10, Math.abs(to - from) / 2);
+  const side = to > from ? bend : -bend;
+  return `M${from} 0 V${lane - bend} Q${from} ${lane} ${from + side} ${lane} H${to - side} Q${to} ${lane} ${to} ${lane + bend} V${LINK_HEIGHT - 3}`;
+}
+
+function ModuleLinks({ looping }) {
+  const ref = useRef(null);
+  const [width, setWidth] = useState(0);
+
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className="hidden h-24 lg:block" aria-hidden="true">
+      {width > 0 && (
+        <svg width={width} height={LINK_HEIGHT} className="block">
+          {MODULES.map(({ name, tone }, i) => {
+            const path = linkPath(i, width);
+            const [stroke, fill] = LINK_COLOURS[tone];
+            const tip = path.match(/Q[^Q]*Q([\d.]+)/)[1];
+            return (
+              <g key={name}>
+                <path d={path} fill="none" strokeWidth="2" className={stroke} />
+                <path d={`M${tip - 6} ${LINK_HEIGHT - 9} l6 7 l6 -7`} fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={stroke} />
+                {looping && (
+                  <circle r="4" className={fill}>
+                    <animateMotion dur="3s" begin={`${i * 0.35}s`} repeatCount="indefinite" path={path} />
+                  </circle>
+                )}
+              </g>
+            );
+          })}
+        </svg>
+      )}
+    </div>
+  );
+}
+
+// One horizontal arrow that touches the cards on both of its ends.
+function SideArrow({ back = false, looping }) {
+  return (
+    <div className="flex w-full items-center text-blue-400">
+      {back && <ChevronLeft size={16} strokeWidth={2.6} className="-ml-1.5 -mr-2.5 shrink-0" />}
+      <div className="relative h-0.5 flex-1 bg-blue-300">
+        {looping && (
+          <motion.span
+            className="absolute top-1/2 -ml-1 -mt-1 h-2 w-2 rounded-full bg-blue-500"
+            animate={{ left: back ? ['100%', '0%'] : ['0%', '100%'], opacity: [0, 1, 0] }}
+            transition={{ duration: 1.6, delay: back ? 1.2 : 0, repeat: Infinity, repeatDelay: 0.8, ease: 'easeInOut' }}
+          />
+        )}
+      </div>
+      {!back && <ChevronRight size={16} strokeWidth={2.6} className="-ml-2.5 -mr-1.5 shrink-0" />}
+    </div>
+  );
+}
+
+// Links between the side cards and the engine (desktop only). Two-way links get an arrow each way.
 function FlowSide({ label, twoWay = false, looping }) {
   return (
-    <div className="hidden w-36 shrink-0 flex-col items-center justify-center gap-2 px-1 lg:flex" aria-hidden="true">
-      <span className="text-center text-xs font-semibold text-slate-600">{label}</span>
-      <div className="flex w-full items-center text-blue-400">
-        {twoWay && <ChevronLeft size={16} strokeWidth={2.6} className="-mr-1.5 shrink-0" />}
-        <div className="relative h-0.5 flex-1 bg-blue-200">
-          {looping && (
-            <motion.span
-              className="absolute top-1/2 -mt-1 -ml-1 h-2 w-2 rounded-full bg-blue-500"
-              animate={twoWay ? { left: ['0%', '100%', '0%'] } : { left: ['0%', '100%'], opacity: [0, 1, 0] }}
-              transition={{ duration: twoWay ? 3 : 1.6, repeat: Infinity, repeatDelay: twoWay ? 0.3 : 0.8, ease: 'easeInOut' }}
-            />
-          )}
-        </div>
-        <ChevronRight size={16} strokeWidth={2.6} className="-ml-1.5 shrink-0" />
-      </div>
+    <div className="hidden w-36 shrink-0 flex-col items-center justify-center gap-2 lg:flex" aria-hidden="true">
+      <span className="px-2 text-center text-xs font-semibold text-slate-600">{label}</span>
+      <SideArrow looping={looping} />
+      {twoWay && <SideArrow back looping={looping} />}
     </div>
   );
 }
@@ -212,56 +314,55 @@ export default function BillingAccounting() {
         />
 
         {/* Source modules */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {MODULES.map((m, i) => {
             const tone = TONES[m.tone];
             return (
-              <Reveal key={m.name} delay={i * 0.06} className="flex flex-col">
+              <Reveal key={m.name} delay={i * 0.06} className="relative flex flex-col pl-8 sm:pl-0">
+                <PhoneRail index={i} tone={m.tone} looping={looping} />
                 <article className="card-shadow-blue flex-1 rounded-2xl border border-slate-200 bg-white p-4 text-left">
-                  <IconTile icon={m.icon} tone={m.tone} />
-                  <h3 className="mt-3">{m.name}</h3>
+                  {/* Phones: one card per row, icon beside the name to keep it short */}
+                  <div className="flex items-center gap-3 sm:block">
+                    <IconTile icon={m.icon} tone={m.tone} />
+                    <h3 className="sm:mt-3">{m.name}</h3>
+                  </div>
+                  <span className={`mt-3 inline-flex rounded-full px-3 py-1 text-xs font-semibold ring-1 sm:hidden ${tone.pill}`}>{m.flow}</span>
                   <BulletList items={m.items} dot={tone.dot} />
                 </article>
-                <div className="flex flex-col items-center">
+                <div className="hidden flex-col items-center sm:flex">
                   <span className={`h-3 w-0.5 ${tone.line}`} aria-hidden="true" />
                   <span className={`rounded-full px-3 py-1 text-center text-xs font-semibold ring-1 ${tone.pill}`}>{m.flow}</span>
-                  <div className="hidden lg:block">
-                    <FlowDown looping={looping} dot={tone.dot} line={tone.line} delay={i * 0.25} className="h-6" />
-                  </div>
                 </div>
               </Reveal>
             );
           })}
         </div>
 
-        {/* Merge line: every module feeds the engine */}
-        <div className="relative hidden lg:block" aria-hidden="true">
-          <span
-            className="absolute top-0 h-0.5 bg-blue-200"
-            style={{ left: 'calc((100% - 5rem) / 12)', right: 'calc((100% - 5rem) / 12)' }}
-          />
-        </div>
-        <div className="py-1">
+        {/* Every module feeds the engine: own arrows on desktop, one shared arrow on tablets */}
+        <ModuleLinks looping={looping} />
+        <div className="hidden py-1 sm:block lg:hidden">
           <FlowDown looping={looping} arrow />
         </div>
 
-        {/* Master data → engine ⇄ banking */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:flex lg:items-center lg:gap-0">
-          <Reveal className="order-2 lg:order-none lg:w-1/4">
+        {/* Master data → engine ⇄ banking. Phones: the engine comes last, right above its reports */}
+        <div className="mt-4 grid gap-4 sm:mt-0 sm:grid-cols-2 lg:flex lg:items-center lg:gap-0">
+          <Reveal className="relative order-1 pl-8 sm:order-2 sm:pl-0 lg:order-none lg:w-1/4">
+            <PhoneRail index={6} tone="sky" side looping={looping} />
             <SideCard icon={Database} tone="sky" title="Master Data" items={MASTER} chip="Master Setup → Accounting" />
           </Reveal>
           <FlowSide label="Master Setup" looping={looping} />
-          <Reveal delay={0.1} className="order-1 sm:col-span-2 lg:order-none lg:flex-1">
+          <Reveal delay={0.1} className="order-3 mt-4 sm:order-1 sm:col-span-2 sm:mt-0 lg:order-none lg:flex-1">
             <Engine looping={looping} />
           </Reveal>
           <FlowSide label="Bank Transactions" twoWay looping={looping} />
-          <Reveal delay={0.2} className="order-3 lg:order-none lg:w-1/4">
+          <Reveal delay={0.2} className="relative order-2 pl-8 sm:order-3 sm:pl-0 lg:order-none lg:w-1/4">
+            <PhoneRail index={7} tone="blue" side twoWay looping={looping} />
             <SideCard icon={Landmark} tone="blue" title="Banking" items={BANKING} chip="Bank Transactions ⇄ Accounting" />
           </Reveal>
         </div>
 
-        <div className="py-1">
-          <FlowDown looping={looping} delay={0.6} arrow />
+        <div className="py-1 lg:-mb-1 lg:py-0">
+          <FlowDown looping={looping} delay={0.6} line="bg-blue-300" className="h-8 lg:h-12" arrow />
         </div>
 
         {/* Outputs */}

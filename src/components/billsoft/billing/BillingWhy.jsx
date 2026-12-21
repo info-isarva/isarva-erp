@@ -1,21 +1,56 @@
 'use client';
 
-import React from 'react';
-import Image from 'next/image';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { Reveal, SectionHead } from './shared';
+import PapersToBill from './PapersToBill';
+import { Reveal, SectionHead, useLoop } from './shared';
 
+// `beats`: when each part of the point's scene plays (ms). `length`: how long the scene stays.
 const POINTS = [
-  'Easy billing with GST, barcode, and ready invoice templates',
-  'Full sales and purchase flow — from quote to payment',
-  'Live stock and multi-branch control',
-  'Clear dashboard with trends, P&L, and AI insights',
-  'Share invoices on Email and WhatsApp; sync with Tally when needed',
+  { text: 'Easy billing with GST, barcode, and ready invoice templates', beats: [1500, 2900, 4300, 5300], length: 7800 },
+  { text: 'Full sales and purchase flow — from quote to payment', beats: [1200, 2600], length: 5200 },
+  { text: 'Live stock and multi-branch control', beats: [900, 1600, 2400], length: 5200 },
+  { text: 'Clear dashboard with trends, P&L, and AI insights', beats: [600, 1500, 2300], length: 5400 },
+  { text: 'Share invoices on Email and WhatsApp; sync with Tally when needed', beats: [600, 1400, 2200], length: 5400 },
 ];
+const LAST_BEAT = 9;
 
 export default function BillingWhy() {
+  const [ref, playing] = useLoop();
+  const reduced = useReducedMotion();
+  const [step, setStep] = useState(0);
+  const [phase, setPhase] = useState(0);
+  const [hovering, setHovering] = useState(false);
+  const [picked, setPicked] = useState(false);
+  const moving = playing && !hovering && !picked;
+
+  useEffect(() => {
+    if (reduced) setPhase(LAST_BEAT);
+  }, [reduced]);
+
+  // Beats inside the current scene.
+  useEffect(() => {
+    if (!playing) return undefined;
+    setPhase(0);
+    const timers = POINTS[step].beats.map((ms, i) => setTimeout(() => setPhase(i + 1), ms));
+    return () => timers.forEach(clearTimeout);
+  }, [playing, step]);
+
+  // Moves on by itself until the visitor points at a line; a click keeps that point open.
+  useEffect(() => {
+    if (!moving) return undefined;
+    const timer = setTimeout(() => goTo((step + 1) % POINTS.length), POINTS[step].length);
+    return () => clearTimeout(timer);
+  }, [moving, step]);
+
+  function goTo(next) {
+    if (next === step) return;
+    setStep(next);
+    setPhase(reduced ? LAST_BEAT : 0);
+  }
+
   return (
     <section id="why-isarva" className="scroll-mt-20 bg-white section-padding-sm !py-10 lg:!py-14">
       <div className="site-container">
@@ -25,53 +60,56 @@ export default function BillingWhy() {
           tagline="Simple to start, strong enough to grow with you."
         />
 
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-10">
-          <motion.div
-            initial={{ clipPath: 'inset(12% 12% 12% 12% round 24px)', opacity: 0.4 }}
-            whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 24px)', opacity: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Image
-              src="/images/hero-billsoft.jpg"
-              alt="Billing dashboard and a sales invoice open on two laptops in an office"
-              width={1200}
-              height={896}
-              sizes="(min-width: 1024px) 50vw, 92vw"
-              className="h-auto w-full rounded-3xl"
-            />
-          </motion.div>
+        <div ref={ref} className="grid grid-cols-1 gap-x-10 gap-y-5 lg:grid-cols-2">
+          <Reveal className="text-left lg:self-end">
+            <p>
+              Isarva Billing Software helps small and mid-size businesses manage daily billing without confusion. You
+              get sales, purchase, stock, payments, and reports in one place — so your team spends less time on
+              paperwork and more time on customers.
+            </p>
+          </Reveal>
+
+          <div className="mx-auto w-full max-w-lg lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+            <PapersToBill step={step} phase={phase} />
+          </div>
 
           <div className="text-left">
-            <Reveal>
-              <p className="mb-6">
-                Isarva Billing Software helps small and mid-size businesses manage daily billing without confusion. You
-                get sales, purchase, stock, payments, and reports in one place — so your team spends less time on
-                paperwork and more time on customers.
-              </p>
-            </Reveal>
-
-            <ul className="mb-6">
-              {POINTS.map((point, i) => (
-                <Reveal key={point} as="li" delay={i * 0.1} y={16} className="flex items-start gap-3.5 border-b border-slate-200 py-3.5 last:border-b-0">
-                  <svg viewBox="0 0 24 24" className="mt-0.5 h-6 w-6 shrink-0" aria-hidden="true">
-                    <circle cx="12" cy="12" r="12" className="fill-billsoft" />
-                    <motion.path
-                      d="M7 12.5l3.4 3.4L17 9"
-                      fill="none"
-                      stroke="white"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      initial={{ pathLength: 0 }}
-                      whileInView={{ pathLength: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.45, delay: 0.35 + i * 0.12 }}
-                    />
-                  </svg>
-                  <span className="text-base font-medium text-slate-800">{point}</span>
-                </Reveal>
-              ))}
+            <ul className="mb-6" onPointerLeave={() => setHovering(false)}>
+              {POINTS.map((point, i) => {
+                const active = i === step;
+                return (
+                  <li key={point.text} className="relative border-b border-slate-200">
+                    <button
+                      type="button"
+                      aria-current={active ? 'true' : undefined}
+                      onPointerEnter={(event) => {
+                        if (event.pointerType !== 'mouse') return;
+                        setHovering(true);
+                        goTo(i);
+                      }}
+                      onClick={() => {
+                        setPicked(true);
+                        goTo(i);
+                      }}
+                      className={`block w-full py-3 text-left text-base font-semibold transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-billsoft sm:text-lg ${
+                        active ? 'text-billsoft' : 'text-slate-600'
+                      }`}
+                    >
+                      {point.text}
+                    </button>
+                    {active && (
+                      <motion.span
+                        key={moving ? 'running' : 'held'}
+                        initial={{ scaleX: moving ? 0 : 1 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: moving ? point.length / 1000 : 0, ease: 'linear' }}
+                        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-billsoft"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </li>
+                );
+              })}
             </ul>
 
             <Link href="/why-choose-us" className="btn-brand-outline">

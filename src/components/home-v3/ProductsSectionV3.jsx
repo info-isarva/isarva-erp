@@ -150,8 +150,8 @@ export default function ProductsSectionV3({ header, products, onOpenModal, count
     if (clean === 'BillSoft Accounting' || clean.includes('BillSoft')) {
       return (
         <>
-          <span className="block whitespace-nowrap">BillSoft</span>
-          <span className="block whitespace-nowrap">Accounting</span>
+          <span className="block whitespace-nowrap">Billing</span>
+          <span className="block whitespace-nowrap">Software</span>
         </>
       );
     }
@@ -292,7 +292,7 @@ export default function ProductsSectionV3({ header, products, onOpenModal, count
                   data-aos-delay={cardDelay}
                   data-aos-duration="700"
                   className={`card-product group bg-white rounded-2xl border border-slate-200/90 ${style.borderColor} ${style.shadowClass} p-4 sm:p-5 lg:p-3.5 xl:p-4.5 flex flex-col justify-between transition-all duration-200 min-w-0 w-full block ${colClass}`}
-                  aria-label={`Explore ${product.title}`}
+                  aria-label={`Explore ${product.id === 'billsoft' ? 'Billing Software' : product.title}`}
                 >
                   {cardInner}
                 </Link>
@@ -309,7 +309,7 @@ export default function ProductsSectionV3({ header, products, onOpenModal, count
                 data-aos-delay={cardDelay}
                 data-aos-duration="700"
                 className={`card-product group bg-white rounded-2xl border border-slate-200/90 ${style.borderColor} ${style.shadowClass} p-4 sm:p-5 lg:p-3.5 xl:p-4.5 flex flex-col justify-between transition-all duration-200 min-w-0 w-full text-left cursor-pointer ${colClass}`}
-                aria-label={`Explore ${product.title}`}
+                aria-label={`Explore ${product.id === 'billsoft' ? 'Billing Software' : product.title}`}
               >
                 {cardInner}
               </button>
