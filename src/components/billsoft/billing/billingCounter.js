@@ -25,6 +25,8 @@ const PRINT_FROM = 6.1;
 const PRINT_TO = 7.7;
 const LEAVE_AT = 9.8;
 const ROUND = 10.6;
+// In the home banner the invoice must be printed before the next slide comes
+const BANNER_PACE = 1.3;
 
 const BELT_Y = 0.12;
 const BELT_Z = 0.72;
@@ -294,14 +296,15 @@ function buildBackdrop(font) {
     backdrop.add(coin);
     return coin;
   });
-  return { backdrop, coins };
+  return { backdrop, coins, circles: [circle, halo] };
 }
 
 /**
  * Draws the counter inside `container`. Throws when the browser has no WebGL.
  * `onEvent` is told about 'scan' and 'invoice'.
+ * `banner` is for the home slider, which has its own circle behind: plays faster and starts over on every visit.
  */
-export function createBillingCounter(container, { still = false, onEvent } = {}) {
+export function createBillingCounter(container, { still = false, banner = false, onEvent } = {}) {
   const font = getComputedStyle(document.body).fontFamily;
   const materials = {
     white: standard('#f8fafc', 0.3),
@@ -313,7 +316,8 @@ export function createBillingCounter(container, { still = false, onEvent } = {})
   };
   const parts = buildCounter(materials);
   const products = buildProducts();
-  const { backdrop, coins } = buildBackdrop(font);
+  const { backdrop, coins, circles } = buildBackdrop(font);
+  if (banner) circles.forEach((item) => { item.visible = false; });
 
   const screen = paintedTexture(640, 440, (ctx, count) => drawScreen(ctx, font, count));
   const display = new Mesh(new PlaneGeometry(2.04, 1.4), new MeshBasicMaterial({ map: screen.texture, toneMapped: false }));
@@ -336,6 +340,8 @@ export function createBillingCounter(container, { still = false, onEvent } = {})
   let shownCount = -1;
   let printed = false;
   let turn = 0;
+  let startOver = false;
+  let began = 0;
 
   const placeProduct = (product, i, at) => {
     const t = at - i * ITEM_EVERY;
@@ -355,7 +361,11 @@ export function createBillingCounter(container, { still = false, onEvent } = {})
   };
 
   const update = (dt, time) => {
-    const at = still ? LEAVE_AT - 0.2 : time % ROUND;
+    // Scene time runs late on slow devices; the slider does not wait, so the banner follows the real clock
+    const clock = banner ? performance.now() / 1000 : time;
+    if (startOver) began = clock;
+    startOver = false;
+    const at = still ? LEAVE_AT - 0.2 : ((clock - began) * (banner ? BANNER_PACE : 1)) % ROUND;
 
     products.forEach((product, i) => placeProduct(product, i, at));
 
@@ -416,5 +426,11 @@ export function createBillingCounter(container, { still = false, onEvent } = {})
     stage.refresh();
   });
 
-  return { setRunning: stage.setRunning, dispose: stage.dispose };
+  return {
+    setRunning(next) {
+      if (banner && next) startOver = true;
+      stage.setRunning(next);
+    },
+    dispose: stage.dispose,
+  };
 }
