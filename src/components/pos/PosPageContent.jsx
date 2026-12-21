@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Navbar from '../Navbar';
 import PosHero from './PosHero';
 import PosCapabilities from './PosCapabilities';
@@ -15,9 +16,10 @@ import PosWhatsAppWidget from './PosWhatsAppWidget';
 import { PosLightboxModal, PosBrochureModal, PosDemoModal } from './PosModals';
 import { getDefaultContentForCountry } from '../../lib/content';
 
-export default function PosPageContent() {
-  const [countryCode, setCountryCode] = useState('IN');
-  const [content, setContent] = useState(() => getDefaultContentForCountry('IN'));
+export default function PosPageContent({ initialCountry = 'IN' }) {
+  const router = useRouter();
+  const [countryCode, setCountryCode] = useState(initialCountry);
+  const [content, setContent] = useState(() => getDefaultContentForCountry(initialCountry));
 
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
   const [isBrochureModalOpen, setIsBrochureModalOpen] = useState(false);
@@ -28,21 +30,23 @@ export default function PosPageContent() {
   });
 
   useEffect(() => {
+    setCountryCode(initialCountry);
+    setContent(getDefaultContentForCountry(initialCountry));
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('isarva_country');
-      if (stored && (stored === 'IN' || stored === 'SA')) {
-        setCountryCode(stored);
-        setContent(getDefaultContentForCountry(stored));
-      }
+      localStorage.setItem('isarva_country', initialCountry);
     }
-  }, []);
+  }, [initialCountry]);
 
   const handleCountryChange = (countryObj) => {
     const code = countryObj?.code || 'IN';
-    setCountryCode(code);
-    setContent(getDefaultContentForCountry(code));
     if (typeof window !== 'undefined') {
       localStorage.setItem('isarva_country', code);
+    }
+
+    if (code === 'SA') {
+      router.push('/sa/restaurant-pos');
+    } else {
+      router.push('/restaurant-pos');
     }
   };
 
@@ -86,31 +90,32 @@ export default function PosPageContent() {
       <main className="flex-1">
         {/* Hero Section with Home Page Font Style & POS Emerald Accent */}
         <PosHero
+          countryCode={countryCode}
           onOpenDemoModal={handleOpenDemoModal}
           onOpenBrochureModal={handleOpenBrochureModal}
           onOpenLightbox={handleOpenLightbox}
         />
 
-        {/* 6 Capabilities Section */}
-        <PosCapabilities />
+        {/* Core Capabilities Section */}
+        <PosCapabilities countryCode={countryCode} />
 
-        {/* 5 Deep-Dive Modules Section */}
-        <PosModules onOpenLightbox={handleOpenLightbox} />
+        {/* 8 Deep-Dive Modules Section */}
+        <PosModules countryCode={countryCode} onOpenLightbox={handleOpenLightbox} />
 
         {/* 10 Outlet Formats Showcase */}
-        <PosOutlets />
+        <PosOutlets countryCode={countryCode} />
 
         {/* 5-Step Service Lifecycle Workflow */}
-        <PosWorkflow />
+        <PosWorkflow countryCode={countryCode} />
 
         {/* Why Choose ISARVA POS Section */}
-        <PosWhyUs />
+        <PosWhyUs countryCode={countryCode} />
 
-        {/* Mobile Captain & Waiter Handheld Section */}
-        <PosMobile onOpenLightbox={handleOpenLightbox} />
+        {/* Mobile Captain, Waiter & Rider Handheld Section */}
+        <PosMobile countryCode={countryCode} onOpenLightbox={handleOpenLightbox} />
 
         {/* Frequently Asked Questions Accordion */}
-        <PosFaq onOpenDemoModal={handleOpenDemoModal} />
+        <PosFaq countryCode={countryCode} onOpenDemoModal={handleOpenDemoModal} />
       </main>
 
       {/* Global Home Page Footer */}

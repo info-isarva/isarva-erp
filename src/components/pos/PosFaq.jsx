@@ -4,44 +4,80 @@ import React, { useState, useRef } from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { useSyncedFaqHeights } from '../../hooks/useSyncedFaqHeights';
 
-export default function PosFaq({ onOpenDemoModal }) {
+export default function PosFaq({ countryCode = 'IN', onOpenDemoModal }) {
+  const isSaudi = countryCode === 'SA';
   const [openIndex, setOpenIndex] = useState(0);
   const gridRef = useRef(null);
 
-  const faqs = [
-    {
-      q: 'What is ISARVA Restaurant POS Software?',
-      a: 'ISARVA Restaurant POS is a modern, unified cloud-based restaurant management platform engineered for dining outlets of all sizes. It connects live table floor plans, paperless kitchen display systems (KDS), counter cashier billing, inventory recipe tracking, and delivery aggregator orders on one screen.',
-    },
-    {
-      q: 'Does it support ZATCA VAT (Saudi Arabia) and GST (India) invoicing?',
-      a: 'Yes, fully compliant in both regions. For Saudi Arabia, receipts feature 15% VAT, Phase 2 compliant QR codes, and tamper-proof audit trails with bilingual Arabic/English receipts. For India, it generates full GST-compliant invoices with CGST, SGST, and IGST breakdowns.',
-    },
-    {
-      q: 'Can I customize dining areas and table floor plans?',
-      a: 'Yes. You can design visual layouts for Main Hall, Family, Outdoor Patio, and VIP rooms matching your physical restaurant architecture. Tables display real-time color indicators (Free, Occupied, Billing) so hosts seat guests without walking the floor.',
-    },
-    {
-      q: 'Does it integrate with HungerStation, Jahez, and Keeta?',
-      a: 'Yes. Online and delivery orders from food aggregators (HungerStation, Jahez, Keeta, Swiggy, Zomato) land on a single Kanban board. You can accept, fire to kitchen, and track courier handoff with zero manual re-entry.',
-    },
-    {
-      q: 'What happens if the internet or Wi-Fi drops during a busy service?',
-      a: 'ISARVA POS operates offline-first. If internet drops mid-shift, your cashiers can continue taking orders, splitting bills, and printing receipts locally. Once connectivity restores, all shift data automatically syncs to cloud reports.',
-    },
-    {
-      q: 'Is the interface available in Arabic and English?',
-      a: 'Yes. Every screen—from the cashier billing register and kitchen tickets to manager analytics and customer receipts—offers full bilingual Arabic and English support.',
-    },
-    {
-      q: 'Can I run multiple restaurant branches and cloud kitchens?',
-      a: 'Yes. Each branch maintains its own floor layout, menu pricing, and daily register reports, while owners manage all outlets under a single unified dashboard with centralized ingredient supply and benchmarking.',
-    },
-    {
-      q: 'What hardware and receipt printers are supported?',
-      a: 'ISARVA POS works without proprietary lock-in. You can run it on Android tablets, Apple iPads, Windows touch PCs, and standard thermal receipt printers (ESC/POS via USB, LAN, Bluetooth, or Wi-Fi) and cash drawers.',
-    },
-  ];
+  const faqs = isSaudi
+    ? [
+        {
+          q: 'Is ISARVA Restaurant POS compliant with ZATCA Phase 2 (15% VAT) in Saudi Arabia?',
+          a: 'Yes. It calculates 15% VAT automatically, generates ZATCA-compliant QR receipts in Arabic and English, supports Phase 2 onboarding with our support team, and includes a live invoice status queue to monitor and retry submissions.',
+        },
+        {
+          q: 'Does it integrate with HungerStation, Jahez, and Keeta?',
+          a: 'Yes. Orders from HungerStation, Jahez, Keeta, and your direct online menu land on one screen so your team can accept, fire to the kitchen, and track driver handoff without re-typing.',
+        },
+        {
+          q: 'Is the full POS available in Arabic and English?',
+          a: 'Yes. Every screen — from cashier billing and kitchen displays to manager reports and customer receipts — switches seamlessly between Arabic (right-to-left) and English.',
+        },
+        {
+          q: 'Can we export accounts to Zoho Books or QuickBooks, and manage our own delivery riders?',
+          a: 'Yes. You can export ready-to-import journals for Zoho Books, QuickBooks, and Excel, and your own drivers get a simple PIN-protected mobile screen to track deliveries and reconcile COD cash in SAR.',
+        },
+        {
+          q: 'Can I customize dining areas, move tables, or merge group bills?',
+          a: 'Yes. Design visual layouts for Main Hall, Family, Outdoor Patio, and VIP rooms with live color status. Move active orders with one-tap Change Table, merge multiple tables onto one bill, and view all unpaid bills in one place.',
+        },
+        {
+          q: 'What happens if the internet or Wi-Fi drops during a busy service?',
+          a: 'ISARVA POS operates offline-first. If internet drops mid-shift, your cashiers can continue taking orders, splitting bills, and printing receipts locally. Once connectivity restores, all shift data automatically syncs to cloud reports.',
+        },
+        {
+          q: 'Does it support Drive-Thru, Quick Serve, Barcode scanning, and Guest QR table ordering?',
+          a: 'Yes. Record vehicle plate and phone numbers in Drive-Thru, run fast counter billing in Quick Serve mode, scan packaged items with a barcode scanner, and let seated guests order directly from their phone via table QR codes.',
+        },
+        {
+          q: 'What hardware and receipt printers are supported?',
+          a: 'ISARVA POS runs right in the browser on Android tablets, Apple iPads, smartphones, and Windows touch PCs — with standard ESC/POS thermal receipt printers (USB, LAN, Bluetooth, or Wi-Fi), barcode scanners, and cash drawers.',
+        },
+      ]
+    : [
+        {
+          q: 'Does ISARVA Restaurant POS support Indian GST invoicing?',
+          a: 'Yes. It generates full GST-compliant restaurant bills and tax reports with automatic CGST, SGST, and IGST breakdowns, plus one-click bulk tax updates by category.',
+        },
+        {
+          q: 'Does it integrate with Swiggy and Zomato?',
+          a: 'Yes. Orders from Swiggy, Zomato, and your direct online store land on one unified order board so your kitchen starts cooking immediately without re-typing tickets.',
+        },
+        {
+          q: 'Can we export accounts to Zoho Books or QuickBooks?',
+          a: 'Yes. You can map your sales, GST, expenses, and payment tenders and export balanced journals directly for Zoho Books, QuickBooks, and Excel.',
+        },
+        {
+          q: 'Can I manage my own delivery drivers and Cash-on-Delivery (COD)?',
+          a: 'Yes. Your drivers get a simple PIN-protected mobile screen to track deliveries and reconcile collected COD cash with your cashier.',
+        },
+        {
+          q: 'Can I customize dining areas, move tables, or merge group bills?',
+          a: 'Yes. Design visual layouts for Main Hall, Family, Outdoor Patio, and VIP rooms with live color status. Move active orders with one-tap Change Table, merge multiple tables onto one bill, and view all unpaid bills in one place.',
+        },
+        {
+          q: 'What happens if the internet or Wi-Fi drops during a busy service?',
+          a: 'ISARVA POS operates offline-first. If internet drops mid-shift, your cashiers can continue taking orders, splitting bills, and printing receipts locally. Once connectivity restores, all shift data automatically syncs to cloud reports.',
+        },
+        {
+          q: 'Does it support Drive-Thru, Quick Serve, Barcode scanning, and Guest QR table ordering?',
+          a: 'Yes. Record vehicle plate and phone numbers in Drive-Thru, run fast counter billing in Quick Serve mode, scan packaged items with a barcode scanner, and let seated guests order directly from their phone via table QR codes.',
+        },
+        {
+          q: 'What hardware and receipt printers are supported?',
+          a: 'ISARVA POS runs right in the browser on Android tablets, Apple iPads, smartphones, and Windows touch PCs — with standard ESC/POS thermal receipt printers (USB, LAN, Bluetooth, or Wi-Fi), barcode scanners, and cash drawers.',
+        },
+      ];
 
   const toggleFaq = (idx) => {
     setOpenIndex(openIndex === idx ? -1 : idx);
@@ -60,9 +96,8 @@ export default function PosFaq({ onOpenDemoModal }) {
       <div className="site-container">
 
         {/* Section Header */}
-        <div data-aos="fade-up" data-aos-duration="600" className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-amber-500/10 border border-emerald-300/60 text-[#059669] font-bold text-xs uppercase tracking-widest mb-4 shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-[#059669] animate-pulse" />
+        <div data-aos="fade-up" data-aos-duration="600" className="section-header max-w-3xl mx-auto mb-10 sm:mb-14">
+          <div className="section-eyebrow mb-3">
             Got Questions?
           </div>
 
@@ -74,7 +109,9 @@ export default function PosFaq({ onOpenDemoModal }) {
           </h2>
 
           <p className="max-w-2xl mx-auto">
-            Clear answers regarding restaurant floor setup, offline reliability, ZATCA / GST compliance, and hardware compatibility.
+            {isSaudi
+              ? 'Clear answers regarding restaurant floor setup, offline reliability, ZATCA Phase 2 compliance, Arabic RTL, and hardware compatibility.'
+              : 'Clear answers regarding restaurant floor setup, offline reliability, GST compliance, Swiggy & Zomato sync, and hardware compatibility.'}
           </p>
         </div>
 

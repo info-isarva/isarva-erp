@@ -2,13 +2,15 @@
 
 import React from 'react';
 
-export default function PosWorkflow() {
+export default function PosWorkflow({ countryCode = 'IN' }) {
+  const isSaudi = countryCode === 'SA';
+
   const steps = [
     {
       step: '01',
       phase: 'Floor Seating',
-      title: 'Map & Seat Guests',
-      description: 'Host checks live table availability by dining area, seats guests, and assigns party cover count with one tap.',
+      title: 'Map, Seat & Merge Tables',
+      description: 'Host checks live table availability, seats guests, moves orders with Change Table, or merges large groups onto one bill.',
       metric: 'Instant Layout Status',
       color: 'from-emerald-400 to-[#059669]',
       hoverBorder: 'hover:border-emerald-500 hover:shadow-emerald-500/20',
@@ -25,8 +27,8 @@ export default function PosWorkflow() {
     {
       step: '02',
       phase: 'Order Entry',
-      title: 'Take Order & Fire',
-      description: 'Waiter punches dishes with modifiers (spice levels, no onions) on a handheld tablet or stationary terminal.',
+      title: 'Take Order & QR Menu',
+      description: 'Waiters punch orders on any tablet or phone browser, guests self-order via table QR, or cashiers bill fast in Drive-Thru / Quick Serve.',
       metric: 'Sub-Second Entry',
       color: 'from-blue-500 to-indigo-600',
       hoverBorder: 'hover:border-blue-500 hover:shadow-blue-500/20',
@@ -40,8 +42,8 @@ export default function PosWorkflow() {
     {
       step: '03',
       phase: 'Kitchen Dispatch',
-      title: 'Paperless KDS Routing',
-      description: 'Order automatically separates into station tickets (Grill, Bar, Pantry) with priority queues and visual countdowns.',
+      title: 'KDS & Instant Sold Out',
+      description: 'Tickets split to Grill, Bar, and Pastry screens with countdowns. Chefs mark items "Sold Out" instantly to stop overselling.',
       metric: 'Zero Lost Tickets',
       color: 'from-amber-400 to-orange-600',
       hoverBorder: 'hover:border-amber-500 hover:shadow-amber-500/20',
@@ -55,8 +57,10 @@ export default function PosWorkflow() {
     {
       step: '04',
       phase: 'Split & Settle',
-      title: 'Split Bill & Payment',
-      description: 'Cashier splits check by individual or equal shares, collects cash/card/UPI, and prints a VAT 15% / GST receipt.',
+      title: 'Split Bill & Loyalty',
+      description: isSaudi
+        ? 'Split by guest or amount, redeem loyalty points/vouchers, collect Cash, mada, Apple Pay, or STC Pay, and print ZATCA 15% VAT QR receipts.'
+        : 'Split by guest or amount, redeem loyalty points/vouchers, collect Cash, UPI, or cards, and print GST-compliant invoices (CGST/SGST/IGST).',
       metric: '10-Second Checkout',
       color: 'from-purple-500 to-violet-600',
       hoverBorder: 'hover:border-purple-500 hover:shadow-purple-500/20',
@@ -69,10 +73,10 @@ export default function PosWorkflow() {
     },
     {
       step: '05',
-      phase: 'Table Reset & BI',
-      title: 'Free Table & Day Close',
-      description: 'Table immediately turns green for the next waiting party while revenue and ingredient stock sync to cloud reporting.',
-      metric: 'Instant Table Turn',
+      phase: 'Day Close & Export',
+      title: 'Reconcile & Export Books',
+      description: 'Check unpaid bills, reconcile rider COD cash, track staff time-clock shifts, and export entries to QuickBooks, Zoho Books, or Excel.',
+      metric: 'Clean Daily Books',
       color: 'from-teal-400 to-emerald-600',
       hoverBorder: 'hover:border-teal-500 hover:shadow-teal-500/20',
       tagColor: 'bg-teal-100 text-teal-800 border-teal-200',

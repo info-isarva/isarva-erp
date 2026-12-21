@@ -1,9 +1,11 @@
 'use client';
 
 import React from 'react';
-import { WifiOff, RefreshCw, Headphones, ZoomIn, ArrowRight, FileText } from 'lucide-react';
+import { WifiOff, RefreshCw, Headphones, ZoomIn, ArrowRight, FileText, Zap } from 'lucide-react';
 
-export default function PosHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLightbox }) {
+export default function PosHero({ countryCode = 'IN', onOpenDemoModal, onOpenBrochureModal, onOpenLightbox }) {
+  const isSaudi = countryCode === 'SA';
+
   return (
     <section id="overview" className="relative section-padding-sm overflow-hidden bg-gradient-to-b from-[#ECFDF5] via-[#F7FEFA] to-white scroll-mt-20">
       {/* Exact Radial Dot Grid Background with Emerald Accent */}
@@ -31,8 +33,11 @@ export default function PosHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLi
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#059669] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#059669]" />
               </span>
-              <span className="section-eyebrow text-[#059669]">
-                âš¡ All-in-One Restaurant Floor &amp; Cloud POS Platform
+              <span className="section-eyebrow text-[#059669] inline-flex items-center gap-1.5">
+                <Zap size={14} className="shrink-0" aria-hidden="true" />
+                {isSaudi
+                  ? 'Bilingual Restaurant Floor & ZATCA Cloud POS'
+                  : 'All-in-One Restaurant Floor & GST Cloud POS'}
               </span>
             </div>
 
@@ -46,7 +51,9 @@ export default function PosHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLi
 
             {/* Paragraph with Inter via @layer base */}
             <p data-aos="fade-up" data-aos-delay="200" data-aos-duration="700" className="mb-6 max-w-xl mx-auto lg:mx-0 w-full">
-              One connected system for modern food businesses: interactive dining table layouts, paperless kitchen display tickets, split counter billing, online aggregator sync, and ZATCA / GST-ready invoicing.
+              {isSaudi
+                ? 'One connected bilingual (Arabic & English) system for Saudi restaurants and cafés: interactive dining table layouts, paperless kitchen display tickets, split billing, HungerStation/Jahez/Keeta sync, and ZATCA Phase 2 15% VAT e-invoicing.'
+                : 'One connected system for modern Indian food businesses: interactive dining table layouts, paperless kitchen display tickets, split counter billing, Swiggy & Zomato sync, and GST-compliant invoicing.'}
             </p>
 
             {/* 4 Category Highlight Pills */}
@@ -57,7 +64,7 @@ export default function PosHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLi
               </span>
               <span data-aos="zoom-in" data-aos-delay="400" className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs sm:text-sm font-semibold shadow-2xs">
                 <span className="w-2 h-2 rounded-full bg-[#2563eb] shrink-0" />
-                <span>Touch Billing &amp; Split</span>
+                <span>{isSaudi ? 'Arabic & English (RTL)' : 'Touch Billing & Split'}</span>
               </span>
               <span data-aos="zoom-in" data-aos-delay="450" className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs sm:text-sm font-semibold shadow-2xs">
                 <span className="w-2 h-2 rounded-full bg-[#d97706] shrink-0" />
@@ -65,7 +72,7 @@ export default function PosHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLi
               </span>
               <span data-aos="zoom-in" data-aos-delay="500" className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs sm:text-sm font-semibold shadow-2xs">
                 <span className="w-2 h-2 rounded-full bg-[#7c3aed] shrink-0" />
-                <span>ZATCA &amp; GST Ready</span>
+                <span>{isSaudi ? 'ZATCA Phase 2 & 15% VAT Ready' : 'GST Ready (CGST / SGST / IGST)'}</span>
               </span>
             </div>
 

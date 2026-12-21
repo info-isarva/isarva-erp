@@ -41,6 +41,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
   const isSolutionsActive =
     pathname === '/solutions' ||
     pathname === '/restaurant-pos' ||
+    pathname === '/sa/restaurant-pos' ||
     pathname === '/billsoft' ||
     pathname === '/hrms' ||
     pathname === '/crm';
@@ -50,6 +51,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
 
   const [isCountryOpen, setIsCountryOpen] = useState(false);
   const selectedCountry = selectedCountryProp || content?.countries?.[0] || { code: 'IN', name: 'India' };
+  const restaurantPosHref = selectedCountry?.code === 'SA' || pathname.startsWith('/sa') ? '/sa/restaurant-pos' : '/restaurant-pos';
   const [isSolutionsOpen, setIsSolutionsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -206,7 +208,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
                   onMouseEnter={() => setIsSolutionsOpen(true)}
                 >
                   <Link
-                    href="/restaurant-pos"
+                    href={restaurantPosHref}
                     onClick={() => setIsSolutionsOpen(false)}
                     className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-emerald-50 transition-colors group"
                   >
@@ -433,10 +435,10 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
               All Solutions Overview &rarr;
             </Link>
             <Link
-              href="/restaurant-pos"
+              href={restaurantPosHref}
               onClick={() => setIsMobileMenuOpen(false)}
               className={`block py-2 text-sm font-semibold pl-2 border-l-2 mb-1 ${
-                pathname === '/restaurant-pos'
+                pathname === '/restaurant-pos' || pathname === '/sa/restaurant-pos'
                   ? 'border-emerald-500 text-emerald-700 bg-emerald-50/50'
                   : 'border-slate-200 text-slate-700 hover:text-emerald-600'
               }`}

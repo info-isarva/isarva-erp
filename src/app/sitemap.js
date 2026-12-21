@@ -10,6 +10,7 @@ const PUBLIC_ROUTES = [
   { path: '/contact', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/billsoft', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/restaurant-pos', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/sa/restaurant-pos', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/hrms', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/crm', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/privacy-policy', changeFrequency: 'yearly', priority: 0.3 }

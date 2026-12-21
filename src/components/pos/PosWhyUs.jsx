@@ -2,7 +2,9 @@
 
 import React from 'react';
 
-export default function PosWhyUs() {
+export default function PosWhyUs({ countryCode = 'IN' }) {
+  const isSaudi = countryCode === 'SA';
+
   const cards = [
     {
       icon: (
@@ -13,7 +15,7 @@ export default function PosWhyUs() {
       iconStyle: 'bg-gradient-to-br from-emerald-500/10 to-teal-500/10 text-emerald-600',
       tag: 'Zero Lag',
       title: 'Peak Rush Performance',
-      description: 'Tested and battle-proven during Friday night dinner rushes with 100+ concurrent orders without freeze or sluggish screen transitions.',
+      description: 'Tested and battle-proven during peak dinner rushes with 100+ concurrent orders without freeze or sluggish screen transitions.',
       metric: 'Sub-second screen responsiveness',
     },
     {
@@ -26,7 +28,7 @@ export default function PosWhyUs() {
       tag: 'Offline First',
       title: '100% Offline Resilience',
       description: 'Never halt your cashiers when the router disconnects. Orders queue locally on device and sync automatically once Wi-Fi restores.',
-      metric: 'Continuous receipt printing without web connection',
+      metric: 'Continuous receipt printing offline',
     },
     {
       icon: (
@@ -35,9 +37,11 @@ export default function PosWhyUs() {
         </svg>
       ),
       iconStyle: 'bg-gradient-to-br from-purple-500/10 to-indigo-500/10 text-purple-600',
-      tag: 'Bilingual Compliance',
-      title: 'ZATCA & GST Tax Invoicing',
-      description: 'Built-in 15% VAT for Saudi Arabia (Phase 2 QR codes & audit trails) and CGST/SGST for India. Dual Arabic and English receipts for total clarity.',
+      tag: isSaudi ? 'ZATCA Phase 2' : 'GST Compliant',
+      title: isSaudi ? 'ZATCA 15% VAT & Arabic RTL' : 'GST Tax Invoicing & Exports',
+      description: isSaudi
+        ? 'Built-in 15% VAT, official Phase 2 QR codes, tamper-proof audit trails, and right-to-left Arabic & English receipts ready for QuickBooks, Zoho Books & Excel.'
+        : 'Automatic CGST, SGST, and IGST breakdowns, one-click bulk tax updates by category, and balanced exports ready for QuickBooks, Zoho Books & Excel.',
       metric: 'Audit-ready finance tax export',
     },
     {
@@ -48,9 +52,9 @@ export default function PosWhyUs() {
       ),
       iconStyle: 'bg-gradient-to-br from-amber-500/10 to-orange-500/10 text-amber-600',
       tag: 'Cost Control',
-      title: 'Recipe BOM Margin Protection',
-      description: 'Accurate recipe portioning cuts raw ingredient wastage. Automated ingredient depletion detects kitchen staff shrinkage and unaccounted variance.',
-      metric: 'Reduces food costs by up to 18%',
+      title: 'Prep Yield & Loss Prevention',
+      description: 'Calculate usable portions from bulk raw purchases, verify supplier deliveries against POs, and require manager approval for voids and discounts.',
+      metric: 'Reduces food costs & till theft',
     },
     {
       icon: (
@@ -60,8 +64,8 @@ export default function PosWhyUs() {
       ),
       iconStyle: 'bg-gradient-to-br from-teal-500/10 to-emerald-500/10 text-teal-600',
       tag: 'Scale Freely',
-      title: 'Multi-Branch Centralization',
-      description: 'Manage 1 to 100+ outlets from one centralized cloud console. Push universal menu updates, sync branch inventory, and benchmark outlet sales.',
+      title: 'Staff PINs, Time Clock & Branches',
+      description: 'Manage 1 to 100+ outlets with custom staff roles, 4-digit PINs, shift clock-in/out attendance, automated SMS alerts, and one-click menu backups.',
       metric: 'Single consolidated owner login',
     },
     {
@@ -73,8 +77,8 @@ export default function PosWhyUs() {
       iconStyle: 'bg-gradient-to-br from-rose-500/10 to-pink-500/10 text-rose-600',
       tag: 'Open Hardware',
       title: 'Zero Hardware Lock-In',
-      description: 'Freedom to use your preferred hardware: Android tablets, Apple iPads, Windows PCs, touch POS terminals, and standard ESC/POS thermal printers.',
-      metric: 'Save thousands on proprietary hardware fees',
+      description: 'Runs right in the browser on Android tablets, iPads, smartphones, Windows touch PCs, barcode scanners, and standard ESC/POS thermal printers.',
+      metric: 'Use devices you already own',
     },
   ];
 
