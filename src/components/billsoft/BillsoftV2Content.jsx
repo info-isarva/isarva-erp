@@ -13,6 +13,7 @@ import BillingInventory from './billing/BillingInventory';
 import BillingAccounting from './billing/BillingAccounting';
 import BillingCompliance from './billing/BillingCompliance';
 import BillingBranches from './billing/BillingBranches';
+import BillingReports from './billing/BillingReports';
 import BillingFeatures from './billing/BillingFeatures';
 import Footer from '../Footer';
 import BillsoftWhatsAppWidget from './BillsoftWhatsAppWidget';
@@ -100,7 +101,8 @@ export default function BillsoftV2Content() {
           <BillingAccounting />
           <BillingCompliance />
           <BillingBranches onOpenDemoModal={handleOpenDemoModal} />
-          <BillingFeatures onOpenDemoModal={handleOpenDemoModal} />
+          <BillingReports onOpenDemoModal={handleOpenDemoModal} />
+          <BillingFeatures onOpenDemoModal={handleOpenDemoModal} country={countryCode} />
         </main>
       </MotionConfig>
 

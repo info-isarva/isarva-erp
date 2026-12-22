@@ -20,6 +20,11 @@ import {
   Truck,
   User,
   Wallet,
+  FileCheck2,
+  Printer,
+  Sparkles,
+  Store,
+  CircleX,
 } from 'lucide-react';
 import { useLoop } from './shared';
 
@@ -624,6 +629,156 @@ export function TallyVisual() {
         </motion.span>
       </span>
       <Ledger name="TallyPrime" main="bg-emerald-600" soft="bg-emerald-100" active={arrived ? row : -1} />
+    </div>
+  );
+}
+
+const EINVOICE_STEPS = [
+  { icon: FileCheck2, label: 'Generate IRN', status: 'IRN generated', detail: 'IRN 6f1e…a90b · QR signed' },
+  { icon: Truck, label: 'E-Way Bill', status: 'E-Way Bill created', detail: 'EWB 1812 4407 3391' },
+  { icon: RefreshCw, label: 'Part-B', status: 'Vehicle updated', detail: 'Part-B · KA 01 AB 1234' },
+  { icon: Printer, label: 'Print', status: 'Ready to print', detail: 'Invoice + E-Way Bill' },
+  { icon: CircleX, label: 'Cancel', status: 'Cancel allowed', detail: 'Within the permitted window' },
+];
+
+// One sales invoice goes through IRN, E-Way Bill, Part-B, print and cancel without leaving the screen.
+export function EInvoiceVisual() {
+  const [ref, , step] = useStep(EINVOICE_STEPS.length, 1800);
+  const current = EINVOICE_STEPS[step];
+  return (
+    <div ref={ref} className={`${stage} gap-3 bg-gradient-to-br from-orange-200 to-amber-100 px-4 sm:gap-5`} aria-hidden="true">
+      <div className="w-full max-w-56 rounded-xl bg-white p-3 sm:p-4">
+        <span className="flex items-center justify-between text-xs font-bold text-slate-900">
+          Sales Invoice
+          <span className="text-slate-400">INV-2048</span>
+        </span>
+        <span className="mt-2 block h-1.5 w-3/4 rounded-full bg-slate-200" />
+        <span className="mt-1.5 block h-1.5 w-1/2 rounded-full bg-slate-200" />
+        <span className="mt-2 flex justify-between text-xs font-bold text-slate-900">
+          Total <span>₹23,600</span>
+        </span>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={current.status}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="mt-3 block rounded-lg bg-orange-50 px-2 py-1.5"
+          >
+            <span className="flex items-center gap-1 text-xs font-bold text-orange-700">
+              <Check size={12} className="shrink-0" />
+              {current.status}
+            </span>
+            <span className="block truncate text-xs text-slate-500">{current.detail}</span>
+          </motion.span>
+        </AnimatePresence>
+      </div>
+      <div className="hidden shrink-0 flex-col gap-1.5 sm:flex">
+        {EINVOICE_STEPS.map(({ icon: Icon, label }, i) => (
+          <span
+            key={label}
+            className={`flex items-center gap-2 rounded-lg px-2.5 py-1 text-xs font-bold transition-colors duration-300 ${i === step ? 'bg-orange-600 text-white' : 'bg-white/80 text-slate-600'}`}
+          >
+            <Icon size={13} />
+            {label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const ASSISTANT_CHATS = [
+  { ask: 'What are this month’s sales?', answer: '₹4,82,300 so far, up 12% on last month' },
+  { ask: 'Who owes me money?', answer: 'Metro Retail ₹38,400 and 4 more customers' },
+  { ask: 'What do I owe vendors?', answer: '₹1,26,900 to 5 suppliers, 2 due this week' },
+];
+
+// A question in plain words, a short wait, then the answer from the business data.
+export function AssistantVisual() {
+  const [ref, , step] = useStep(ASSISTANT_CHATS.length * 2, 1700);
+  const chat = ASSISTANT_CHATS[Math.floor(step / 2)];
+  const answered = step % 2 === 1;
+  return (
+    <div ref={ref} className={`${stage} bg-gradient-to-br from-violet-200 to-fuchsia-100 px-4`} aria-hidden="true">
+      <div className="flex w-full max-w-sm flex-col gap-2">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={chat.ask}
+            initial={{ opacity: 0, x: 16 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="ml-auto flex items-center gap-1.5 rounded-2xl rounded-br-sm bg-violet-700 px-3 py-2 text-sm font-semibold text-white"
+          >
+            <User size={13} className="shrink-0" />
+            {chat.ask}
+          </motion.span>
+        </AnimatePresence>
+        <span className="flex items-start gap-2">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-violet-700">
+            <Sparkles size={15} />
+          </span>
+          <span className="min-h-10 rounded-2xl rounded-tl-sm bg-white px-3 py-2 text-sm font-semibold text-slate-800">
+            {answered ? (
+              <motion.span key={chat.answer} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+                {chat.answer}
+              </motion.span>
+            ) : (
+              <span className="flex h-5 items-center gap-1">
+                {[0, 1, 2].map((i) => (
+                  <motion.span
+                    key={i}
+                    className="h-1.5 w-1.5 rounded-full bg-violet-400"
+                    animate={{ opacity: [0.3, 1, 0.3] }}
+                    transition={{ duration: 0.9, repeat: Infinity, delay: i * 0.15 }}
+                  />
+                ))}
+              </span>
+            )}
+          </span>
+        </span>
+      </div>
+    </div>
+  );
+}
+
+const SUPPLIER_ROWS = [
+  { doc: 'RFQ-112', what: 'Request for quote', done: 'Quote sent' },
+  { doc: 'PO-845', what: 'Purchase order', done: 'Accepted' },
+  { doc: 'INV-S77', what: 'Supplier invoice', done: 'Submitted' },
+];
+
+// The supplier's own login: each document gets its reply in turn.
+export function SupplierPortalVisual() {
+  const [ref, , step] = useStep(SUPPLIER_ROWS.length + 1, 1400);
+  return (
+    <div ref={ref} className={`${stage} bg-gradient-to-br from-emerald-200 to-teal-100 px-4`} aria-hidden="true">
+      <div className="w-full max-w-xs overflow-hidden rounded-xl bg-white">
+        <span className="flex items-center gap-2 bg-emerald-700 px-3 py-2 text-xs font-bold text-white">
+          <Store size={14} />
+          Supplier Portal
+          <span className="ml-auto font-medium opacity-80">Sharma Supplies</span>
+        </span>
+        <span className="flex flex-col divide-y divide-slate-100 px-3">
+          {SUPPLIER_ROWS.map(({ doc, what, done }, i) => {
+            const replied = i < step;
+            return (
+              <span key={doc} className="flex items-center gap-2 py-2">
+                <span className="min-w-0 grow">
+                  <span className="block text-xs font-bold text-slate-900">{doc}</span>
+                  <span className="block truncate text-xs text-slate-500">{what}</span>
+                </span>
+                <span className={`flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-xs font-bold transition-colors duration-300 ${replied ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-400'}`}>
+                  {replied ? <Check size={12} /> : null}
+                  {replied ? done : 'Open'}
+                </span>
+              </span>
+            );
+          })}
+        </span>
+      </div>
     </div>
   );
 }

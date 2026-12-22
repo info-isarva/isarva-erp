@@ -4,7 +4,10 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Reveal, SectionHead } from './shared';
 import {
+  AssistantVisual,
   BarcodeVisual,
+  EInvoiceVisual,
+  SupplierPortalVisual,
   BranchVisual,
   EmailVisual,
   LanguageVisual,
@@ -17,7 +20,8 @@ import {
   WhatsAppVisual,
 } from './FeatureVisuals';
 
-// "wide" cards span two columns; 11 cards fill a 3-column grid of 5 full rows on desktop.
+// "wide" cards span two columns. Saudi Arabia: 11 cards fill 5 full rows of a 3-column grid on desktop;
+// India swaps Multi-Language for GST E-Invoice, AI Business Assistant and Supplier Portal: 13 cards, 6 full rows.
 const FEATURES = [
   { Visual: QuickCreateVisual, title: 'Quick Links & Quick Create', text: 'Jump straight to common actions like new sale, purchase, quotation, or payment. Create what you need in one click from the dashboard — no long menu hunting.' },
   { Visual: SearchVisual, title: 'Smart Module Search (Ctrl / Cmd + K)', text: 'Open search and find any module or action in seconds. Type a few letters and go to sales, purchase, products, reports, or Tally — without clicking through menus.', wide: 'sm:col-span-2' },
@@ -27,12 +31,16 @@ const FEATURES = [
   { Visual: BarcodeVisual, title: 'Barcode Scanner Support', text: 'Scan products while billing or managing stock. Less typing, fewer mistakes, and much faster counters.' },
   { Visual: VoiceVisual, title: 'Voice Assist on Billing Screens', text: 'Use voice commands while creating documents to speed up party selection and common actions — helpful for busy billing desks.' },
   { Visual: TemplateVisual, title: 'Invoice Templates & Print Layouts', text: 'Use neat invoice templates and print-ready layouts. Keep bills clear, branded, and easy for customers to read.' },
-  { Visual: LanguageVisual, title: 'Multi-Language Ready', text: 'Switch the interface language when needed (including Arabic support) so teams in different regions can work comfortably.', wide: 'lg:col-span-2' },
+  { Visual: LanguageVisual, title: 'Multi-Language Ready', text: 'Switch the interface language when needed (including Arabic support) so teams in different regions can work comfortably.', wide: 'lg:col-span-2', only: 'SA' },
+  { Visual: EInvoiceVisual, title: 'GST E-Invoice & E-Way Bill', text: 'Generate IRN and NIC e-Way bills from the sales invoice, with vehicle update, Part-B, cancel, and print in the same system.', wide: 'lg:col-span-2', only: 'IN' },
+  { Visual: AssistantVisual, title: 'AI Business Assistant', text: 'Ask in plain language about this month’s sales, who owes you money, or what you owe vendors, and get the answer from your own business data.', wide: 'sm:col-span-2', only: 'IN' },
   { Visual: BranchVisual, title: 'Multi-Branch Access', text: 'Assign users across branches and work from one system. Same product, same data control, every location.' },
+  { Visual: SupplierPortalVisual, title: 'Supplier Portal', text: 'Suppliers log in separately to see RFQs and purchase orders, send quotations, and submit invoices without phone calls and WhatsApp chasing.', only: 'IN' },
   { Visual: TallyVisual, title: 'Tally Integration', text: 'Export and sync with TallyPrime when your accounts team needs it. Keep billing and books connected.', wide: 'lg:col-span-2' },
 ];
 
-export default function BillingFeatures({ onOpenDemoModal }) {
+export default function BillingFeatures({ onOpenDemoModal, country = 'IN' }) {
+  const features = FEATURES.filter(({ only }) => !only || only === country);
   return (
     <section id="features" className="scroll-mt-20 bg-white section-padding-sm !py-10 lg:!py-14">
       <div className="site-container">
@@ -51,7 +59,7 @@ export default function BillingFeatures({ onOpenDemoModal }) {
         </Reveal>
 
         <div className="grid grid-flow-row-dense grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {FEATURES.map(({ Visual, title, text, wide = '' }, i) => (
+          {features.map(({ Visual, title, text, wide = '' }, i) => (
             <Reveal key={title} delay={(i % 3) * 0.08} className={wide}>
               <article className="flex h-full flex-col overflow-hidden rounded-2xl border bg-white text-left card-shadow-blue">
                 <Visual />
