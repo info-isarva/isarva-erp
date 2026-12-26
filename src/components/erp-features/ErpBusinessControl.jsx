@@ -1,7 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import { FileText, RefreshCw, BarChart3, ShieldCheck, BrainCircuit } from 'lucide-react';
+import { ControlDesk } from './ErpSectionVisuals';
 
 const controlFeatures = [
   {
@@ -104,36 +104,9 @@ export default function ErpBusinessControl() {
             </ul>
           </div>
 
-          {/* Right: Office Monitor Image */}
-          <div data-aos="fade-left" data-aos-delay="150" data-aos-duration="700" className="relative">
-            {/* "Turn Data into Growth" label */}
-            <div
-              className="absolute -right-2 top-1/2 -translate-y-1/2 z-10 hidden xl:flex flex-col items-center gap-0.5"
-              style={{ writingMode: 'vertical-rl' }}
-            >
-              <span
-                className="text-xs font-bold tracking-widest uppercase"
-                style={{ color: '#38bdf8', letterSpacing: '0.12em' }}
-              >
-                Turn Data into Growth
-              </span>
-            </div>
-
-            <div
-              className="rounded-2xl overflow-hidden"
-              style={{
-                boxShadow:
-                  '0 0 0 1px rgba(56,189,248,0.15), 0 20px 60px rgba(0,0,0,0.4)',
-              }}
-            >
-              <Image
-                src="/images/erp-features/erp-office-monitor.jpg"
-                alt="ERP dashboard displayed on a large monitor in a modern dark office — real-time business data at a glance"
-                width={720}
-                height={540}
-                className="w-full h-auto object-cover"
-              />
-            </div>
+          {/* Right: Control Desk Picture */}
+          <div data-aos="fade-up" data-aos-delay="150" data-aos-duration="700">
+            <ControlDesk />
           </div>
         </div>
       </div>

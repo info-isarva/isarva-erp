@@ -57,7 +57,7 @@ export default function CrmCapabilities() {
       ),
     },
     {
-      title: 'Customer 360Â° Profile',
+      title: 'Customer 360° Profile',
       tag: 'Deep Context',
       tagColor: 'bg-rose-100 text-rose-700 border-rose-200',
       iconBg: 'bg-gradient-to-br from-rose-400 to-pink-600',

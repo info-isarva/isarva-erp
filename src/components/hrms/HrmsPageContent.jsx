@@ -104,7 +104,7 @@ export default function HrmsPageContent() {
         onOpenModal={(type, product) => handleOpenDemoModal()}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {/* Hero Section with HRMS Purple Accent */}
         <HrmsHero
           onOpenDemoModal={handleOpenDemoModal}

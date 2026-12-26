@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ZoomIn } from 'lucide-react';
+import { ZoomIn, Check } from 'lucide-react';
 
 export default function HrmsModules({ onOpenLightbox }) {
   const modules = [
@@ -158,7 +158,7 @@ export default function HrmsModules({ onOpenLightbox }) {
                       className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200/90 shadow-[0_2px_8px_rgba(15,23,42,0.04)] hover:shadow-md hover:border-[#7c3aed] transition-all duration-200"
                     >
                       <div className="w-5 h-5 rounded-md bg-purple-100 text-[#7c3aed] flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">
-                        âœ“
+                        <Check size={13} strokeWidth={3} aria-hidden="true" />
                       </div>
                       <span className="text-gray-700 text-xs sm:text-sm font-medium leading-snug">
                         {bullet}

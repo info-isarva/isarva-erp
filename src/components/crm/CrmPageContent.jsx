@@ -104,7 +104,7 @@ export default function CrmPageContent() {
         onOpenModal={(type, product) => handleOpenDemoModal()}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {/* Hero Section with Home Page Font Style & CRM Orange Accent */}
         <CrmHero
           onOpenDemoModal={handleOpenDemoModal}
@@ -116,7 +116,7 @@ export default function CrmPageContent() {
         <CrmCapabilities />
 
         {/* 6 Deep-Dive Modules Section */}
-        <CrmModules onOpenLightbox={handleOpenLightbox} />
+        <CrmModules />
 
         {/* 5-Step Deal Acceleration Workflow */}
         <CrmWorkflow />

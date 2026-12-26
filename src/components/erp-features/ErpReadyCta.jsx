@@ -1,7 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { StartBalloon } from './ErpSectionVisuals';
 
 const trustBadges = [
   'Free Consultation',
@@ -76,35 +76,9 @@ export default function ErpReadyCta({ onOpenModal }) {
             </div>
           </div>
 
-          {/* ── Right: Team Photo ── */}
-          <div data-aos="fade-left" data-aos-delay="150" data-aos-duration="700" className="relative">
-            {/* Floating label */}
-            <div
-              className="absolute -top-5 right-4 z-10 hidden sm:block bg-white rounded-xl px-4 py-2.5"
-              style={{
-                boxShadow: '0 4px 20px rgba(0,122,85,0.12)',
-                border: '1px solid #d1fae5',
-              }}
-            >
-              <span className="block text-xs font-bold text-[#007a55] leading-snug text-right">
-                Let's Build a Smarter<br />Business Together
-              </span>
-            </div>
-
-            <div
-              className="rounded-2xl overflow-hidden"
-              style={{
-                boxShadow: '0 20px 50px rgba(0,0,0,0.1)',
-              }}
-            >
-              <Image
-                src="/images/erp-features/erp-team-cta.jpg"
-                alt="Isarva ERP team — South Asian professionals collaborating on business solutions"
-                width={720}
-                height={540}
-                className="w-full h-auto object-cover"
-              />
-            </div>
+          {/* ── Right: Balloon Picture ── */}
+          <div data-aos="fade-up" data-aos-delay="150" data-aos-duration="700">
+            <StartBalloon />
           </div>
         </div>
       </div>

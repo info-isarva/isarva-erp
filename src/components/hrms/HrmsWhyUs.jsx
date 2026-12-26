@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Check } from 'lucide-react';
 
 export default function HrmsWhyUs() {
   const cards = [
@@ -171,7 +172,7 @@ export default function HrmsWhyUs() {
               {/* Bottom Feature Metric Assurance */}
               <div className="pt-4 border-t border-gray-100 flex items-center justify-center gap-2 w-full">
                 <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-black shrink-0">
-                  âœ“
+                  <Check size={10} strokeWidth={4} aria-hidden="true" />
                 </div>
                 <span className="text-xs font-semibold text-gray-700">
                   {item.metric}

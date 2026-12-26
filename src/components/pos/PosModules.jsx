@@ -1,9 +1,10 @@
 'use client';
 
 import React from 'react';
-import { ZoomIn, Check, BookOpen, Gift, Bike, CheckCircle2 } from 'lucide-react';
+import { Check, BookOpen, Gift, Bike, CheckCircle2 } from 'lucide-react';
+import { DiningRoom, TillReceipt, KitchenJars, SalesSkyline, DeliveryMap } from './PosModuleVisuals';
 
-export default function PosModules({ countryCode = 'IN', onOpenLightbox }) {
+export default function PosModules({ countryCode = 'IN' }) {
   const isSaudi = countryCode === 'SA';
 
   const modules = [
@@ -19,8 +20,7 @@ export default function PosModules({ countryCode = 'IN', onOpenLightbox }) {
         'One-tap Change Table and Merge Tables for large groups',
         'Save & Print Temporary Bills plus Unpaid Bills Overview across all channels',
       ],
-      image: '/images/pos/feature-floor-tables.png',
-      alt: 'Restaurant Floor Plan and Table Status View',
+      Visual: DiningRoom,
       reverse: false,
     },
     {
@@ -65,8 +65,7 @@ export default function PosModules({ countryCode = 'IN', onOpenLightbox }) {
             'Custom service, packing, parking, and delivery charges with proper GST rules',
             'Customer credit accounts, void/discount audit logs, and cash drawer float reconciliation',
           ],
-      image: '/images/pos/smart-billing-counter.jpg',
-      alt: 'Cashier Counter Billing Screen and Receipt Printer',
+      Visual: TillReceipt,
       reverse: true,
     },
     {
@@ -81,8 +80,7 @@ export default function PosModules({ countryCode = 'IN', onOpenLightbox }) {
         'Track stock across Main Store, Kitchen, Bar, Walk-in Freezer, and Pastry with zone transfers',
         'Verify supplier deliveries (invoice number, batch date, unit cost) against purchase orders',
       ],
-      image: '/images/pos/smart-inventory-counter.jpg',
-      alt: 'Restaurant Inventory and Stock Control Management',
+      Visual: KitchenJars,
       reverse: false,
     },
     {
@@ -97,8 +95,7 @@ export default function PosModules({ countryCode = 'IN', onOpenLightbox }) {
         'Built-in Staff Time Clock for shift & break attendance with 4-digit role PINs',
         'Void & discount audit logs with mandatory reasons, SMS alerts, and one-click backups',
       ],
-      image: '/images/pos/smart-reports.png',
-      alt: 'Sales Analytics Dashboard and Shift Performance Reports',
+      Visual: SalesSkyline,
       reverse: true,
     },
     {
@@ -119,8 +116,7 @@ export default function PosModules({ countryCode = 'IN', onOpenLightbox }) {
         'Instant "Sold Out" button on the Kitchen Display (KDS) blocks out-of-stock dishes immediately',
         'Prepaid delivery totals sync automatically into day-close reports and accounting exports',
       ],
-      image: '/images/pos/smart-online-orders.jpg',
-      alt: 'Online Delivery Aggregator Kanban Board',
+      Visual: DeliveryMap,
       reverse: false,
     },
   ];
@@ -258,32 +254,15 @@ export default function PosModules({ countryCode = 'IN', onOpenLightbox }) {
                 </ul>
               </div>
 
-              {/* Graphic / Screenshot Column */}
+              {/* Picture Column */}
               <div
                 data-aos={m.reverse ? 'fade-right' : 'fade-left'}
                 data-aos-delay="150"
                 data-aos-duration="700"
                 className={`lg:col-span-6 flex justify-center ${m.reverse ? 'lg:order-1' : 'lg:order-2'}`}
               >
-                <div
-                  className="card-shadow-emerald relative cursor-pointer group w-full rounded-2xl overflow-hidden border border-emerald-200/80 bg-slate-900"
-                  onClick={() => onOpenLightbox(m.image, m.alt)}
-                  title="Click to enlarge"
-                >
-                  <img
-                    src={m.image}
-                    alt={m.alt}
-                    className="w-full h-auto aspect-[16/10] object-cover group-hover:scale-105 transition-transform duration-500 block"
-                    onError={(e) => {
-                      e.currentTarget.src = '/images/pos-card-preview.jpg';
-                    }}
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/25">
-                    <span className="px-4 py-2 rounded-xl bg-white/95 text-[#059669] text-xs font-bold shadow-lg border border-emerald-100 inline-flex items-center gap-1.5">
-                      <ZoomIn size={14} />
-                      <span>Click to Enlarge</span>
-                    </span>
-                  </div>
+                <div className="w-full max-w-xl lg:max-w-none">
+                  <m.Visual isSaudi={isSaudi} />
                 </div>
               </div>
 

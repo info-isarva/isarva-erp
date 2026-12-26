@@ -10,6 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
+import { PILLAR_VISUALS } from './WhyUsVisuals';
 
 const PILLARS = [
   {
@@ -91,6 +92,7 @@ export default function EeatPillars() {
 
   const current = PILLARS[activePillar];
   const CurrentIcon = current.icon;
+  const CurrentVisual = PILLAR_VISUALS[activePillar];
 
   const handlePrev = () => {
     setActivePillar((prev) => (prev === 0 ? PILLARS.length - 1 : prev - 1));
@@ -288,17 +290,20 @@ export default function EeatPillars() {
               </div>
             </div>
 
-            {/* Native H3 Heading (Inherits Space Grotesk purely from @layer base) */}
-            <div>
-              <h3>
-                {current.title}
-              </h3>
+            {/* Text beside the pillar's picture */}
+            <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-7">
+                <h3 className="mb-4">
+                  {current.title}
+                </h3>
+                <p>
+                  {current.description}
+                </p>
+              </div>
+              <div className="mx-auto w-full max-w-sm lg:col-span-5">
+                <CurrentVisual />
+              </div>
             </div>
-
-            {/* Native P Paragraph (Inherits Inter purely from @layer base) */}
-            <p>
-              {current.description}
-            </p>
 
             {/* 3 Key Highlights Presented as a Clean Proof Row */}
             <div className="pt-1 sm:pt-2">

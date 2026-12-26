@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Check, ChevronDown } from 'lucide-react';
+import { ERP_VISUALS } from './ErpModuleVisuals';
 
 const ERP_MODULES = [
   {
@@ -11,11 +11,6 @@ const ERP_MODULES = [
     tabTitle: 'Accounting and Finance',
     badge: 'Billing & Financial Engine',
     headline: 'Automate GST e-invoicing and real-time financial accounting',
-    image: '/images/erp-features/erp-accounting-finance.jpg',
-    imageAlt: 'ISARVA ERP Financial Ledgers and Corporate Accounting Audit',
-    statBadge: 'Billing & Financial Engine',
-    statHighlight: 'Real-Time P&L & Balance Sheet Audit',
-    statSub: '100% Tax ITC Reconciliation • Direct GST & ZATCA Portal Sync',
     description:
       'Eliminate manual accounting errors with instant GST e-invoicing, IRN generation, and automated financial ledgers. ISARVA Billing Software provides real-time P&L, balance sheets, accounts payable, accounts receivable, and cash flow telemetry across all branches.',
     checklist: [
@@ -32,18 +27,12 @@ const ERP_MODULES = [
         desc: 'Consolidate branch ledgers, inter-company transfers, and audit-ready tax reports seamlessly.',
       },
     ],
-    screenshotNote: 'ISARVA ERP — Executive Finance & General Ledger Operations',
   },
   {
     id: 'inventory',
     tabTitle: 'Inventory and Warehouse Management',
     badge: 'Multi-Warehouse & Godown Control',
     headline: 'Control multi-location stock with automated replenishment',
-    image: '/images/erp-features/erp-inventory-warehouse.jpg',
-    imageAlt: 'ISARVA ERP Multi-Warehouse and High-Bay Logistics Facility',
-    statBadge: 'Multi-Godown Stock Matrix',
-    statHighlight: '18,420 SKUs Synchronized Across Godowns',
-    statSub: 'Automated Safety Reorder Triggers • FIFO / LIFO Batch Tracking',
     description:
       'Gain total real-time visibility over inventory across central godowns, regional warehouses, and retail counters. Track batches, expiry dates, serial numbers, and barcode scans with automatic reorder triggers and FIFO allocation.',
     checklist: [
@@ -60,18 +49,12 @@ const ERP_MODULES = [
         desc: 'Ensure full traceability from vendor receipt to end-customer delivery with FIFO/LIFO rules.',
       },
     ],
-    screenshotNote: 'ISARVA ERP — High-Bay Warehouse & Barcode Stock Operations',
   },
   {
     id: 'manufacturing',
     tabTitle: 'Production and Manufacturing',
     badge: 'Shop Floor & Quality Control',
     headline: 'Streamline your production and manufacturing',
-    image: '/images/erp-features/erp-production-manufacturing.jpg',
-    imageAlt: 'ISARVA ERP Precision Manufacturing and Shop Floor Quality Control',
-    statBadge: 'Shop Floor & QC Station',
-    statHighlight: 'Multi-Level BOM & 99.6% First-Pass Yield',
-    statSub: 'ISO-9001 Stage-Wise Digital Inspection • Zero Scrap Leakage',
     description:
       'Plan multi-level Bill of Materials (BOM), schedule job orders, allocate raw materials, and track shop floor progress in real time. Maintain stringent quality inspection checkpoints from raw material receipt to finished goods.',
     checklist: [
@@ -88,18 +71,12 @@ const ERP_MODULES = [
         desc: 'Minimize machine downtime, track production line bottlenecks, and control unit manufacturing costs.',
       },
     ],
-    screenshotNote: 'ISARVA ERP — Precision Shop Floor & Quality Inspection Station',
   },
   {
     id: 'sales',
     tabTitle: 'Sales and Marketing',
     badge: 'CRM & Pipeline Velocity',
     headline: 'Accelerate sales velocity and omnichannel client engagement',
-    image: '/images/erp-features/erp-sales-marketing.jpg',
-    imageAlt: 'ISARVA ERP B2B Deal Closing and CRM Sales Pipeline Meeting',
-    statBadge: 'CRM & Deal Pipeline',
-    statHighlight: '₹ 84,50,000 Active Deal Pipeline Volume',
-    statSub: 'WhatsApp & Email Automated Follow-ups • 1-Click Quotation Conversion',
     description:
       'Convert leads, manage accounts, and grow your revenue pipeline with an interactive visual Kanban board. Communicate directly via integrated WhatsApp and email, track deal velocity, and generate instant tax-compliant quotations.',
     checklist: [
@@ -116,18 +93,12 @@ const ERP_MODULES = [
         desc: 'Convert approved quotations into verified sales orders and GST tax invoices in a single click.',
       },
     ],
-    screenshotNote: 'ISARVA ERP — Executive B2B Sales & CRM Deal Closure',
   },
   {
     id: 'hr',
     tabTitle: 'Human Resources and Payroll',
     badge: 'Workforce Operations & Statutory Payroll',
     headline: 'Automate workforce management and 100% compliant payroll',
-    image: '/images/erp-features/erp-hr-payroll.jpg',
-    imageAlt: 'ISARVA ERP Human Resources and Collaborative Enterprise Team',
-    statBadge: 'People Operations & Payroll',
-    statHighlight: '482 Staff Enrolled • 100% Onboarded',
-    statSub: '1-Click Monthly Payroll • Biometric & GPS Mobile Attendance',
     description:
       'Manage your workforce from onboarding to exit. Automate salary calculations, biometric and mobile GPS attendance, leave approvals, and 100% compliant statutory deductions (PF, ESI, TDS, and professional tax).',
     checklist: [
@@ -144,52 +115,15 @@ const ERP_MODULES = [
         desc: 'Seamless integration with biometric hardware and geo-fenced mobile attendance for remote teams.',
       },
     ],
-    screenshotNote: 'ISARVA ERP — Enterprise Workforce & HR Operations Hub',
   },
 ];
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   MODULE IMAGE SHOWCASE COMPONENT (Photorealistic Real Operations Visual)
-   ───────────────────────────────────────────────────────────────────────────── */
-function ModuleImageVisual({ module }) {
+/** Interactive picture for a module; only the open module's picture is drawn. */
+function ModuleVisual({ id }) {
+  const Visual = ERP_VISUALS[id];
   return (
-    <div className="space-y-3 sm:space-y-3.5">
-      {/* 100% Unobstructed Photorealistic Image Frame */}
-      <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 shadow-xl card-shadow-emerald group bg-slate-100">
-        <Image
-          src={module.image}
-          alt={module.imageAlt}
-          fill
-          sizes="(max-width: 1024px) 100vw, 55vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          loading="lazy"
-        />
-
-        {/* Minimal Non-Intrusive Status Pill in Top-Left Corner (Bright White Style) */}
-        <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-white/95 backdrop-blur-md text-slate-800 px-3 py-1.5 rounded-full border border-slate-200/90 shadow-md flex items-center gap-2 pointer-events-none">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-          <span className="text-[11px] font-bold tracking-wide uppercase text-[#007a55]">
-            {module.statBadge}
-          </span>
-        </div>
-      </div>
-
-      {/* Telemetry Information Card Placed BELOW the Image (Leaving Image Completely Visible) */}
-      <div className="bg-slate-50 border border-slate-200/80 rounded-xl sm:rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 shadow-sm">
-        <div className="space-y-1">
-          <span className="text-xs sm:text-sm font-bold text-slate-900 block leading-snug">
-            {module.statHighlight}
-          </span>
-          <span className="text-[11px] sm:text-xs text-slate-500 font-medium block">
-            {module.statSub}
-          </span>
-        </div>
-
-        <div className="shrink-0 flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-emerald-200">
-          <span>Active</span>
-          <span>✓</span>
-        </div>
-      </div>
+    <div className="flex w-full items-center justify-center py-2 sm:min-h-96">
+      <Visual />
     </div>
   );
 }
@@ -269,7 +203,7 @@ export default function ErpFeaturesGrid() {
             })}
           </div>
 
-          {/* Right Column: Tab Content (Text + Operational Visual Image) */}
+          {/* Right Column: Tab Content (Text + Picture) */}
           <div className="lg:col-span-8 xl:col-span-9">
             {/* All 5 panels are in the HTML (so search engines index every module); inactive ones are `hidden`. */}
             {ERP_MODULES.map((panel) => {
@@ -315,15 +249,11 @@ export default function ErpFeaturesGrid() {
                       </li>
                     ))}
                   </ul>
-
-                  <span className="block text-xs text-slate-400 italic pt-1">
-                    {panel.screenshotNote}
-                  </span>
                 </div>
 
-                {/* Photorealistic Operations Visual */}
+                {/* Picture */}
                 <div className="xl:col-span-7">
-                  <ModuleImageVisual module={panel} />
+                  {isActive && <ModuleVisual id={panel.id} />}
                 </div>
               </motion.div>
               );
@@ -401,14 +331,10 @@ export default function ErpFeaturesGrid() {
                           ))}
                         </ul>
 
-                        {/* Photorealistic Operations Visual */}
+                        {/* Picture */}
                         <div className="pt-2">
-                          <ModuleImageVisual module={m} />
+                          {isOpen && <ModuleVisual id={m.id} />}
                         </div>
-
-                        <span className="block text-xs text-slate-400 italic text-center pt-2">
-                          {m.screenshotNote}
-                        </span>
                       </div>
                     </motion.div>
               </div>

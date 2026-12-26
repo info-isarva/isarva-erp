@@ -9,6 +9,7 @@ import {
   Users,
   FileCheck,
   ShieldCheck,
+  Play,
   Zap,
   Clock,
   TrendingUp,
@@ -627,7 +628,7 @@ export default function Hero({ hero: heroProp, products = [], onOpenModal }) {
                       className="btn-brand-secondary w-full sm:w-auto group"
                     >
                       <span className="w-6 h-6 rounded-full bg-[#FF6B12] text-white flex items-center justify-center text-xs pl-0.5 shrink-0 shadow-2xs group-hover:bg-[#ea580c] transition-colors">
-                        â–¶
+                        <Play size={11} fill="currentColor" aria-hidden="true" />
                       </span>
                       <span>{slide.secondaryCtaText}</span>
                     </button>

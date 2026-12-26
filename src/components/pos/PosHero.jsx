@@ -1,9 +1,10 @@
 'use client';
 
 import React from 'react';
-import { WifiOff, RefreshCw, Headphones, ZoomIn, ArrowRight, FileText, Zap } from 'lucide-react';
+import { WifiOff, RefreshCw, Headphones, ArrowRight, FileText, Zap } from 'lucide-react';
+import PosHeroBuilding from './PosHeroBuilding';
 
-export default function PosHero({ countryCode = 'IN', onOpenDemoModal, onOpenBrochureModal, onOpenLightbox }) {
+export default function PosHero({ countryCode = 'IN', onOpenDemoModal, onOpenBrochureModal }) {
   const isSaudi = countryCode === 'SA';
 
   return (
@@ -28,13 +29,13 @@ export default function PosHero({ countryCode = 'IN', onOpenDemoModal, onOpenBro
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left w-full">
 
             {/* Live Indicator Eyebrow Tag */}
-            <div data-aos="fade-down" data-aos-duration="600" className="inline-flex items-center gap-3 px-5 sm:px-6 py-2.5 rounded-full bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-amber-500/10 border border-emerald-300/60 mb-6 shadow-2xs">
+            <div data-aos="fade-down" data-aos-duration="600" className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-amber-500/10 border border-emerald-300/60 mb-6 shadow-2xs">
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#059669] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#059669]" />
               </span>
-              <span className="section-eyebrow text-[#059669] inline-flex items-center gap-1.5">
-                <Zap size={14} className="shrink-0" aria-hidden="true" />
+              <Zap size={14} className="shrink-0 text-brand-700" aria-hidden="true" />
+              <span className="section-eyebrow text-left">
                 {isSaudi
                   ? 'Bilingual Restaurant Floor & ZATCA Cloud POS'
                   : 'All-in-One Restaurant Floor & GST Cloud POS'}
@@ -132,28 +133,9 @@ export default function PosHero({ countryCode = 'IN', onOpenDemoModal, onOpenBro
           </div>
 
           {/* Right Hero Column Graphic */}
-          <div data-aos="fade-left" data-aos-delay="200" data-aos-duration="800" className="lg:col-span-5 flex items-center justify-center">
-            <div
-              className="relative cursor-pointer group w-full max-w-[540px]"
-              onClick={() => onOpenLightbox('/images/pos/feature-floor-tables.png', 'ISARVA Restaurant POS Live Floor Plan')}
-            >
-              <div className="absolute inset-4 bg-gradient-to-tr from-[#059669]/25 via-[#007a55]/20 to-teal-200/30 blur-3xl rounded-full pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity" />
-              <div className="relative rounded-2xl overflow-hidden border border-emerald-200/80 shadow-[0_24px_60px_rgba(5,150,105,0.22)] bg-slate-900">
-                <img
-                  src="/images/pos/feature-floor-tables.png"
-                  alt="ISARVA Restaurant POS Live Floor Plan"
-                  className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02] block"
-                  onError={(e) => {
-                    e.currentTarget.src = '/images/pos-card-preview.jpg';
-                  }}
-                />
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none bg-black/20">
-                  <span className="px-4 py-2 rounded-xl bg-white/95 text-[#059669] text-xs font-bold shadow-lg border border-emerald-100 inline-flex items-center gap-1.5">
-                    <ZoomIn size={14} />
-                    <span>Click to Enlarge</span>
-                  </span>
-                </div>
-              </div>
+          <div data-aos="fade-up" data-aos-delay="200" data-aos-duration="800" className="lg:col-span-5 flex items-center justify-center">
+            <div className="w-full max-w-xl lg:max-w-none">
+              <PosHeroBuilding isSaudi={isSaudi} />
             </div>
           </div>
 

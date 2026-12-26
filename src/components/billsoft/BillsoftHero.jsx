@@ -31,8 +31,9 @@ export default function BillsoftHero({ onOpenDemoModal, onOpenBrochureModal, onO
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2563eb] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2563eb]" />
               </span>
-              <span className="section-eyebrow text-[#2563eb]">
-                âš¡ Next-Gen GST Invoicing &amp; Multi-Branch ERP Platform
+              <Zap size={14} className="shrink-0 text-[#2563eb]" aria-hidden="true" />
+              <span className="section-eyebrow text-left text-[#2563eb]">
+                Next-Gen GST Invoicing &amp; Multi-Branch ERP Platform
               </span>
             </div>
 

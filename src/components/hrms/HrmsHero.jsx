@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ShieldCheck, RefreshCw, Headphones, ZoomIn, ArrowRight, FileText } from 'lucide-react';
+import { ShieldCheck, RefreshCw, Headphones, ZoomIn, ArrowRight, FileText, Zap } from 'lucide-react';
 
 export default function HrmsHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLightbox }) {
   return (
@@ -35,8 +35,9 @@ export default function HrmsHero({ onOpenDemoModal, onOpenBrochureModal, onOpenL
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7c3aed] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7c3aed]" />
               </span>
-              <span className="section-eyebrow text-[#7c3aed]">
-                âš¡ Unified Workforce &amp; Automated Payroll Platform
+              <Zap size={14} className="shrink-0 text-[#7c3aed]" aria-hidden="true" />
+              <span className="section-eyebrow text-left text-[#7c3aed]">
+                Unified Workforce &amp; Automated Payroll Platform
               </span>
             </div>
 

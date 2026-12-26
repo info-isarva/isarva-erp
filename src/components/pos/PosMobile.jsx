@@ -1,9 +1,10 @@
 'use client';
 
 import React from 'react';
-import { ZoomIn, Zap, CheckCircle2, CreditCard, Bike, Wallet, Smartphone } from 'lucide-react';
+import { Zap, CheckCircle2, CreditCard, Bike, Wallet, Smartphone } from 'lucide-react';
+import PosPhoneScreen from './PosPhoneScreen';
 
-export default function PosMobile({ countryCode = 'IN', onOpenLightbox }) {
+export default function PosMobile({ countryCode = 'IN' }) {
   const isSaudi = countryCode === 'SA';
 
   return (
@@ -63,23 +64,7 @@ export default function PosMobile({ countryCode = 'IN', onOpenLightbox }) {
 
             {/* Right Graphic Mockup */}
             <div data-aos="fade-left" data-aos-delay="150" data-aos-duration="700" className="lg:col-span-5 flex justify-center">
-              <div
-                className="relative cursor-pointer group max-w-[420px] w-full rounded-2xl overflow-hidden border border-emerald-200 shadow-xl bg-slate-900"
-                onClick={() => onOpenLightbox?.('/images/pos/pos-mobile-mockup.jpg', 'ISARVA Restaurant POS Handheld Waiter & Rider Screen')}
-                title="Click to enlarge"
-              >
-                <img
-                  src="/images/pos/pos-mobile-mockup.jpg"
-                  alt="ISARVA Restaurant POS Handheld Waiter & Rider Screen"
-                  className="w-full h-auto drop-shadow-xl transition-transform duration-500 group-hover:scale-105 object-cover block"
-                />
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/25">
-                  <span className="px-4 py-2 rounded-xl bg-white/95 text-[#059669] text-xs font-bold shadow-lg border border-emerald-100 inline-flex items-center gap-1.5">
-                    <ZoomIn size={14} />
-                    <span>Click to Enlarge</span>
-                  </span>
-                </div>
-              </div>
+              <PosPhoneScreen isSaudi={isSaudi} />
             </div>
 
           </div>

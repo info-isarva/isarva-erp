@@ -2,16 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
   Zap,
-  Sparkles,
-  Activity,
 } from 'lucide-react';
-import FlagIcon from '../FlagIcon';
+import { SystemPuzzle } from './WhyUsVisuals';
 
 export default function WhyUsHero({ onOpenModal }) {
   const scrollToComparison = (e) => {
@@ -103,61 +100,9 @@ export default function WhyUsHero({ onOpenModal }) {
             </div>
           </div>
 
-          {/* Right Column: 3D Isometric Visual & Floating Indicators */}
-          <div data-aos="fade-left" data-aos-delay="150" data-aos-duration="800" className="lg:col-span-5 relative">
-            <div className="relative mx-auto max-w-lg lg:max-w-none">
-              {/* Outer Decorative Gradient Ring */}
-              <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-emerald-300/40 via-teal-200/30 to-transparent blur-xl opacity-75" />
-
-              {/* Main Visual Card Container */}
-              <div className="relative rounded-2xl bg-white border border-emerald-200/80 p-2 sm:p-3 shadow-2xl card-shadow-emerald overflow-hidden group">
-                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-slate-900">
-                  <Image
-                    src="/images/why-us/hero-core-hub.jpg"
-                    alt="ISARVA ERP Unified Business Operations Core Hub"
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 100vw, 550px"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                  />
-                  {/* Subtle Vignette Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
-                </div>
-
-                {/* Floating Badge: Dual Statutory Clearance */}
-                <div className="absolute top-5 right-5 sm:top-6 sm:right-6 flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 border border-emerald-200/80 shadow-lg backdrop-blur-md">
-                  <div className="flex items-center -space-x-1">
-                    <FlagIcon country="IN" className="w-5 h-3.5 sm:w-6 sm:h-4 rounded-xs shadow-xs" />
-                    <FlagIcon country="SA" className="w-5 h-3.5 sm:w-6 sm:h-4 rounded-xs shadow-xs" />
-                  </div>
-                  <span className="text-xs font-semibold text-slate-800">
-                    Dual Statutory Engine
-                  </span>
-                </div>
-
-                {/* Floating Badge: Live Telemetry */}
-                <div className="absolute bottom-5 left-5 sm:bottom-6 sm:left-6 flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/95 border border-slate-200/80 shadow-lg backdrop-blur-md">
-                  <div className="w-7 h-7 rounded-lg bg-emerald-50 text-[#007a55] flex items-center justify-center border border-emerald-200/60">
-                    <Activity className="w-4 h-4 animate-pulse" />
-                  </div>
-                  <div>
-                    <div className="text-xs uppercase font-bold text-slate-500 tracking-wider">
-                      System Status
-                    </div>
-                    <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                      99.98% Cloud Uptime SLA
-                    </div>
-                  </div>
-                </div>
-
-                {/* Floating Pill: Unified Core */}
-                <div className="absolute bottom-5 right-5 sm:bottom-6 sm:right-6 hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-[#007a55]">
-                  <Sparkles className="w-3.5 h-3.5 text-[#007a55]" />
-                  <span>Real-Time Sync</span>
-                </div>
-              </div>
-            </div>
+          {/* Right Column: Puzzle Picture */}
+          <div data-aos="fade-up" data-aos-delay="150" data-aos-duration="800" className="lg:col-span-5">
+            <SystemPuzzle />
           </div>
         </div>
       </div>

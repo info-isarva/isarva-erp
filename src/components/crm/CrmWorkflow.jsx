@@ -66,9 +66,9 @@ export default function CrmWorkflow() {
     },
     {
       step: '05',
-      phase: 'Customer 360Â°',
+      phase: 'Customer 360°',
       title: 'Build Relationships',
-      description: 'Access full 360Â° customer history across web and mobile to retain, upsell, and maximize customer LTV.',
+      description: 'Access full 360° customer history across web and mobile to retain, upsell, and maximize customer LTV.',
       metric: 'Full Account Dossier',
       color: 'from-rose-400 to-pink-600',
       hoverBorder: 'hover:border-rose-500 hover:shadow-rose-500/20',

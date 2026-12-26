@@ -114,7 +114,7 @@ export default function CrmFooter({ onOpenDemoModal, onOpenBrochureModal }) {
 
         {/* Bottom Legal & Back to Top Row */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-medium">
-          <p>Â© {new Date().getFullYear()} ISARVA INFOTECH PRIVATE LIMITED. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} ISARVA INFOTECH PRIVATE LIMITED. All rights reserved.</p>
 
           <div className="flex items-center gap-6">
             <Link href="/" className="hover:text-slate-900 transition-colors">
