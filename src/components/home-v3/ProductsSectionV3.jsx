@@ -44,6 +44,10 @@ const DEFAULT_DESCRIPTIONS = {
   pos: 'Fast and flexible POS for restaurants, cafes and retail outlets.'
 };
 
+const SAUDI_DESCRIPTIONS = {
+  billsoft: 'Complete financial management with VAT, ZATCA and multi-currency support.',
+};
+
 export default function ProductsSectionV3({ header, products, onOpenModal, country = 'IN' }) {
   // Helper to format image path
   const getImageUrl = (imagePath, fallbackPath) => {
@@ -234,7 +238,11 @@ export default function ProductsSectionV3({ header, products, onOpenModal, count
             const imageUrl = getImageUrl(product.image, style.fallbackImage);
             // Drawn picture instead of the old stock image (a new image set in /admin still wins).
             const drawn = hasCardVisual(product.id) && REPLACED_CARD_IMAGES.has(imageUrl);
-            const description = product.description || DEFAULT_DESCRIPTIONS[product.id] || product.subtitle;
+            const description =
+              product.description ||
+              (country === 'SA' && SAUDI_DESCRIPTIONS[product.id]) ||
+              DEFAULT_DESCRIPTIONS[product.id] ||
+              product.subtitle;
             const cardDelay = (idx % 4) * 100 + 100;
 
             const cardInner = (

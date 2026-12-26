@@ -191,7 +191,7 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
         subtitle: 'Live P&L & Balance Sheet'
       },
       stats: [
-        { label: 'Compliance', value: '100% GST & IRN', icon: FileCheck },
+        { label: 'Compliance', value: heroProp?.mockupStats?.gstTag?.includes('ZATCA') ? 'ZATCA Phase 2' : '100% GST & IRN', icon: FileCheck },
         { label: 'Speed', value: '1-Click Invoicing', icon: CheckCircle2 },
         { label: 'Financials', value: 'Live P&L Reports', icon: BarChart3 }
       ]
