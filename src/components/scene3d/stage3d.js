@@ -135,12 +135,13 @@ export function loadMark(onReady) {
 /**
  * Sets up the scene inside `container`. Throws when the browser has no WebGL.
  * `view`: { fov, distance, height, lookY }. `update(dt, time)` moves things, `resize(size)` places them.
+ * `fps` limits the drawings per second and `pixels` ([least, most] per screen pixel) the sharpness, for large scenes.
  * `onRest` is called when the device is too slow for motion: from then on `update` must draw the still picture.
  */
-export function createStage(container, { still = false, view, update, resize, onRest }) {
+export function createStage(container, { still = false, view, fps = 0, pixels = [1.5, 2], update, resize, onRest }) {
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   // Drawn a little larger than the screen needs, so small writing stays sharp
-  const pixelRatio = MathUtils.clamp(window.devicePixelRatio || 1, 1.5, 2);
+  const pixelRatio = MathUtils.clamp(window.devicePixelRatio || 1, ...pixels);
   renderer.setPixelRatio(pixelRatio);
   renderer.toneMapping = NeutralToneMapping;
   renderer.domElement.style.display = 'block';
@@ -198,6 +199,8 @@ export function createStage(container, { still = false, view, update, resize, on
   const tick = (now) => {
     if (!running) return;
     frame = requestAnimationFrame(tick);
+    // A few milliseconds early still counts: screens do not refresh at exact times
+    if (fps && now - last < 1000 / fps - 5) return;
     if (detail === 2) {
       skip = !skip;
       if (skip) return;
@@ -209,7 +212,7 @@ export function createStage(container, { still = false, view, update, resize, on
     // Very long gaps come from the browser pausing a background tab, not from a slow device
     if (gap > 900) return;
     if (detail < 2) {
-      slow = gap > 34 ? slow + 1 : Math.max(slow - 1, 0);
+      slow = gap > (fps ? 1500 / fps : 34) ? slow + 1 : Math.max(slow - 1, 0);
       if (slow > 12) {
         detail += 1;
         slow = 0;
@@ -230,7 +233,8 @@ export function createStage(container, { still = false, view, update, resize, on
     camera.updateProjectionMatrix();
     const half = Math.tan(MathUtils.degToRad(view.fov / 2)) * view.distance * camera.aspect;
     resize?.({ width, height, half });
-    if (!running) draw();
+    // Resizing clears the picture, so draw it again before the browser shows it
+    draw();
   };
 
   const handlePointer = (event) => {
@@ -249,6 +253,9 @@ export function createStage(container, { still = false, view, update, resize, on
     // Call once everything is in the scene.
     open() {
       if (still) step(1);
+      // Prepare everything now, also what appears later, so nothing has to load in the middle of scrolling
+      renderer.compile(scene, camera);
+      scene.traverse(({ material }) => material?.map && renderer.initTexture(material.map));
       observer.observe(container);
       fit();
       if (!still) window.addEventListener('pointermove', handlePointer, { passive: true });
