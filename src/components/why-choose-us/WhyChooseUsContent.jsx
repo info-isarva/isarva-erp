@@ -9,7 +9,7 @@ import WhyUsMetrics from './WhyUsMetrics';
 import BentoBenefitsGrid from './BentoBenefitsGrid';
 import ErpComparisonTable from './ErpComparisonTable';
 import EeatPillars from './EeatPillars';
-import WhyUsCta from './WhyUsCta';
+// import WhyUsCta from './WhyUsCta'; // Hidden: the footer has its own demo box
 import { getDefaultContentForCountry } from '../../lib/content';
 
 export default function WhyChooseUsContent({ initialCountry = 'IN' }) {
@@ -114,8 +114,8 @@ export default function WhyChooseUsContent({ initialCountry = 'IN' }) {
         {/* 4 Institutional E-E-A-T Pillars */}
         <EeatPillars />
 
-        {/* Bottom Conversion CTA */}
-        <WhyUsCta onOpenModal={handleOpenModal} />
+        {/* Bottom Conversion CTA (hidden) */}
+        {/* <WhyUsCta onOpenModal={handleOpenModal} /> */}
       </main>
 
       {/* Global Footer */}
