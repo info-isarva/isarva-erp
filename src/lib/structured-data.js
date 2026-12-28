@@ -71,6 +71,19 @@ export function softwareProduct({ path, name, description, category, image }) {
   };
 }
 
+// FAQ list: [{ q, a }] exactly as shown on the page
+export function faqPageSchema(faqs) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a }
+    }))
+  };
+}
+
 export function homeGraph() {
   return { '@context': 'https://schema.org', '@graph': [ORGANIZATION, WEBSITE] };
 }

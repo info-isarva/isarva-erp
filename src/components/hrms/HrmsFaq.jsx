@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { useSyncedFaqHeights } from '../../hooks/useSyncedFaqHeights';
+import FaqJsonLd from '../FaqJsonLd';
 
 export default function HrmsFaq() {
   const [openIndex, setOpenIndex] = useState(0);
@@ -48,6 +49,7 @@ export default function HrmsFaq() {
 
   return (
     <section id="faq" className="section-padding bg-gray-50 scroll-mt-20">
+      <FaqJsonLd faqs={faqs} />
       <div className="site-container">
 
         {/* Section Header */}

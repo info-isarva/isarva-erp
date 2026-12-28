@@ -3,6 +3,7 @@
 import React, { useState, useRef } from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { useSyncedFaqHeights } from '../../hooks/useSyncedFaqHeights';
+import FaqJsonLd from '../FaqJsonLd';
 
 export default function PosFaq({ countryCode = 'IN', onOpenDemoModal }) {
   const isSaudi = countryCode === 'SA';
@@ -93,6 +94,7 @@ export default function PosFaq({ countryCode = 'IN', onOpenDemoModal }) {
 
   return (
     <section id="faq" className="section-padding bg-slate-50/70 scroll-mt-20">
+      <FaqJsonLd faqs={faqs} />
       <div className="site-container">
 
         {/* Section Header */}

@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useSyncedFaqHeights } from '../../hooks/useSyncedFaqHeights';
+import FaqJsonLd from '../FaqJsonLd';
 import {
   Shield,
   Eye,
@@ -612,6 +613,7 @@ function FaqAccordion({ items }) {
         background: 'linear-gradient(180deg, #f8fafc 0%, #f0fdf8 45%, #f8fafc 100%)',
       }}
     >
+      <FaqJsonLd faqs={items} />
       {/* Ambient Glow */}
       <div
         aria-hidden="true"

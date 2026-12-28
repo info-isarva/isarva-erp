@@ -1,0 +1,37 @@
+# ISARVA ERP
+
+> ISARVA ERP is cloud business software by ISARVA Infotech Private Limited, based in Mangalore, India. It brings Restaurant POS, Billing Software (BillSoft), HRMS and CRM together for businesses in India and Saudi Arabia.
+
+- Start with one product and add others later, or use the full suite.
+- India: GST billing, e-invoices (IRN), E-Way Bills, and PF, ESI and TDS in payroll.
+- Saudi Arabia: 15% VAT, ZATCA e-invoicing, and Arabic and English in the restaurant POS.
+- Prices are given on request. Demos are free.
+
+## Products
+
+- [Restaurant POS (India)](https://www.isarvaerp.com/restaurant-pos): Table layouts, kitchen display, split bills, Swiggy and Zomato orders, and GST bills.
+- [Restaurant POS (Saudi Arabia)](https://www.isarvaerp.com/sa/restaurant-pos): Arabic and English POS with 15% VAT, ZATCA QR receipts, and HungerStation, Jahez and Keeta orders.
+- [Billing Software (BillSoft)](https://www.isarvaerp.com/billsoft): GST billing, e-invoices, E-Way Bills, ledgers and stock across branches.
+- [HRMS & Payroll](https://www.isarvaerp.com/hrms): Biometric and GPS attendance, leave, payroll and employee self-service.
+- [CRM & Sales](https://www.isarvaerp.com/crm): Leads, a visual sales pipeline, quotations and follow-ups.
+- [Pricing](https://www.isarvaerp.com/pricing): What each plan includes, compared side by side.
+
+## Industries
+
+- [Restaurants](https://www.isarvaerp.com/verticals/restaurant): Tables, kitchen, billing, recipe stock and cost, staff shifts and branches in one system.
+- [Manufacturing](https://www.isarvaerp.com/verticals/manufacturing): Stock, shop-floor displays, machine monitoring, quality checklists and cost per product.
+- [BPO and ITES](https://www.isarvaerp.com/verticals/bpo-ites): Day and night shifts, attendance, overtime, allowances and payroll.
+
+## Company
+
+- [Home (India)](https://www.isarvaerp.com): Overview of all products for India.
+- [Home (Saudi Arabia)](https://www.isarvaerp.com/sa): Overview for Saudi Arabia.
+- [All solutions](https://www.isarvaerp.com/solutions): Every product in one place.
+- [ERP features](https://www.isarvaerp.com/erp-features): What the platform covers, area by area.
+- [Why choose ISARVA](https://www.isarvaerp.com/why-choose-us): How ISARVA ERP compares.
+- [About](https://www.isarvaerp.com/about): The company behind the software.
+- [Contact](https://www.isarvaerp.com/contact): Book a free demo. Email marketing@isarvait.com or call +91 9902863697.
+
+## Optional
+
+- [Privacy policy](https://www.isarvaerp.com/privacy-policy): How personal data is collected, used and protected.

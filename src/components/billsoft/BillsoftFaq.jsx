@@ -3,6 +3,7 @@
 import React, { useState, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useSyncedFaqHeights } from '../../hooks/useSyncedFaqHeights';
+import FaqJsonLd from '../FaqJsonLd';
 
 export default function BillsoftFaq({ onOpenDemoModal }) {
   const [openIndex, setOpenIndex] = useState(0);
@@ -57,6 +58,7 @@ export default function BillsoftFaq({ onOpenDemoModal }) {
 
   return (
     <section id="faq" className="section-padding bg-slate-50/70 scroll-mt-20">
+      <FaqJsonLd faqs={faqs} />
       <div className="site-container">
 
         {/* Section Header */}

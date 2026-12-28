@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { SectionHead } from '../billsoft/billing/shared';
+import FaqJsonLd from '../FaqJsonLd';
 
 // Answers use only what isarvait.com and this page already say.
 const faqsFor = (country) => {
@@ -53,6 +54,7 @@ export default function FactoryFaq({ country = 'IN' }) {
 
   return (
     <section id="faq" className="section-padding bg-stone-100">
+      <FaqJsonLd faqs={faqsFor(country)} />
       <div className="site-container">
         <SectionHead
           label="FAQ"

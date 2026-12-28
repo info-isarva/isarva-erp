@@ -4,6 +4,7 @@ import React, { useState, useRef } from 'react';
 import { ChevronDown, Sparkles } from 'lucide-react';
 import { renderTitleWithGradient } from '../lib/render-title';
 import { useSyncedFaqHeights } from '../hooks/useSyncedFaqHeights';
+import FaqJsonLd from './FaqJsonLd';
 
 const FAQ_THEMES = [
   {
@@ -228,20 +229,6 @@ export default function FaqSection({ faqs }) {
     faqs.items.slice(midPoint).map((item, idx) => ({ item, idx: midPoint + idx })),
   ];
 
-  // Structured Data Schema for Google FAQ rich snippet
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    'mainEntity': faqs.items.map((item) => ({
-      '@type': 'Question',
-      'name': item.q,
-      'acceptedAnswer': {
-        '@type': 'Answer',
-        'text': item.a
-      }
-    }))
-  };
-
   return (
     <section
       id="faqs"
@@ -250,6 +237,7 @@ export default function FaqSection({ faqs }) {
         background: 'linear-gradient(180deg, #f8fafc 0%, #f0fdf8 45%, #f8fafc 100%)',
       }}
     >
+      <FaqJsonLd faqs={faqs.items} />
       {/* Soft Ambient Colorful Glow Orbs */}
       <div
         aria-hidden="true"

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { SectionHead } from '../billsoft/billing/shared';
+import FaqJsonLd from '../FaqJsonLd';
 
 // Answers use only what the HRMS and Billing Software pages already say.
 const faqsFor = (country) => {
@@ -42,6 +43,7 @@ export default function BpoFaq({ country = 'IN' }) {
 
   return (
     <section id="faq" className="section-padding bg-white">
+      <FaqJsonLd faqs={faqsFor(country)} />
       <div className="site-container">
         <SectionHead
           label="FAQ"
