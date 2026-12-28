@@ -23,6 +23,7 @@ import {
   Check,
   Download
 } from 'lucide-react';
+import { trackLead } from '../lib/tracking';
 
 /** Map site product labels to CRM category ids when names differ. */
 const PRODUCT_CATEGORY_ALIASES = {
@@ -326,6 +327,7 @@ export default function LeadModal({ isOpen, onClose, modalType = 'demo', selecte
       const data = await res.json().catch(() => null);
       if (res.ok && data?.success) {
         setIsSubmitted(true);
+        trackLead({ form: modalType, product: targetProduct, country: countryCode });
         if (modalType === 'brochure') {
           try {
             const brochureUrl = getBrochureUrl(targetProduct || selectedProduct);

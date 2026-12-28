@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { CheckCircle2, AlertCircle, Loader2, MessageCircle, RefreshCw } from 'lucide-react';
+import { trackLead } from '../../lib/tracking';
 
 export default function ContactForm({ selectedCountry = 'IN' }) {
   const [formData, setFormData] = useState({
@@ -80,6 +81,7 @@ export default function ContactForm({ selectedCountry = 'IN' }) {
 
       if (res.ok && data.success) {
         setStatus('success');
+        trackLead({ form: 'contact', country: selectedCountry || 'IN' });
         const ref = data.inquiry?.id ? `INQ-${data.inquiry.id}` : `ISV-${Date.now().toString().slice(-6)}`;
         setReferenceId(ref);
       } else {

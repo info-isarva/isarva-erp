@@ -1,6 +1,8 @@
 import './globals.css';
 import localFont from 'next/font/local';
 import AosInitializer from '../components/AosInitializer';
+import Analytics from '../components/Analytics';
+import { GOOGLE_SITE_VERIFICATION } from '../lib/tracking';
 
 // Site fonts (self-hosted, Fontshare ITF Free Font License: ./fonts/Fontshare-FFL-License.txt).
 // Body text is Satoshi, headings are Cabinet Grotesk. The CSS variable names are kept
@@ -39,6 +41,7 @@ export const metadata = {
       'max-video-preview': -1
     }
   },
+  ...(GOOGLE_SITE_VERIFICATION && { verification: { google: GOOGLE_SITE_VERIFICATION } }),
   openGraph: {
     title: 'ISARVA ERP | Complete Business Management Platform',
     description: 'All-in-One ERP Platform featuring Restaurant POS, Accounting, HRMS, and CRM with Indian GST and e-Invoicing compliance.',
@@ -73,6 +76,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className="antialiased bg-slate-50 text-slate-900 min-h-screen">
         <AosInitializer />
+        <Analytics />
         {children}
       </body>
     </html>
