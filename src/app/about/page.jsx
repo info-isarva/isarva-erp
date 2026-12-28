@@ -1,7 +1,8 @@
 import AboutPageContent from '../../components/about/AboutPageContent';
+import { ORGANIZATION } from '../../lib/structured-data';
 
 export const metadata = {
-  title: 'About Us - Leading IT Solutions Provider | Isarva Infotech',
+  title: 'About ISARVA – ERP & Software Company, Mangalore',
   description:
     'ISARVA Infotech builds cloud ERP, Restaurant POS, accounting, HRMS and CRM software for growing businesses in India and Saudi Arabia. Meet the team behind it.',
   keywords:
@@ -10,7 +11,7 @@ export const metadata = {
     canonical: 'https://www.isarvaerp.com/about',
   },
   openGraph: {
-    title: 'About Us - Leading IT Solutions Provider | Isarva Infotech',
+    title: 'About ISARVA – ERP & Software Company, Mangalore',
     description:
       'ISARVA Infotech builds cloud ERP, Restaurant POS, accounting, HRMS and CRM software for growing businesses in India and Saudi Arabia. Meet the team behind it.',
     url: 'https://www.isarvaerp.com/about',
@@ -30,7 +31,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Us - Leading IT Solutions Provider | Isarva Infotech',
+    title: 'About ISARVA – ERP & Software Company, Mangalore',
     description:
       "Precision in Technology. Purpose in Impact. Learn about Isarva Infotech's legacy of innovation, our expert team, and commitment to delivering exceptional digital solutions.",
     images: ['/isarva-og.jpg'],
@@ -44,7 +45,7 @@ const ABOUT_JSON_LD = {
       '@type': 'AboutPage',
       '@id': 'https://www.isarvaerp.com/about/#webpage',
       url: 'https://www.isarvaerp.com/about',
-      name: 'About Us - Leading IT Solutions Provider | Isarva Infotech',
+      name: 'About ISARVA – ERP & Software Company, Mangalore',
       description:
         "Precision in Technology. Purpose in Impact. Learn about Isarva Infotech's legacy of innovation, our expert team, and commitment to delivering exceptional digital solutions.",
       breadcrumb: {
@@ -70,7 +71,7 @@ const ABOUT_JSON_LD = {
       '@id': 'https://www.isarvaerp.com/#organization',
       name: 'ISARVA Infotech Private Limited',
       url: 'https://www.isarvaerp.com/',
-      logo: 'https://www.isarvaerp.com/favicon.png',
+      logo: ORGANIZATION.logo,
       foundingDate: '2010',
       description:
         'Strategic technology partner providing enterprise ERP, cloud software, retail POS, and custom digital transformation solutions.',

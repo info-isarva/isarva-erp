@@ -9,7 +9,19 @@ export const ORGANIZATION = {
   name: 'ISARVA Infotech Private Limited',
   alternateName: 'ISARVA ERP',
   url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/favicon.png`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}/images/isarva-logo.png`,
+    width: 600,
+    height: 240
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    telephone: '+91-9902863697',
+    email: 'marketing@isarvait.com',
+    areaServed: ['IN', 'SA']
+  },
   sameAs: [
     'https://www.linkedin.com/company/isarvait',
     'https://www.facebook.com/IsarvaInfotech',

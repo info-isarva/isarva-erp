@@ -1,7 +1,7 @@
 import BpoPageContent from '../../../components/bpo/BpoPageContent';
 import { jsonLdHtml, softwareProduct } from '../../../lib/structured-data';
 
-const title = 'BPO & ITES Software – Shifts, Attendance & Payroll | ISARVA ERP';
+const title = 'BPO Software – Shifts, Attendance & Payroll | ISARVA';
 const description =
   'Software for BPO and ITES companies: plan day and night shifts, record biometric attendance, add overtime and night allowance, and run payroll in one system.';
 const url = 'https://www.isarvaerp.com/verticals/bpo-ites';

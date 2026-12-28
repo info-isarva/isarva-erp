@@ -1,7 +1,7 @@
 import ManufacturingPageContent from '../../../components/manufacturing/ManufacturingPageContent';
 import { jsonLdHtml, softwareProduct } from '../../../lib/structured-data';
 
-const title = 'Manufacturing ERP Software – Stock, Production & Costing | ISARVA ERP';
+const title = 'Manufacturing ERP – Stock, Production, Costing | ISARVA';
 const description =
   'Plan production, track materials and know the cost of every product. Stock, shop-floor displays, quality checklists and GST or ZATCA billing in one place.';
 const url = 'https://www.isarvaerp.com/verticals/manufacturing';

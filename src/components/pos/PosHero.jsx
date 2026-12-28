@@ -44,9 +44,9 @@ export default function PosHero({ countryCode = 'IN', onOpenDemoModal, onOpenBro
 
             {/* Headline with Space Grotesk via @layer base and emerald gradient */}
             <h1 data-aos="fade-up" data-aos-delay="100" data-aos-duration="700" className="mb-5 sm:mb-6 capitalize max-w-2xl w-full">
-              Restaurant POS That Runs Your{' '}
+              {isSaudi ? 'Restaurant POS for Saudi Arabia,' : 'Restaurant POS That Runs Your'}{' '}
               <span className="bg-gradient-to-r from-[#059669] via-[#007a55] to-[#0d9488] bg-clip-text text-transparent">
-                Floor &amp; Billing Itself
+                {isSaudi ? 'Arabic & ZATCA Ready' : 'Floor & Billing Itself'}
               </span>
             </h1>
 

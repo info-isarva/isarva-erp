@@ -1,4 +1,5 @@
 import PrivacyPolicyContent from '../../components/privacy-policy/PrivacyPolicyContent';
+import { SITE_URL, ORGANIZATION, breadcrumb, jsonLdHtml } from '../../lib/structured-data';
 
 export const metadata = {
   title: 'Privacy Policy – ISARVA Infotech',
@@ -33,6 +34,27 @@ export const metadata = {
   },
 };
 
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE_URL}/privacy-policy#webpage`,
+      name: metadata.title,
+      description: metadata.description,
+      url: `${SITE_URL}/privacy-policy`,
+      publisher: { '@id': ORGANIZATION['@id'] },
+    },
+    breadcrumb('/privacy-policy', 'Privacy Policy'),
+    ORGANIZATION,
+  ],
+};
+
 export default function PrivacyPolicyPage() {
-  return <PrivacyPolicyContent />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(JSON_LD)} />
+      <PrivacyPolicyContent />
+    </>
+  );
 }

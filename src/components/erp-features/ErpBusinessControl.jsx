@@ -94,7 +94,7 @@ export default function ErpBusinessControl() {
                     {f.icon}
                   </span>
                   <div>
-                    <h4 className="text-white">{f.title}</h4>
+                    <h3 className="as-h4 text-white">{f.title}</h3>
                     <p className="text-sm mt-0.5" style={{ color: '#94a3b8' }}>
                       {f.desc}
                     </p>
@@ -126,7 +126,7 @@ export default function ErpBusinessControl() {
               >
                 <span className="text-2xl flex-shrink-0" aria-hidden="true">{s.icon}</span>
                 <div>
-                  <h4 className="text-sm text-white leading-tight">{s.label}</h4>
+                  <h3 className="as-h4 text-sm text-white leading-tight">{s.label}</h3>
                   <p className="text-xs mt-0.5" style={{ color: '#64748b' }}>{s.sub}</p>
                 </div>
               </div>

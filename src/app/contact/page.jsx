@@ -1,14 +1,15 @@
 import ContactContent from '../../components/contact/ContactContent';
+import { ORGANIZATION } from '../../lib/structured-data';
 
 export const metadata = {
-  title: 'Contact Us - Get in Touch with Our Experts | Isarva Infotech',
+  title: 'Contact ISARVA – Book a Free ERP Demo',
   description: 'Talk to ISARVA about Restaurant POS, BillSoft accounting, HRMS and CRM. Book a free demo or send us a message and we\'ll reply within 24 hours.',
   keywords: 'Contact ISARVA, ERP Consultation, Restaurant POS Support, BillSoft Accounting Demo, HRMS Software Contact, ISARVA Infotech Mangalore Bangalore Dubai UK, Business Management Software',
   alternates: {
     canonical: 'https://www.isarvaerp.com/contact',
   },
   openGraph: {
-    title: 'Contact Us - Get in Touch with Our Experts | Isarva Infotech',
+    title: 'Contact ISARVA – Book a Free ERP Demo',
     description: "Have a project in mind? Connect with ISARVA Infotech for enterprise ERP, Restaurant POS, Accounting, and HRMS solutions. We respond within 24 hours.",
     url: 'https://www.isarvaerp.com/contact',
     siteName: 'ISARVA ERP',
@@ -27,7 +28,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact Us - Get in Touch with Our Experts | Isarva Infotech',
+    title: 'Contact ISARVA – Book a Free ERP Demo',
     description: "Have a project in mind? Connect with ISARVA Infotech for enterprise ERP, Restaurant POS, Accounting, and HRMS solutions.",
     images: ['/isarva-og.jpg'],
   },
@@ -40,7 +41,7 @@ const CONTACT_JSON_LD = {
       '@type': 'ContactPage',
       '@id': 'https://www.isarvaerp.com/contact/#webpage',
       url: 'https://www.isarvaerp.com/contact',
-      name: 'Contact Us - Get in Touch with Our Experts | Isarva Infotech',
+      name: 'Contact ISARVA – Book a Free ERP Demo',
       description: "Have a project in mind? Send us a message and we'll respond within 24 hours.",
       breadcrumb: {
         '@type': 'BreadcrumbList',
@@ -65,7 +66,7 @@ const CONTACT_JSON_LD = {
       '@id': 'https://www.isarvaerp.com/#organization',
       name: 'ISARVA Infotech Private Limited',
       url: 'https://www.isarvaerp.com/',
-      logo: 'https://www.isarvaerp.com/favicon.png',
+      logo: ORGANIZATION.logo,
       contactPoint: [
         {
           '@type': 'ContactPoint',

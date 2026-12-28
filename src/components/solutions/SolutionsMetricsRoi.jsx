@@ -85,9 +85,9 @@ export default function SolutionsMetricsRoi() {
                   {stat.value}
                 </div>
 
-                <h4 className="mb-2">
+                <h3 className="as-h4 mb-2">
                   <span>{stat.label}</span>
-                </h4>
+                </h3>
 
                 <p className="mb-0">
                   {stat.description}

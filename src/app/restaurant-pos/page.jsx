@@ -2,7 +2,7 @@ import PosPageContent from '../../components/pos/PosPageContent';
 import { jsonLdHtml, softwareProduct } from '../../lib/structured-data';
 
 export const metadata = {
-  title: 'ISARVA Restaurant POS India – GST Billing, KDS & Swiggy/Zomato',
+  title: 'Restaurant POS Software India – GST & KDS | ISARVA',
   description: 'India Restaurant POS with live floor plans, kitchen display (KDS), split billing, UPI, Swiggy & Zomato sync, accounting exports, loyalty, and GST invoicing.',
   keywords: 'Restaurant POS software India, GST restaurant billing software, Kitchen Display System KDS, Swiggy Zomato POS integration, Restaurant floor management, Cloud restaurant billing India, Dine-in and QSR billing, Restaurant accounting export Zoho QuickBooks',
   alternates: {
@@ -14,7 +14,7 @@ export const metadata = {
     canonical: 'https://www.isarvaerp.com/restaurant-pos',
   },
   openGraph: {
-    title: 'ISARVA Restaurant POS India – GST Billing, KDS & Swiggy/Zomato',
+    title: 'Restaurant POS Software India – GST & KDS | ISARVA',
     description: 'Manage floor tables, fire kitchen display orders, split checks, sync Swiggy & Zomato, export to Zoho Books/QuickBooks, and print GST-compliant invoices.',
     url: 'https://www.isarvaerp.com/restaurant-pos',
     siteName: 'ISARVA ERP',
@@ -33,7 +33,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ISARVA Restaurant POS India – Floor, Kitchen & GST Billing',
+    title: 'Restaurant POS Software India – GST & KDS | ISARVA',
     description: 'Seat guests on visual floor plans, fire KOT to kitchen displays, split bills, sync Swiggy & Zomato, and print GST-compliant receipts.',
     images: ['/images/og/restaurant-pos-og.jpg'],
   },

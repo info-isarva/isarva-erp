@@ -582,7 +582,7 @@ function PolicySection({ section }) {
           >
             <div className="flex items-start gap-3">
               <div className="flex-1">
-                <h4 className="mb-2">{item.subtitle}</h4>
+                <h3 className="as-h4 mb-2">{item.subtitle}</h3>
                 <p>{item.text}</p>
               </div>
               {item.rightIcon && (

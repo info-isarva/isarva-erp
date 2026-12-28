@@ -143,6 +143,7 @@ export default function ContactContent() {
                       </div>
 
                       <div data-aos="fade-up" data-aos-delay="300" data-aos-duration="700" className="rounded-3xl lg:text-left text-center p-8 bg-gradient-to-br from-emerald-50 to-green-50 border border-emerald-100 card-shadow-emerald">
+                        <h2 className="sr-only">Ways to reach us</h2>
                         <h3 className="mb-4">Follow Us</h3>
                         <p className="mb-6">
                           Stay connected with us on social media for updates, insights, and more.

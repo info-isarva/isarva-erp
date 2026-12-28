@@ -1,7 +1,7 @@
 import RestaurantPageContent from '../../../components/restaurant/RestaurantPageContent';
 import { jsonLdHtml, softwareProduct } from '../../../lib/structured-data';
 
-const title = 'Restaurant Management Software – Tables, Kitchen, Billing & Stock | ISARVA ERP';
+const title = 'Restaurant Management Software & Billing | ISARVA ERP';
 const description =
   'Run your whole restaurant in one system: live table plan, kitchen screens, billing, recipe stock and cost, staff shifts and every branch, for India and Saudi Arabia.';
 const url = 'https://www.isarvaerp.com/verticals/restaurant';

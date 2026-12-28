@@ -12,6 +12,7 @@ const DESKTOP_CENTER_CARD_SIZES = '450px';
 export default function AboutHeroSlider() {
   return (
     <div className="relative section-animate" style={{ animationDelay: '0.2s' }}>
+      <h2 className="sr-only">What we build for</h2>
 
       {/* 📱 MOBILE & TABLET HERO SLIDER (Touch Optimized) */}
       <div className="flex lg:hidden overflow-x-auto items-center !pt-0 py-10 scrollbar-hide no-scrollbar [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory px-1 lg:px-[10vw] gap-4">

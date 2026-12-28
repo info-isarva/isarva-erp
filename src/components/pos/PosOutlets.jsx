@@ -99,9 +99,9 @@ export default function PosOutlets({ countryCode = 'IN' }) {
                   }}
                 />
               </div>
-              <h4 className="line-clamp-2">
+              <h3 className="as-h4 line-clamp-2">
                 {outlet.title}
-              </h4>
+              </h3>
             </div>
           ))}
         </div>

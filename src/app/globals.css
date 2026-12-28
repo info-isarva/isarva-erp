@@ -176,6 +176,19 @@
     }
   }
 
+  /* <h3> that keeps the h4 look, for lists that sit directly under an <h2> */
+  .as-h4 {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+  }
+
+  @media (min-width: 640px) {
+    .as-h4 {
+      font-size: 1rem;
+    }
+  }
+
   h5 {
     font-size: 0.875rem;
     /* 14px */
