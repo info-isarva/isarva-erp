@@ -5,12 +5,15 @@ import { useRouter } from 'next/navigation';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import LeadModal from '../LeadModal';
-import ManufacturingHero from './ManufacturingHero';
-import ManufacturingWorkflow from './ManufacturingWorkflow';
-import ManufacturingModules from './ManufacturingModules';
-import ManufacturingSubVerticals from './ManufacturingSubVerticals';
-import ManufacturingWhyUs from './ManufacturingWhyUs';
-import ManufacturingFaq from './ManufacturingFaq';
+import FactoryHero from './FactoryHero';
+import StockRooms from './StockRooms';
+import FloorDay from './FloorDay';
+import MachineWatch from './MachineWatch';
+import QualityChecklist from './QualityChecklist';
+import ScanCount from './ScanCount';
+import ChairCost from './ChairCost';
+import InvoiceToTruck from './InvoiceToTruck';
+import FactoryFaq from './FactoryFaq';
 import { getDefaultContentForCountry } from '../../lib/content';
 
 export default function ManufacturingPageContent() {
@@ -72,12 +75,15 @@ export default function ManufacturingPageContent() {
       />
 
       <main className="flex-1">
-        <ManufacturingHero onOpenModal={handleOpenModal} />
-        <ManufacturingWorkflow onOpenModal={handleOpenModal} />
-        <ManufacturingModules onOpenModal={handleOpenModal} />
-        <ManufacturingSubVerticals />
-        <ManufacturingWhyUs onOpenModal={handleOpenModal} />
-        <ManufacturingFaq onOpenModal={handleOpenModal} />
+        <FactoryHero country={countryCode} onOpenModal={handleOpenModal} />
+        <StockRooms />
+        <FloorDay />
+        <MachineWatch />
+        <QualityChecklist />
+        <ScanCount />
+        <ChairCost country={countryCode} />
+        <InvoiceToTruck country={countryCode} />
+        <FactoryFaq country={countryCode} />
       </main>
 
       <Footer
