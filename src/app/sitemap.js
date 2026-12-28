@@ -13,6 +13,7 @@ const PUBLIC_ROUTES = [
   { path: '/sa/restaurant-pos', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/hrms', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/crm', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/pricing', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/verticals/restaurant', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/verticals/manufacturing', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/verticals/bpo-ites', changeFrequency: 'monthly', priority: 0.8 },

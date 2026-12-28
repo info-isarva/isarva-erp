@@ -126,6 +126,7 @@ export default function Footer({
               <li><Link href="/about" className="hover:text-[#007a55] transition-colors">About Us</Link></li>
               <li><Link href="/why-choose-us" className="hover:text-[#007a55] transition-colors">Why Choose Us</Link></li>
               <li><Link href="/sa" className="hover:text-[#007a55] transition-colors">Saudi Arabia Edition</Link></li>
+              <li><Link href="/pricing" className="hover:text-[#007a55] transition-colors">Pricing</Link></li>
               <li><Link href="/contact" className="hover:text-[#007a55] transition-colors">Contact Us</Link></li>
             </ul>
           </div>

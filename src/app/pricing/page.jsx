@@ -11,8 +11,6 @@ export const metadata = {
   keywords:
     'ISARVA ERP pricing, restaurant POS pricing, GST accounting software price, HRMS payroll software pricing, CRM software pricing, ERP plans India, ERP plans Saudi Arabia',
   alternates: { canonical: url },
-  // Unlinked draft until real prices are added: keep out of search engines.
-  robots: { index: false, follow: false },
   openGraph: {
     title,
     description,
