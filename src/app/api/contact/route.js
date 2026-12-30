@@ -1,11 +1,16 @@
 import { NextResponse } from 'next/server';
 import { addInquiry } from '../../../lib/content-store';
+import { checkRateLimit, getClientIp } from '../../../lib/admin-auth';
 
 export const dynamic = 'force-dynamic';
+
 const CRM_API_URL = process.env.CRM_API_URL || process.env.CRM_WEBHOOK_URL || 'https://crm.isarva.in/api/leads';
-const CRM_API_KEY = process.env.CRM_API_KEY || '82a5b93bbb3e774daedb1267eeeeb9aae9272d2e7f43fa5a';
 const CRM_CATEGORY_ID = parseInt(process.env.CRM_CATEGORY_ID || '1', 10);
 const CRM_LEAD_SOURCE = parseInt(process.env.CRM_LEAD_SOURCE || '11', 10);
+
+function cleanField(value, maxLength = 200) {
+  return String(value ?? '').trim().slice(0, maxLength);
+}
 
 function formatMobileNumber(phone) {
   if (!phone) return '';
@@ -16,31 +21,46 @@ function formatMobileNumber(phone) {
   return `+${digitsOnly}`;
 }
 
+function isValidPhoneNumber(value) {
+  const raw = String(value || '').trim();
+  if (!raw || !/^[+\d][\d\s\-().]*$/.test(raw)) return false;
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length < 10 || digits.length > 15) return false;
+  if (/^(\d)\1+$/.test(digits)) return false;
+  return true;
+}
+
 async function sendToCrm(inquiryData) {
+  const crmApiKey = process.env.CRM_API_KEY;
+  if (!crmApiKey) {
+    console.warn('CRM_API_KEY is not configured; skipping external CRM sync.');
+    return { success: false, error: 'CRM integration not configured' };
+  }
+
   try {
-    const subject = inquiryData.subject || inquiryData.product || 'General Inquiry';
+    const subject = cleanField(inquiryData.subject || inquiryData.product, 120) || 'General Inquiry';
     const payload = {
       title: `Contact Request: ${subject}`,
-      description: inquiryData.message || '',
-      organization_name: inquiryData.company || inquiryData.name || '',
-      address: inquiryData.address || '',
-      website: inquiryData.website || '',
-      full_name: inquiryData.name,
-      email: inquiryData.email || '',
+      description: cleanField(inquiryData.message, 2000),
+      organization_name: cleanField(inquiryData.company || inquiryData.name, 160),
+      address: cleanField(inquiryData.address, 250),
+      website: cleanField(inquiryData.website, 200),
+      full_name: cleanField(inquiryData.name, 120),
+      email: cleanField(inquiryData.email, 160),
       mobile: formatMobileNumber(inquiryData.phone),
       categories: CRM_CATEGORY_ID,
-      lead_source: CRM_LEAD_SOURCE
+      lead_source: CRM_LEAD_SOURCE,
     };
 
     const res = await fetch(CRM_API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'X-Api-Key': CRM_API_KEY
+        Accept: 'application/json',
+        'X-Api-Key': crmApiKey,
       },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(10000)
+      signal: AbortSignal.timeout(10000),
     });
 
     const rawText = await res.text();
@@ -72,27 +92,50 @@ async function sendToCrm(inquiryData) {
 
 export async function POST(request) {
   try {
+    const ip = getClientIp(request);
+    const limit = checkRateLimit(`contact:${ip}`, 10, 10 * 60 * 1000);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { success: false, error: 'Too many requests. Please wait a few minutes and try again.' },
+        { status: 429, headers: { 'Retry-After': String(limit.retryAfterSeconds) } }
+      );
+    }
+
     const body = await request.json();
-    if (!body.name || !body.phone) {
+    const sanitized = {
+      ...body,
+      name: cleanField(body?.name, 120),
+      email: cleanField(body?.email, 160),
+      phone: cleanField(body?.phone, 30),
+      company: cleanField(body?.company, 160),
+      subject: cleanField(body?.subject, 120),
+      product: cleanField(body?.subject || body?.product, 120) || 'Contact Inquiry',
+      message: cleanField(body?.message, 2000),
+      address: cleanField(body?.address, 250),
+      website: cleanField(body?.website, 200),
+      source: 'Contact Page Clone',
+    };
+
+    if (!sanitized.name || !sanitized.phone) {
       return NextResponse.json({ success: false, error: 'Name and Phone number are required' }, { status: 400 });
+    }
+
+    if (!isValidPhoneNumber(sanitized.phone)) {
+      return NextResponse.json({ success: false, error: 'Please enter a valid phone number with 10–15 digits' }, { status: 400 });
     }
 
     // 1. Always record inquiry in PostgreSQL / content-store first
     let newInquiry = null;
     try {
-      newInquiry = await addInquiry({
-        ...body,
-        product: body.subject || body.product || 'Contact Inquiry',
-        source: 'Contact Page Clone'
-      });
+      newInquiry = await addInquiry(sanitized);
     } catch (localErr) {
       console.warn('Local contact inquiry save failed:', localErr.message);
     }
 
-    // 2. Sync to Isarva CRM (best-effort, non-blocking so inquiries succeed even if CRM is unconfigured)
+    // 2. Sync to Isarva CRM (best-effort, non-blocking)
     let crmResult = { success: false };
     try {
-      crmResult = await sendToCrm(body);
+      crmResult = await sendToCrm(sanitized);
       if (!crmResult.success) {
         console.warn('CRM sync notice (contact inquiry saved locally):', crmResult.error);
       }
@@ -104,11 +147,10 @@ export async function POST(request) {
       success: true,
       inquiry: newInquiry,
       crmSynced: Boolean(crmResult?.success),
-      crmLead: crmResult?.crmResponse?.lead || null
+      crmLead: crmResult?.crmResponse?.lead || null,
     });
   } catch (error) {
     console.error('Contact inquiry error:', error);
     return NextResponse.json({ success: false, error: 'Failed to record contact inquiry' }, { status: 500 });
   }
 }
-

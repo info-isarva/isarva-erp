@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
 import { getContent, updateContent } from '../../../lib/content-store';
 import { getDefaultContentForCountry } from '../../../lib/content';
+import { verifyAdminRequest } from '../../../lib/admin-auth';
 
 export const dynamic = 'force-dynamic';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'isarva2026';
 
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
@@ -14,12 +14,9 @@ export async function GET(request) {
 
 export async function POST(request) {
   try {
-    const authHeader = request.headers.get('authorization') || request.headers.get('x-admin-key');
-    const token = authHeader?.replace('Bearer ', '');
-
-    if (token !== ADMIN_PASSWORD) {
+    if (!(await verifyAdminRequest(request))) {
       return NextResponse.json(
-        { success: false, error: 'Unauthorized: Invalid Admin Password' },
+        { success: false, error: 'Unauthorized: Invalid Admin Session' },
         { status: 401 }
       );
     }
@@ -31,7 +28,12 @@ export async function POST(request) {
       const targetCountry = (country || 'IN').toUpperCase();
       const defaultContent = getDefaultContentForCountry(targetCountry);
       const updated = await updateContent(defaultContent, targetCountry);
-      return NextResponse.json({ success: true, message: `Successfully synced database with ${targetCountry} master content`, country: targetCountry, content: updated });
+      return NextResponse.json({
+        success: true,
+        message: `Successfully synced database with ${targetCountry} master content`,
+        country: targetCountry,
+        content: updated,
+      });
     }
 
     const body = await request.json();

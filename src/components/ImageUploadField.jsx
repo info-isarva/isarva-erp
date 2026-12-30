@@ -21,8 +21,9 @@ export default function ImageUploadField({
   const handleUpload = async (file) => {
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      setUploadError('Please select a valid image file (PNG, JPG, WebP, SVG, GIF).');
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'];
+    if (!allowedTypes.includes(file.type)) {
+      setUploadError('Please select a valid raster image file (PNG, JPG, WebP, GIF, or AVIF).');
       return;
     }
 
@@ -36,15 +37,12 @@ export default function ImageUploadField({
     setUploadSuccess(false);
 
     try {
-      const token = sessionStorage.getItem('isarva_admin_token') || 'isarva2026';
       const formData = new FormData();
       formData.append('file', file);
 
       const res = await fetch('/api/upload', {
         method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        credentials: 'same-origin',
         body: formData,
       });
 

@@ -1,18 +1,61 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { verifyAdminRequest } from '../../../lib/admin-auth';
 
 export const dynamic = 'force-dynamic';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'isarva2026';
+
+const ALLOWED_EXTENSIONS = {
+  'image/jpeg': ['.jpg', '.jpeg'],
+  'image/png': ['.png'],
+  'image/webp': ['.webp'],
+  'image/gif': ['.gif'],
+  'image/avif': ['.avif'],
+};
+
+function matchesImageMagicBytes(buffer, mimeType) {
+  if (!buffer || buffer.length < 12) return false;
+  switch (mimeType) {
+    case 'image/jpeg':
+      return buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+    case 'image/png':
+      return (
+        buffer[0] === 0x89 &&
+        buffer[1] === 0x50 &&
+        buffer[2] === 0x4e &&
+        buffer[3] === 0x47 &&
+        buffer[4] === 0x0d &&
+        buffer[5] === 0x0a &&
+        buffer[6] === 0x1a &&
+        buffer[7] === 0x0a
+      );
+    case 'image/gif':
+      return (
+        buffer[0] === 0x47 &&
+        buffer[1] === 0x49 &&
+        buffer[2] === 0x46 &&
+        buffer[3] === 0x38
+      );
+    case 'image/webp':
+      return (
+        buffer.subarray(0, 4).toString('ascii') === 'RIFF' &&
+        buffer.subarray(8, 12).toString('ascii') === 'WEBP'
+      );
+    case 'image/avif':
+      return (
+        buffer.subarray(4, 8).toString('ascii') === 'ftyp' &&
+        ['avif', 'avis', 'mif1'].includes(buffer.subarray(8, 12).toString('ascii'))
+      );
+    default:
+      return false;
+  }
+}
 
 export async function POST(request) {
   try {
-    const authHeader = request.headers.get('authorization') || request.headers.get('x-admin-key');
-    const token = authHeader?.replace('Bearer ', '');
-
-    if (token !== ADMIN_PASSWORD) {
+    if (!(await verifyAdminRequest(request))) {
       return NextResponse.json(
-        { success: false, error: 'Unauthorized: Invalid Admin Password' },
+        { success: false, error: 'Unauthorized: Invalid Admin Session' },
         { status: 401 }
       );
     }
@@ -27,11 +70,10 @@ export async function POST(request) {
       );
     }
 
-    // Validate mime type
-    const validTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml', 'image/gif', 'image/avif'];
-    if (!validTypes.includes(file.type)) {
+    // SVG is intentionally disallowed to prevent stored XSS scripts
+    if (!ALLOWED_EXTENSIONS[file.type]) {
       return NextResponse.json(
-        { success: false, error: 'Invalid file format. Please upload JPG, PNG, WebP, SVG, or GIF.' },
+        { success: false, error: 'Invalid file format. Please upload JPG, PNG, WebP, GIF, or AVIF.' },
         { status: 400 }
       );
     }
@@ -48,15 +90,24 @@ export async function POST(request) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Sanitize filename
-    const originalName = file.name || 'image.png';
-    const ext = path.extname(originalName).toLowerCase() || '.png';
-    const baseName = path.basename(originalName, ext)
+    if (!matchesImageMagicBytes(buffer, file.type)) {
+      return NextResponse.json(
+        { success: false, error: 'File content does not match the declared image format.' },
+        { status: 400 }
+      );
+    }
+
+    // Sanitize filename & enforce safe extension matching the validated MIME type
+    const originalName = file.name || 'image';
+    const rawExt = path.extname(originalName).toLowerCase();
+    const allowedExts = ALLOWED_EXTENSIONS[file.type];
+    const safeExt = allowedExts.includes(rawExt) ? rawExt : allowedExts[0];
+    const baseName = path.basename(originalName, rawExt)
       .toLowerCase()
       .replace(/[^a-z0-9_-]/g, '-')
       .replace(/-+/g, '-')
       .slice(0, 40);
-    const uniqueFileName = `${baseName || 'upload'}-${Date.now()}${ext}`;
+    const uniqueFileName = `${baseName || 'upload'}-${Date.now()}${safeExt}`;
 
     try {
       const uploadDir = path.join(process.cwd(), 'public', 'uploads');
@@ -85,7 +136,7 @@ export async function POST(request) {
   } catch (error) {
     console.error('Upload error:', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'File upload failed' },
+      { success: false, error: 'File upload failed' },
       { status: 500 }
     );
   }

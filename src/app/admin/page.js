@@ -127,42 +127,71 @@ export default function AdminCMS() {
   const [savedStatus, setSavedStatus] = useState('');
   const [isSaving, setIsSaving] = useState(false);
 
-  // Check saved session on load
+  // Check saved HttpOnly cookie session on load
   useEffect(() => {
-    const sessionAuth = sessionStorage.getItem('isarva_admin_session');
-    if (sessionAuth === 'true') {
-      setIsAuthenticated(true);
-      loadData();
+    let active = true;
+    // Clean up any legacy insecure token previously saved in sessionStorage
+    sessionStorage.removeItem('isarva_admin_session');
+    sessionStorage.removeItem('isarva_admin_token');
+
+    async function checkSession() {
+      try {
+        const res = await fetch('/api/admin/auth', { credentials: 'same-origin' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.authenticated && active) {
+            setIsAuthenticated(true);
+            loadData();
+          }
+        }
+      } catch {
+        // Stay on login screen
+      }
     }
+    checkSession();
+    return () => { active = false; };
   }, []);
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    const validPassword = process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'isarva2026';
-
-    if (passwordInput === validPassword) {
-      setIsAuthenticated(true);
-      sessionStorage.setItem('isarva_admin_session', 'true');
-      sessionStorage.setItem('isarva_admin_token', passwordInput);
-      setLoginError('');
-      loadData(passwordInput);
-    } else {
-      setLoginError('Invalid Administrator Passcode. Please try again.');
+    setLoginError('');
+    try {
+      const res = await fetch('/api/admin/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ password: passwordInput }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.authenticated) {
+        setIsAuthenticated(true);
+        setPasswordInput('');
+        setLoginError('');
+        loadData();
+      } else {
+        setLoginError(data?.error || 'Invalid Administrator Passcode. Please try again.');
+      }
+    } catch {
+      setLoginError('Unable to verify passcode right now. Please try again.');
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/admin/auth', { method: 'DELETE', credentials: 'same-origin' });
+    } catch {
+      // Ignore network errors on logout
+    }
     setIsAuthenticated(false);
-    sessionStorage.removeItem('isarva_admin_session');
-    sessionStorage.removeItem('isarva_admin_token');
     setPasswordInput('');
   };
 
-  const loadData = async (tokenOverride, countryOverride) => {
-    const token = tokenOverride || sessionStorage.getItem('isarva_admin_token') || 'isarva2026';
+  const loadData = async (_unused, countryOverride) => {
     const targetCountry = countryOverride || selectedCountry || 'IN';
     try {
-      const res = await fetch(`/api/content?country=${targetCountry}`);
+      const res = await fetch(`/api/content?country=${targetCountry}`, {
+        credentials: 'same-origin',
+      });
       if (res.ok) {
         const data = await res.json();
         if (data?.content) {
@@ -184,10 +213,12 @@ export default function AdminCMS() {
         setContent(getDefaultContentForCountry(targetCountry));
       }
       const inqRes = await fetch('/api/inquiries', {
-        headers: {
-          'Authorization': 'Bearer ' + token
-        }
+        credentials: 'same-origin',
       });
+      if (inqRes.status === 401) {
+        setIsAuthenticated(false);
+        return;
+      }
       if (inqRes.ok) {
         const inqData = await inqRes.json();
         if (inqData?.inquiries) setInquiries(inqData.inquiries);
@@ -359,16 +390,20 @@ export default function AdminCMS() {
   const handleSave = async () => {
     setIsSaving(true);
     setSavedStatus('Saving changes...');
-    const token = sessionStorage.getItem('isarva_admin_token') || 'isarva2026';
     try {
       const res = await fetch(`/api/content?country=${selectedCountry}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + token
         },
+        credentials: 'same-origin',
         body: JSON.stringify({ ...content, countryCode: selectedCountry })
       });
+      if (res.status === 401) {
+        setIsAuthenticated(false);
+        setSavedStatus('Session expired. Please sign in again.');
+        return;
+      }
       if (res.ok) {
         setSavedStatus(`✓ Saved ${selectedCountry === 'SA' ? 'Saudi Arabia' : 'India'} edition! Live site updated.`);
       } else {
@@ -389,14 +424,16 @@ export default function AdminCMS() {
     }
     setIsSaving(true);
     setSavedStatus('Syncing master content...');
-    const token = sessionStorage.getItem('isarva_admin_token') || 'isarva2026';
     try {
       const res = await fetch(`/api/content?country=${selectedCountry}&action=sync`, {
         method: 'POST',
-        headers: {
-          'Authorization': 'Bearer ' + token
-        }
+        credentials: 'same-origin',
       });
+      if (res.status === 401) {
+        setIsAuthenticated(false);
+        setSavedStatus('Session expired. Please sign in again.');
+        return;
+      }
       if (res.ok) {
         const data = await res.json();
         if (data?.content) setContent(data.content);

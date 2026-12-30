@@ -1,12 +1,16 @@
 import { NextResponse } from 'next/server';
 import { getInquiries, addInquiry } from '../../../lib/content-store';
+import { checkRateLimit, getClientIp, verifyAdminRequest } from '../../../lib/admin-auth';
 
 export const dynamic = 'force-dynamic';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'isarva2026';
+
 const CRM_API_URL = process.env.CRM_API_URL || process.env.CRM_WEBHOOK_URL || 'https://crm.isarva.in/api/leads';
-const CRM_API_KEY = process.env.CRM_API_KEY || '82a5b93bbb3e774daedb1267eeeeb9aae9272d2e7f43fa5a';
 const CRM_CATEGORY_ID = parseInt(process.env.CRM_CATEGORY_ID || '1', 10);
 const CRM_LEAD_SOURCE = parseInt(process.env.CRM_LEAD_SOURCE || '11', 10);
+
+function cleanField(value, maxLength = 200) {
+  return String(value ?? '').trim().slice(0, maxLength);
+}
 
 function formatMobileNumber(phone) {
   if (!phone) return '';
@@ -18,7 +22,7 @@ function formatMobileNumber(phone) {
 }
 
 function buildCrmTitle(inquiryData) {
-  const product = inquiryData.product || 'Product Inquiry';
+  const product = cleanField(inquiryData.product, 120) || 'Product Inquiry';
   const prefix = inquiryData.inquiryType === 'brochure' ? 'Brochure Request' : 'Demo Request';
   return `${prefix}: ${product}`;
 }
@@ -30,29 +34,35 @@ function resolveCategoryId(inquiryData) {
 }
 
 async function sendToCrm(inquiryData) {
+  const crmApiKey = process.env.CRM_API_KEY;
+  if (!crmApiKey) {
+    console.warn('CRM_API_KEY is not configured; skipping external CRM sync.');
+    return { success: false, error: 'CRM integration not configured' };
+  }
+
   try {
     const payload = {
       title: buildCrmTitle(inquiryData),
-      description: inquiryData.message || '',
-      organization_name: inquiryData.company || inquiryData.name || '',
-      address: inquiryData.address || '',
-      website: inquiryData.website || '',
-      full_name: inquiryData.name,
-      email: inquiryData.email || '',
+      description: cleanField(inquiryData.message, 2000),
+      organization_name: cleanField(inquiryData.company || inquiryData.name, 160),
+      address: cleanField(inquiryData.address, 250),
+      website: cleanField(inquiryData.website, 200),
+      full_name: cleanField(inquiryData.name, 120),
+      email: cleanField(inquiryData.email, 160),
       mobile: formatMobileNumber(inquiryData.phone),
       categories: resolveCategoryId(inquiryData),
-      lead_source: CRM_LEAD_SOURCE
+      lead_source: CRM_LEAD_SOURCE,
     };
 
     const res = await fetch(CRM_API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'X-Api-Key': CRM_API_KEY
+        Accept: 'application/json',
+        'X-Api-Key': crmApiKey,
       },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(10000)
+      signal: AbortSignal.timeout(10000),
     });
 
     const rawText = await res.text();
@@ -83,12 +93,9 @@ async function sendToCrm(inquiryData) {
 }
 
 export async function GET(request) {
-  const authHeader = request.headers.get('authorization') || request.headers.get('x-admin-key');
-  const token = authHeader?.replace('Bearer ', '');
-
-  if (token !== ADMIN_PASSWORD) {
+  if (!(await verifyAdminRequest(request))) {
     return NextResponse.json(
-      { success: false, error: 'Unauthorized: Invalid Admin Password' },
+      { success: false, error: 'Unauthorized: Invalid Admin Session' },
       { status: 401 }
     );
   }
@@ -108,22 +115,50 @@ function isValidPhoneNumber(value) {
 
 export async function POST(request) {
   try {
+    const ip = getClientIp(request);
+    const limit = checkRateLimit(`inquiry:${ip}`, 10, 10 * 60 * 1000);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { success: false, error: 'Too many requests. Please wait a few minutes and try again.' },
+        { status: 429, headers: { 'Retry-After': String(limit.retryAfterSeconds) } }
+      );
+    }
+
     const body = await request.json();
-    if (!body.name || !body.phone || !body.email || !body.company) {
+    const sanitized = {
+      ...body,
+      name: cleanField(body?.name, 120),
+      email: cleanField(body?.email, 160),
+      phone: cleanField(body?.phone, 30),
+      company: cleanField(body?.company, 160),
+      product: cleanField(body?.product, 120),
+      message: cleanField(body?.message, 2000),
+      address: cleanField(body?.address, 250),
+      website: cleanField(body?.website, 200),
+    };
+
+    if (!sanitized.name || !sanitized.phone || !sanitized.email || !sanitized.company) {
       return NextResponse.json(
         { success: false, error: 'Full name, email, phone, and company are required' },
         { status: 400 }
       );
     }
 
-    if (!isValidPhoneNumber(body.phone)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sanitized.email)) {
+      return NextResponse.json(
+        { success: false, error: 'Please enter a valid email address' },
+        { status: 400 }
+      );
+    }
+
+    if (!isValidPhoneNumber(sanitized.phone)) {
       return NextResponse.json(
         { success: false, error: 'Please enter a valid phone number with 10–15 digits' },
         { status: 400 }
       );
     }
 
-    if (!body.categoryId && !body.product) {
+    if (!body?.categoryId && !sanitized.product) {
       return NextResponse.json(
         { success: false, error: 'Please select a product category' },
         { status: 400 }
@@ -133,15 +168,15 @@ export async function POST(request) {
     // 1. Always record inquiry in PostgreSQL / content-store first
     let newInquiry = null;
     try {
-      newInquiry = await addInquiry(body);
+      newInquiry = await addInquiry(sanitized);
     } catch (localErr) {
       console.warn('Local inquiry save failed:', localErr.message);
     }
 
-    // 2. Sync to Isarva CRM (best-effort, non-blocking so customers are never rejected if CRM is unconfigured)
+    // 2. Sync to Isarva CRM (best-effort, non-blocking)
     let crmResult = { success: false };
     try {
-      crmResult = await sendToCrm(body);
+      crmResult = await sendToCrm(sanitized);
       if (!crmResult.success) {
         console.warn('CRM sync notice (lead saved locally):', crmResult.error);
       }
@@ -153,11 +188,10 @@ export async function POST(request) {
       success: true,
       inquiry: newInquiry,
       crmSynced: Boolean(crmResult?.success),
-      crmLead: crmResult?.crmResponse?.lead || null
+      crmLead: crmResult?.crmResponse?.lead || null,
     });
   } catch (error) {
     console.error('Inquiry submission error:', error);
     return NextResponse.json({ success: false, error: 'Failed to record inquiry' }, { status: 500 });
   }
 }
-
