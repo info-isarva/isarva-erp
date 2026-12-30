@@ -48,7 +48,12 @@ const SAUDI_DESCRIPTIONS = {
   billsoft: 'Complete financial management with VAT, ZATCA and multi-currency support.',
 };
 
-export default function ProductsSectionV3({ header, products, onOpenModal, country = 'IN' }) {
+// Saved in the content but not shown on the home page
+const HIDDEN_PRODUCTS = ['inventory-operations'];
+
+export default function ProductsSectionV3({ header, products: allProducts, onOpenModal, country = 'IN' }) {
+  const products = allProducts?.filter((product) => !HIDDEN_PRODUCTS.includes(product.id));
+
   // Helper to format image path
   const getImageUrl = (imagePath, fallbackPath) => {
     const src = imagePath || fallbackPath;

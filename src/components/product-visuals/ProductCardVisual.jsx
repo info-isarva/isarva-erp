@@ -104,7 +104,7 @@ const show = (on, d = 0, y = 4) => ({
   transition: `opacity .4s ease ${d}s, transform .45s ${EASE} ${d}s`,
 });
 
-// The app screen: starts inside the card and runs off its right and bottom edges.
+// The app screen, whole and centred in the card. The drawings use x 24–212, so they move 8 to the left.
 function Peek({ id, glow, label, svgRef, children }) {
   return (
     <svg
@@ -120,17 +120,12 @@ function Peek({ id, glow, label, svgRef, children }) {
           <feGaussianBlur stdDeviation="14" />
         </filter>
         <filter id={`pk-sh-${id}`} x="-10%" y="-12%" width="125%" height="135%">
-          <feDropShadow dx="0" dy="6" stdDeviation="7" floodColor="#0f172a" floodOpacity="0.10" />
+          <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodColor="#0f172a" floodOpacity="0.10" />
         </filter>
-        <linearGradient id={`pk-fade-${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
-          <stop offset="1" stopColor="#ffffff" />
-        </linearGradient>
       </defs>
-      <ellipse cx={128} cy={74} rx={82} ry={44} fill={glow} opacity={0.5} filter={`url(#pk-glow-${id})`} />
-      <rect x={16} y={14} width={230} height={150} rx={11} fill="#ffffff" stroke="#e2e8f0" filter={`url(#pk-sh-${id})`} />
-      {children}
-      <rect x={0} y={124} width={220} height={14} fill={`url(#pk-fade-${id})`} />
+      <ellipse cx={110} cy={74} rx={82} ry={44} fill={glow} opacity={0.5} filter={`url(#pk-glow-${id})`} />
+      <rect x={6} y={8} width={208} height={124} rx={11} fill="#ffffff" stroke="#e2e8f0" filter={`url(#pk-sh-${id})`} />
+      <g transform="translate(-8 -2)">{children}</g>
     </svg>
   );
 }
