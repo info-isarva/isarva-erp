@@ -2609,3 +2609,30 @@
   transform: perspective(1000px) translateY(5px) translateZ(0);
   box-shadow: 0 1px #ea580c, 0 4px 8px rgba(234, 88, 12, 0.3);
 }
+
+/* Closing banner steps (PreFooterCta): each icon lights up, then its line runs down to the next one */
+.demo-step-icon {
+  animation: demo-step-icon 9s ease-in-out calc(var(--step) * 1.3s) infinite backwards;
+}
+
+.demo-step-line {
+  animation: demo-step-line 9s ease-in-out calc(var(--step) * 1.3s + 0.4s) infinite backwards;
+}
+
+@keyframes demo-step-icon {
+  0%, 60%, 100% { opacity: 0; }
+  5%, 53% { opacity: 1; }
+}
+
+@keyframes demo-step-line {
+  0% { opacity: 1; transform: scaleY(0); }
+  10%, 49% { opacity: 1; transform: scaleY(1); }
+  56%, 100% { opacity: 0; transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-step-icon,
+  .demo-step-line {
+    animation: none;
+  }
+}
