@@ -18,9 +18,15 @@ import {
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { pointerAim } from './pointerAim';
 
 // Shared base of the 3D scenes: light, camera, drawing loop and clean-up.
 // Only import this from files that are loaded on demand: three.js must stay out of the first page load.
+
+// What a scene drawn in the background cannot read from the page itself (see scene.worker.js).
+let host = null;
+export const setHost = (next) => { host = next; };
+export const sceneFont = () => host?.font || getComputedStyle(document.body).fontFamily;
 
 export const v = (x, y, z) => new Vector3(x, y, z);
 
@@ -43,7 +49,7 @@ export function ball(radius, material, x = 0, y = 0, z = 0) {
 
 // A texture painted with the 2D canvas; call `paint` again to change it.
 export function paintedTexture(width, height, draw) {
-  const canvas = document.createElement('canvas');
+  const canvas = host ? new OffscreenCanvas(width, height) : document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
@@ -127,6 +133,10 @@ export function softShadow() {
 }
 
 export function loadMark(onReady) {
+  if (host) {
+    if (host.mark) onReady(host.mark);
+    return;
+  }
   const image = new Image();
   image.onload = () => onReady(image);
   image.src = '/images/isarva-mark.svg';
@@ -134,18 +144,22 @@ export function loadMark(onReady) {
 
 /**
  * Sets up the scene inside `container`. Throws when the browser has no WebGL.
+ * In the background `container` is a stand-in with its own `canvas`, which passes size and mouse on to `handlers`.
  * `view`: { fov, distance, height, lookY }. `update(dt, time)` moves things, `resize(size)` places them.
  * `fps` limits the drawings per second and `pixels` ([least, most] per screen pixel) the sharpness, for large scenes.
  * `onRest` is called when the device is too slow for motion: from then on `update` must draw the still picture.
  */
 export function createStage(container, { still = false, view, fps = 0, pixels = [1.5, 2], update, resize, onRest }) {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+  const inPage = !container.canvas;
+  const renderer = new WebGLRenderer({ canvas: container.canvas || undefined, antialias: true, alpha: true, powerPreference: 'low-power' });
   // Drawn a little larger than the screen needs, so small writing stays sharp
-  const pixelRatio = MathUtils.clamp(window.devicePixelRatio || 1, ...pixels);
+  const pixelRatio = MathUtils.clamp((inPage ? window.devicePixelRatio : container.pixelRatio) || 1, ...pixels);
   renderer.setPixelRatio(pixelRatio);
   renderer.toneMapping = NeutralToneMapping;
-  renderer.domElement.style.display = 'block';
-  container.appendChild(renderer.domElement);
+  if (inPage) {
+    renderer.domElement.style.display = 'block';
+    container.appendChild(renderer.domElement);
+  }
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
@@ -190,7 +204,7 @@ export function createStage(container, { still = false, view, fps = 0, pixels = 
     still = true;
     running = false;
     cancelAnimationFrame(frame);
-    window.removeEventListener('pointermove', handlePointer);
+    if (inPage) window.removeEventListener('pointermove', handlePointer);
     onRest?.();
     step(1);
     draw();
@@ -228,7 +242,7 @@ export function createStage(container, { still = false, view, fps = 0, pixels = 
   const fit = () => {
     const { clientWidth: width, clientHeight: height } = container;
     if (!width || !height) return;
-    renderer.setSize(width, height);
+    renderer.setSize(width, height, inPage);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     const half = Math.tan(MathUtils.degToRad(view.fov / 2)) * view.distance * camera.aspect;
@@ -237,15 +251,16 @@ export function createStage(container, { still = false, view, fps = 0, pixels = 
     draw();
   };
 
-  const handlePointer = (event) => {
-    if (event.pointerType === 'touch') return;
-    const box = container.getBoundingClientRect();
+  const point = ({ x, y }) => {
     pointer.seen = true;
-    pointer.x = MathUtils.clamp((event.clientX - (box.left + box.width * 0.4)) / (window.innerWidth * 0.5), -1, 1);
-    pointer.y = MathUtils.clamp((event.clientY - (box.top + box.height * 0.4)) / (window.innerHeight * 0.5), -1, 1);
+    pointer.x = x;
+    pointer.y = y;
+  };
+  const handlePointer = (event) => {
+    if (event.pointerType !== 'touch') point(pointerAim(container, event));
   };
 
-  const observer = new ResizeObserver(fit);
+  const observer = inPage ? new ResizeObserver(fit) : null;
 
   return {
     scene,
@@ -256,9 +271,10 @@ export function createStage(container, { still = false, view, fps = 0, pixels = 
       // Prepare everything now, also what appears later, so nothing has to load in the middle of scrolling
       renderer.compile(scene, camera);
       scene.traverse(({ material }) => material?.map && renderer.initTexture(material.map));
-      observer.observe(container);
+      if (inPage) observer.observe(container);
+      else container.handlers = { fit, point };
       fit();
-      if (!still) window.addEventListener('pointermove', handlePointer, { passive: true });
+      if (inPage && !still) window.addEventListener('pointermove', handlePointer, { passive: true });
     },
     // For changes that arrive later, such as the logo.
     refresh() {
@@ -278,8 +294,8 @@ export function createStage(container, { still = false, view, fps = 0, pixels = 
       disposed = true;
       running = false;
       cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener('pointermove', handlePointer);
+      observer?.disconnect();
+      if (inPage) window.removeEventListener('pointermove', handlePointer);
       scene.traverse((item) => {
         item.geometry?.dispose();
         [item.material].flat().forEach((material) => {
@@ -290,7 +306,7 @@ export function createStage(container, { still = false, view, fps = 0, pixels = 
       environment.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
-      renderer.domElement.remove();
+      if (inPage) renderer.domElement.remove();
     },
   };
 }

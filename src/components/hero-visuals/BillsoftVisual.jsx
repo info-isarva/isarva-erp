@@ -4,14 +4,13 @@ import React, { useCallback, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
 import { PackageCheck, Send } from 'lucide-react';
 import Scene3D from '../scene3d/Scene3D';
+import { workerScene } from '../scene3d/workerScene';
 import FloatingBadge from '../billsoft/billing/FloatingBadge';
 import BillsoftInvoiceVisual from './BillsoftInvoiceVisual';
 
 // Hero slide "BillSoft": the 3D billing counter from the BillSoft page, timed to finish within one slide.
-const loadCounter = () =>
-  import('../billsoft/billing/billingCounter').then(
-    (scene) => (container, options) => scene.createBillingCounter(container, { ...options, banner: true }),
-  );
+const POSTER = '/images/home/counter-in.webp';
+const loadCounter = workerScene('counter', { banner: true, settled: true }, () => import('../billsoft/billing/billingCounter').then((scene) => scene.createBillingCounter));
 
 function CounterVisual({ active, label }) {
   const ref = useRef(null);
@@ -26,6 +25,7 @@ function CounterVisual({ active, label }) {
       </span>
       <Scene3D
         load={loadCounter}
+        poster={POSTER}
         running={active && inView}
         onEvent={handleEvent}
         // Browsers without 3D get the drawn invoice instead

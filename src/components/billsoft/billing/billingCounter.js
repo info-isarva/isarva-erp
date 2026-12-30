@@ -13,7 +13,7 @@ import {
   RingGeometry,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { ball, createBaker, createStage, ease, loadMark, paintedTexture, softShadow } from '../../scene3d/stage3d';
+import { ball, createBaker, createStage, ease, loadMark, paintedTexture, sceneFont, softShadow } from '../../scene3d/stage3d';
 
 // The 3D billing counter: products are scanned, the bill adds up on the screen, the invoice prints.
 // This file is loaded on demand: three.js must stay out of the first page load.
@@ -304,8 +304,8 @@ function buildBackdrop(font) {
  * `onEvent` is told about 'scan' and 'invoice'.
  * `banner` is for the home slider, which has its own circle behind: plays faster and starts over on every visit.
  */
-export function createBillingCounter(container, { still = false, banner = false, onEvent } = {}) {
-  const font = getComputedStyle(document.body).fontFamily;
+export function createBillingCounter(container, { still = false, banner = false, settled = false, onEvent } = {}) {
+  const font = sceneFont();
   const materials = {
     white: standard('#f8fafc', 0.3),
     slab: standard('#dbe7f8', 0.25),
@@ -401,7 +401,7 @@ export function createBillingCounter(container, { still = false, banner = false,
 
     turn = ease(turn, stage.pointer.seen ? stage.pointer.x * 0.14 : Math.sin(time * 0.5) * 0.05, 4, dt);
     turntable.rotation.y = -0.26 + turn;
-    const enter = still ? 1 : smooth(part(time, 0, 0.8));
+    const enter = still || settled ? 1 : smooth(part(time, 0, 0.8));
     turntable.position.y = (enter - 1) * 0.8;
   };
 

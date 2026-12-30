@@ -11,7 +11,7 @@ import {
   TorusGeometry,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { ball, createBaker, createStage, ease, loadMark, paintedTexture, softShadow } from './stage3d';
+import { ball, createBaker, createStage, ease, loadMark, paintedTexture, sceneFont, softShadow } from './stage3d';
 
 // The 3D business town: one bill at the shop or the café reaches every other building through Isarva.
 // This file is loaded on demand: three.js must stay out of the first page load.
@@ -267,9 +267,9 @@ function buildRoad(m, [x, z]) {
   return { road, run };
 }
 
-/** Draws the town inside `container`. Throws when the browser has no WebGL. */
-export function createBusinessTown(container, { still = false, country = 'IN' } = {}) {
-  const font = getComputedStyle(document.body).fontFamily;
+/** Draws the town inside `container`. Throws when the browser has no WebGL. `settled`: it does not rise into place. */
+export function createBusinessTown(container, { still = false, settled = false, country = 'IN' } = {}) {
+  const font = sceneFont();
   const money = MONEY[country] || MONEY.IN;
   const m = {
     grass: standard('#5fb088', 0.85),
@@ -432,7 +432,7 @@ export function createBusinessTown(container, { still = false, country = 'IN' } 
 
     sway = ease(sway, stage.pointer.seen ? stage.pointer.x * 0.16 : Math.sin(time * 0.45) * 0.07, 4, dt);
     town.rotation.y = sway;
-    const enter = still ? 1 : smooth(part(time, 0, 0.8));
+    const enter = still || settled ? 1 : smooth(part(time, 0, 0.8));
     town.position.y = (enter - 1) * 0.7 + Math.sin(time * 1.1) * 0.04;
   };
 

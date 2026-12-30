@@ -15,9 +15,10 @@ function whenIdle(run) {
 
 /**
  * Fills its parent with a 3D scene that is downloaded only when it is about to be seen.
+ * `poster` is a picture of the same scene, shown until the scene itself is ready.
  * `load` resolves to a function (container, options) => controls; keep it outside the component.
  */
-export default function Scene3D({ load, running, mood, onEvent, fallback = null }) {
+export default function Scene3D({ load, running, mood, onEvent, fallback = null, poster }) {
   const holder = useRef(null);
   const controls = useRef(null);
   const latest = useRef({ running, mood, onEvent });
@@ -41,11 +42,15 @@ export default function Scene3D({ load, running, mood, onEvent, fallback = null 
           const scene = create(holder.current, {
             still: Boolean(reduced),
             onEvent: (name) => latest.current.onEvent?.(name),
+            onFail: () => !cancelled && setStatus('failed'),
           });
           controls.current = scene;
           if (latest.current.mood) scene.setMood(latest.current.mood);
           scene.setRunning(latest.current.running);
-          setStatus('ready');
+          // Scenes drawn in the background need a moment before their first picture
+          Promise.resolve(scene.ready).then(() => {
+            if (!cancelled) setStatus((now) => (now === 'failed' ? now : 'ready'));
+          });
         })
         .catch(() => {
           if (!cancelled) setStatus('failed');
@@ -61,6 +66,15 @@ export default function Scene3D({ load, running, mood, onEvent, fallback = null 
 
   return (
     <>
+      {poster && status !== 'failed' && (
+        <img
+          src={poster}
+          alt=""
+          width="1000"
+          height="1000"
+          className={`absolute inset-0 h-full w-full object-contain transition-opacity delay-300 duration-300 ${status === 'ready' ? 'opacity-0' : 'opacity-100'}`}
+        />
+      )}
       <div
         ref={holder}
         className={`absolute inset-0 transition-opacity duration-500 ${status === 'ready' ? 'opacity-100' : 'opacity-0'}`}
