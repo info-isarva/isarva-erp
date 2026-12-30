@@ -1,10 +1,14 @@
 import ErpFeaturesPageContent from '../../components/erp-features/ErpFeaturesPageContent';
+import { getSiteDetails } from '../../lib/content-store';
 
 const title = 'ERP Features – Everything Your Business Needs | ISARVA ERP';
 const description =
   'Explore ISARVA ERP features: accounting, inventory, manufacturing, sales CRM, HRMS payroll and multi-branch control on one platform, GST & ZATCA ready.';
 const url = 'https://www.isarvaerp.com/erp-features';
 const ogImage = '/images/erp-features/erp-features-og.jpg'; // 1200×630
+
+// Details saved in /admin show here within about a minute.
+export const revalidate = 60;
 
 export const metadata = {
   title,
@@ -66,14 +70,16 @@ const jsonLd = {
   ]
 };
 
-export default function ErpFeaturesPage() {
+export default async function ErpFeaturesPage() {
+  const siteDetails = await getSiteDetails();
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
-      <ErpFeaturesPageContent />
+      <ErpFeaturesPageContent siteDetails={siteDetails} />
     </>
   );
 }

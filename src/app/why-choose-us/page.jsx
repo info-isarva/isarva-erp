@@ -1,5 +1,9 @@
 import React from 'react';
 import WhyChooseUsContent from '../../components/why-choose-us/WhyChooseUsContent';
+import { getSiteDetails } from '../../lib/content-store';
+
+// Details saved in /admin show here within about a minute.
+export const revalidate = 60;
 
 export const metadata = {
   title: 'Why Choose ISARVA ERP – GST & ZATCA Ready Cloud ERP',
@@ -106,14 +110,16 @@ const jsonLd = {
   ],
 };
 
-export default function WhyChooseUsPage() {
+export default async function WhyChooseUsPage() {
+  const siteDetails = await getSiteDetails();
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <WhyChooseUsContent initialCountry="IN" />
+      <WhyChooseUsContent siteDetails={siteDetails} />
     </>
   );
 }

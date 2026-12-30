@@ -1,9 +1,13 @@
 import PricingPageContent from '../../components/pricing/PricingPageContent';
+import { getSiteDetails } from '../../lib/content-store';
 
 const title = 'ISARVA ERP Pricing – POS, BillSoft, HRMS & CRM Plans';
 const description =
   'Compare ISARVA ERP plans for Restaurant POS, BillSoft accounting, HRMS payroll and CRM. No per-user penalty, GST & ZATCA ready, with a Full Suite bundle.';
 const url = 'https://www.isarvaerp.com/pricing';
+
+// Details saved in /admin show here within about a minute.
+export const revalidate = 60;
 
 export const metadata = {
   title,
@@ -37,6 +41,8 @@ export const metadata = {
   }
 };
 
-export default function PricingPage() {
-  return <PricingPageContent initialCountry="IN" />;
+export default async function PricingPage() {
+  const siteDetails = await getSiteDetails();
+
+  return <PricingPageContent siteDetails={siteDetails} />;
 }

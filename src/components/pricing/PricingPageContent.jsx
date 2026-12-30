@@ -11,12 +11,11 @@ import PricingPlans from './PricingPlans';
 import PricingComparison from './PricingComparison';
 import PricingIncluded from './PricingIncluded';
 import PricingAddons from './PricingAddons';
-import { getDefaultContentForCountry } from '../../lib/content';
 import { PRICING_PRODUCTS, PRICING_FAQS } from '../../lib/content/pricing';
 
-export default function PricingPageContent({ initialCountry = 'IN' }) {
-  const [countryCode, setCountryCode] = useState(initialCountry);
-  const [content, setContent] = useState(() => getDefaultContentForCountry(initialCountry));
+export default function PricingPageContent({ siteDetails }) {
+  const [countryCode, setCountryCode] = useState('IN');
+  const content = siteDetails[countryCode];
   const [billing, setBilling] = useState('yearly');
   const [activeProductId, setActiveProductId] = useState(PRICING_PRODUCTS[0].id);
   const [modalState, setModalState] = useState({ isOpen: false, type: 'demo', selectedProduct: '' });
@@ -41,26 +40,6 @@ export default function PricingPageContent({ initialCountry = 'IN' }) {
     }
   }, []);
 
-  // Load CMS content (navbar/footer details) for the current country
-  useEffect(() => {
-    let isMounted = true;
-    async function loadContent() {
-      try {
-        const res = await fetch(`/api/content?country=${countryCode}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data?.content && isMounted) setContent(data.content);
-        }
-      } catch {
-        if (isMounted) setContent(getDefaultContentForCountry(countryCode));
-      }
-    }
-    loadContent();
-    return () => {
-      isMounted = false;
-    };
-  }, [countryCode]);
-
   // Switch region in place: pricing only changes currency and tax note
   const handleCountryChange = (countryObj) => {
     const code = countryObj?.code === 'SA' ? 'SA' : 'IN';
@@ -70,7 +49,6 @@ export default function PricingPageContent({ initialCountry = 'IN' }) {
       /* ignore */
     }
     setCountryCode(code);
-    setContent(getDefaultContentForCountry(code));
   };
 
   const currentCountry = content?.countries?.find((c) => c.code === countryCode) || {

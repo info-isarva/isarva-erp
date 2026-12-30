@@ -52,6 +52,13 @@ export async function getContent(countryCode = 'IN') {
   return memoryStore[code] || defaultForCountry;
 }
 
+// Only what the shared header and footer need, for both countries, so pages stay light
+export async function getSiteDetails() {
+  const [india, saudi] = await Promise.all([getContent('IN'), getContent('SA')]);
+  const pick = ({ countries, meta }) => ({ countries, meta: { phone: meta?.phone, email: meta?.email } });
+  return { IN: pick(india), SA: pick(saudi) };
+}
+
 export async function updateContent(newContent, countryCode = 'IN') {
   const code = (countryCode || newContent?.countryCode || 'IN').toUpperCase();
   const defaultForCountry = getDefaultContentForCountry(code);

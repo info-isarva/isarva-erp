@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
@@ -9,35 +9,16 @@ import ErpFeaturesHero from './ErpFeaturesHero';
 import ErpFeaturesGrid from './ErpFeaturesGrid';
 import ErpBusinessControl from './ErpBusinessControl';
 import ErpReadyCta from './ErpReadyCta';
-import { getDefaultContentForCountry } from '../../lib/content';
 
-export default function ErpFeaturesPageContent() {
+export default function ErpFeaturesPageContent({ siteDetails }) {
   const router = useRouter();
-  const [content, setContent] = useState(() => getDefaultContentForCountry('IN'));
   const [countryCode, setCountryCode] = useState('IN');
+  const content = siteDetails[countryCode];
   const [modalState, setModalState] = useState({
     isOpen: false,
     type: 'started',
     selectedProduct: '',
   });
-
-  // Load dynamic CMS content
-  useEffect(() => {
-    let isMounted = true;
-    async function loadContent() {
-      try {
-        const res = await fetch(`/api/content?country=${countryCode}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data?.content && isMounted) setContent(data.content);
-        }
-      } catch {
-        // fall back to default content already set
-      }
-    }
-    loadContent();
-    return () => { isMounted = false; };
-  }, [countryCode]);
 
   const currentCountry =
     content?.countries?.find((c) => c.code === countryCode) || {
@@ -46,7 +27,7 @@ export default function ErpFeaturesPageContent() {
     };
 
   const handleCountryChange = (countryObj) => {
-    const code = countryObj?.code || 'IN';
+    const code = countryObj?.code === 'SA' ? 'SA' : 'IN';
     if (typeof window !== 'undefined') {
       localStorage.setItem('isarva_country', code);
     }
