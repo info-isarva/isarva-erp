@@ -4,10 +4,11 @@ import React, { useRef } from 'react';
 import Image from 'next/image';
 import { useInView } from 'framer-motion';
 import Scene3D from '../scene3d/Scene3D';
+import { workerScene } from '../scene3d/workerScene';
 
-const restaurant = (country) => () =>
-  import('./scene/restaurantScene').then((scene) => (container, options) => scene.createRestaurant(container, { ...options, country }));
+const restaurant = (country) => workerScene('restaurant', { country, settled: true }, () => import('./scene/restaurantScene').then((scene) => scene.createRestaurant));
 const LOAD = { IN: restaurant('IN'), SA: restaurant('SA') };
+const POSTER = { IN: '/images/pos/restaurant-3d.webp', SA: '/images/pos/restaurant-3d-sa.webp' };
 
 // Fills its parent, which must be positioned.
 export default function RestaurantScene({ country = 'IN', mood = 'open' }) {
@@ -23,6 +24,7 @@ export default function RestaurantScene({ country = 'IN', mood = 'open' }) {
       <Scene3D
         key={country}
         load={LOAD[country] || LOAD.IN}
+        poster={POSTER[country] || POSTER.IN}
         running={inView}
         mood={mood}
         // Browsers without 3D get a picture instead

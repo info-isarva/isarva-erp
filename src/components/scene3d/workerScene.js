@@ -58,6 +58,7 @@ export function workerScene(name, sceneOptions, loadInPage) {
     holder.appendChild(canvas);
     const worker = new Worker(new URL('./scene.worker.js', import.meta.url), { type: 'module' });
     let running = false;
+    let mood = null;
     let disposed = false;
     let backup = null;
     let done;
@@ -81,6 +82,7 @@ export function workerScene(name, sceneOptions, loadInPage) {
         .then((createInPage) => {
           if (disposed) return null;
           const scene = createInPage(holder, { still, onEvent });
+          if (mood) scene.setMood?.(mood);
           scene.setRunning(running);
           done();
           return scene;
@@ -119,6 +121,11 @@ export function workerScene(name, sceneOptions, loadInPage) {
         running = next;
         if (backup) backup.then((scene) => scene?.setRunning(next));
         else worker.postMessage({ type: 'run', running: next });
+      },
+      setMood(next) {
+        mood = next;
+        if (backup) backup.then((scene) => scene?.setMood?.(next));
+        else worker.postMessage({ type: 'mood', mood: next });
       },
       dispose() {
         disposed = true;

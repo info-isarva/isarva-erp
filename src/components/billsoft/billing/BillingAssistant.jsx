@@ -21,6 +21,7 @@ import {
   Waypoints,
 } from 'lucide-react';
 import Scene3D from '../../scene3d/Scene3D';
+import { workerScene } from '../../scene3d/workerScene';
 import { Reveal, useLoop } from './shared';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -85,7 +86,7 @@ const MCP_POINTS = [
   ['Works with your setup:', 'your IT team or provider sets it up once.'],
 ];
 
-const loadRobot = () => import('./assistantRobot').then((scene) => scene.createAssistantRobot);
+const loadRobot = workerScene('robot', {}, () => import('./assistantRobot').then((scene) => scene.createAssistantRobot));
 
 function SpeechBubble({ mood }) {
   return (

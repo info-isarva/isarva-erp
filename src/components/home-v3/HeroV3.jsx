@@ -513,12 +513,14 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
                     }`}
                   style={isActive ? undefined : { transition: 'none' }}
                   aria-hidden={!isActive}
+                  inert={!isActive}
                 >
                   {/* Category Eyebrow Tag */}
                   <div className="inline-block">
                     <span
                       className="section-eyebrow transition-colors duration-300"
-                      style={{ color: slide.themeColor }}
+                      // A deeper shade, so the small label is easy to read on the coloured sky
+                      style={{ color: `color-mix(in srgb, ${slide.themeColor} 68%, #0f172a)` }}
                     >
                       {slide.badge}
                     </span>
@@ -704,6 +706,7 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
                         }`}
                       style={isActive ? undefined : { transition: 'none' }}
                       aria-hidden={!isActive}
+                      inert={!isActive}
                     >
                       {/* Slide Image */}
                       {loadedSlides.has(index) && CODED_VISUALS[slide.image] && (() => {
@@ -736,7 +739,7 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
                         <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-lg shadow-slate-900/10">
                           {slide.floatingMetric1.flag ? (
                             <FlagIcon country={slide.floatingMetric1.flag} className="w-4 h-3.5 rounded-xs shadow-2xs" />
-                          ) : (
+                      ) : (
                             <span
                               className="w-2 h-2 rounded-full animate-pulse"
                               style={{ backgroundColor: slide.themeColor }}
@@ -816,10 +819,10 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
             </div>
 
             {/* Slider Navigation Bar (Dots & Active Product Pill) */}
-            <div className="flex items-center justify-center w-full mt-3.5 px-1.5">
+            <div className="flex items-center justify-center w-full mt-1.5 px-1.5">
 
               {/* Dot Indicators */}
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center">
                 {slides.map((slide, idx) => (
                   <button
                     key={slide.id}
@@ -829,14 +832,18 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
                       pauseAutoSlide();
                     }}
                     aria-label={`Go to slide ${idx + 1}`}
-                    className={`h-2 rounded-full transition-all duration-300 ${idx === activeSlideIndex
-                      ? 'w-7 shadow-xs'
-                      : 'w-2 bg-slate-300 hover:bg-slate-400'
-                      }`}
-                    style={{
-                      backgroundColor: idx === activeSlideIndex ? currentSlide.themeColor : undefined
-                    }}
-                  />
+                    className="group flex h-6 min-w-6 items-center justify-center px-1"
+                  >
+                    <span
+                      className={`h-2 rounded-full transition-all duration-300 ${idx === activeSlideIndex
+                        ? 'w-7 shadow-xs'
+                        : 'w-2 bg-slate-300 group-hover:bg-slate-400'
+                        }`}
+                      style={{
+                        backgroundColor: idx === activeSlideIndex ? currentSlide.themeColor : undefined
+                      }}
+                    />
+                  </button>
                 ))}
               </div>
             </div>

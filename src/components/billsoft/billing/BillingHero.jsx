@@ -5,10 +5,11 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { ArrowRight, BarChart3, Building2, FileText, PackageCheck, Send, Zap } from 'lucide-react';
 import Scene3D from '../../scene3d/Scene3D';
+import { workerScene } from '../../scene3d/workerScene';
 import FloatingBadge from './FloatingBadge';
 import { Badge, DotBackground, Reveal, ScreenFrame, useLoop } from './shared';
 
-const loadCounter = () => import('./billingCounter').then((scene) => scene.createBillingCounter);
+const loadCounter = workerScene('counter', { settled: true }, () => import('./billingCounter').then((scene) => scene.createBillingCounter));
 
 const PILLS = [
   { text: 'Multi-Branch Ready', tone: 'border-emerald-200 bg-emerald-50 text-emerald-800', dot: 'bg-emerald-600' },
@@ -94,6 +95,7 @@ export default function BillingHero({ onOpenDemoModal, onOpenBrochureModal }) {
             <span className="sr-only">A billing counter scanning products, adding up the bill and printing a GST invoice.</span>
             <Scene3D
               load={loadCounter}
+              poster="/images/billsoft/counter-3d.webp"
               running={looping}
               onEvent={handleEvent}
               fallback={

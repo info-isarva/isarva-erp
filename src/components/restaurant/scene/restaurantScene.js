@@ -1,5 +1,5 @@
 import { Color, Group, MathUtils, PointLight, Vector3 } from 'three';
-import { createBaker, createStage, ease, loadMark, paintedTexture } from '../../scene3d/stage3d';
+import { createBaker, createStage, ease, loadMark, paintedTexture, sceneFont } from '../../scene3d/stage3d';
 import {
   ball, box, bubble, counter, counterScreen, createMaterials, drinksBar, glow, guests, kitchenScreen, lamp, meals, patch, person, picture, plant, plate, scooter, shelves,
   stove, table, tileFloor, tube, woodFloor,
@@ -145,8 +145,8 @@ function buildRoom(m) {
 }
 
 /** Draws the restaurant inside `container`. Throws when the browser has no WebGL. */
-export function createRestaurant(container, { still = false, country = 'IN' } = {}) {
-  const font = getComputedStyle(document.body).fontFamily;
+export function createRestaurant(container, { still = false, settled = false, country = 'IN' } = {}) {
+  const font = sceneFont();
   const money = MONEY[country] || MONEY.IN;
   const m = createMaterials();
   const world = new Group();
@@ -459,7 +459,7 @@ export function createRestaurant(container, { still = false, country = 'IN' } = 
     zoom = MathUtils.lerp(zoom, view.zoom, settle);
     base = MathUtils.lerp(base, view.turn, settle);
     turn = still ? base : base + ease(turn - base, stage.pointer.seen ? stage.pointer.x * 0.16 : Math.sin(clock * 0.3) * 0.08, 3, dt);
-    const enter = still ? 1 : smooth(part(time, 0, 1));
+    const enter = still || settled ? 1 : smooth(part(time, 0, 1));
     world.rotation.y = turn + (enter - 1) * 0.5;
     world.scale.setScalar(fit * zoom * (0.86 + enter * 0.14));
     world.position.copy(middle).multiplyScalar(-world.scale.x).applyAxisAngle(world.up, world.rotation.y);

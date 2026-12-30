@@ -68,38 +68,40 @@ export default function MainPageContent({ countryCode, content }) {
         onOpenModal={handleOpenModal}
       />
 
-      {/* Hero Section */}
-      <HeroV3
-        hero={content.hero}
-        products={content.products}
-        onOpenModal={handleOpenModal}
-      />
+      <main>
+        {/* Hero Section */}
+        <HeroV3
+          hero={content.hero}
+          products={content.products}
+          onOpenModal={handleOpenModal}
+        />
 
-      {/* 4 Products Section */}
-      <ProductsSectionV3
-        header={content?.productsHeader}
-        products={content.products}
-        onOpenModal={handleOpenModal}
-        country={countryCode}
-      />
+        {/* 4 Products Section */}
+        <ProductsSectionV3
+          header={content?.productsHeader}
+          products={content.products}
+          onOpenModal={handleOpenModal}
+          country={countryCode}
+        />
 
-      {/* Why Choose ERP Section */}
-      <WhyChooseSection whyChoose={content.whyChoose} />
+        {/* Why Choose ERP Section */}
+        <WhyChooseSection whyChoose={content.whyChoose} />
 
-      {/* Regional Statutory Compliance (GST for India / ZATCA for Saudi Arabia) */}
-      <ComplianceSection
-        countryCode={countryCode}
-        data={content.gstSection}
-      />
+        {/* Regional Statutory Compliance (GST for India / ZATCA for Saudi Arabia) */}
+        <ComplianceSection
+          countryCode={countryCode}
+          data={content.gstSection}
+        />
 
-      {/* Industries Served Section */}
-      <IndustriesSection industries={content.industries} />
+        {/* Industries Served Section */}
+        <IndustriesSection industries={content.industries} />
 
-      {/* Customer Testimonials Section (Hidden) */}
-      {/* <TestimonialsSection testimonials={content.testimonials} /> */}
+        {/* Customer Testimonials Section (Hidden) */}
+        {/* <TestimonialsSection testimonials={content.testimonials} /> */}
 
-      {/* Frequently Asked Questions Accordion */}
-      <FaqSection faqs={content.faqs} />
+        {/* Frequently Asked Questions Accordion */}
+        <FaqSection faqs={content.faqs} />
+      </main>
 
       {/* Global Footer with Live Country Switcher */}
       <Footer
