@@ -10,11 +10,19 @@ import { useBeats } from './shared';
 const SPRING = { type: 'spring', stiffness: 100, damping: 16 };
 const SOFT = { duration: 0.4, ease: [0.22, 1, 0.36, 1] };
 
+// Step numbers; same order as STEPS in BillingSales.jsx.
+const ORDER = 2;
+const CHALLAN = 3;
+const INVOICE = 4;
+const RETURN = 5;
+const PAYMENT = 6;
+
 // Row: [label, amount, beat it appears on]. Total: amount for each beat, the last one stays.
 const DOCS = [
   { title: 'Quotation', rows: [['Rice × 10', '₹4,000', 0], ['Oil × 5', '₹1,000', 0]], label: 'Total', totals: ['₹5,000'], done: ['Approved', 2] },
   { title: 'Proforma', rows: [['Rice × 10', '₹4,000', 0], ['Oil × 5', '₹1,000', 0], ['GST 5%', '₹250', 1]], label: 'Total', totals: ['₹5,000', '₹5,250'], done: ['Details kept', 2] },
   { title: 'Sales Order', rows: [['Rice × 10', '₹4,000', 0], ['Oil × 5', '₹1,000', 0], ['GST 5%', '₹250', 0]], label: 'Total', totals: ['₹5,250'], done: ['Packed', 3], ticks: true },
+  { title: 'Delivery Challan', rows: [['Rice', '10 of 10', 0], ['Oil', '5 of 5', 0]], label: 'Invoice', totals: ['Later'], done: ['Stock updated', 2] },
   { title: 'Tax Invoice', rows: [['Rice × 10', '₹4,000', 1], ['Oil × 5', '₹1,000', 1], ['GST 5%', '₹250', 2]], label: 'Total', totals: ['', '₹5,000', '₹5,250'], done: ['Sent', 3] },
   { title: 'Sales Return', rows: [['Bill', '₹5,250', 0], ['Oil × 1 back', '−₹200', 1], ['GST', '−₹10', 1]], label: 'Balance', totals: ['₹5,250', '₹5,250', '₹5,040'], done: ['Stock +1', 2] },
   { title: 'Payment In', rows: [['Bill', '₹5,040', 0], ['Received', '₹3,000', 1, '₹5,040']], label: 'Due', totals: ['₹5,040', '₹2,040', '₹2,040', '₹0'] },
@@ -24,6 +32,7 @@ const BEATS = [
   [700, 1500],
   [900, 1700],
   [700, 1400, 2100],
+  [700, 1500],
   [900, 1700, 2500],
   [900, 1700],
   [900, 1500, 2300],
@@ -87,7 +96,7 @@ function Counter() {
 function Page({ step, phase }) {
   const doc = DOCS[step];
   const total = doc.totals[Math.min(phase, doc.totals.length - 1)];
-  const payment = step === DOCS.length - 1;
+  const payment = step === PAYMENT;
   const paid = payment && phase >= 3;
 
   return (
@@ -189,25 +198,27 @@ function Bottle() {
 }
 
 function Goods({ step, phase }) {
-  const packing = step === 2;
-  const inBox = (beat) => step === 3 || (packing && phase >= beat);
-  const place = (packed, x) => (packed ? { x: 214, y: 276, scale: 0.6, opacity: 0 } : { x, y: 262, scale: 1, opacity: step === 5 ? 0 : 1 });
-  const bottleX = step === 4 ? (phase >= 1 ? 318 : 122) : packing ? 312 : 254;
+  const packing = step === ORDER;
+  const packed = step === CHALLAN || step === INVOICE;
+  const boxX = step === INVOICE || (step === CHALLAN && phase >= 1) ? -84 : 0; // handed to the customer
+  const inBox = (beat) => packed || (packing && phase >= beat);
+  const place = (hidden, x) => (hidden ? { x: 214, y: 276, scale: 0.6, opacity: 0 } : { x, y: 262, scale: 1, opacity: step === PAYMENT ? 0 : 1 });
+  const bottleX = step === RETURN ? (phase >= 1 ? 318 : 122) : packing ? 312 : 254;
 
   return (
     <>
-      <motion.g initial={false} animate={{ ...place(inBox(1), packing ? 126 : 182), ...(step === 4 && { opacity: 0 }) }} transition={{ duration: 0.5, ease: 'easeInOut' }}>
+      <motion.g initial={false} animate={{ ...place(inBox(1), packing ? 126 : 182), ...(step === RETURN && { opacity: 0 }) }} transition={{ duration: 0.5, ease: 'easeInOut' }}>
         <Sack />
       </motion.g>
       <motion.g initial={false} animate={place(inBox(2), bottleX)} transition={{ duration: 0.6, ease: 'easeInOut' }}>
         <Bottle />
       </motion.g>
-      <motion.g initial={false} animate={{ y: packing || step === 3 ? 0 : 20, opacity: packing || step === 3 ? 1 : 0 }} transition={SPRING}>
+      <motion.g initial={false} animate={{ x: boxX, y: packing || packed ? 0 : 20, opacity: packing || packed ? 1 : 0 }} transition={SPRING}>
         <rect x="196" y="272" width="88" height="56" rx="4" className="fill-amber-300" />
         <motion.path
           d="M196 272 H284 V282 H196 Z"
           initial={false}
-          animate={{ opacity: step === 3 || phase >= 3 ? 1 : 0 }}
+          animate={{ opacity: packed || phase >= 3 ? 1 : 0 }}
           className="fill-amber-500"
         />
         <rect x="212" y="289" width="56" height="28" rx="3" className="fill-white" />
@@ -220,7 +231,7 @@ function Goods({ step, phase }) {
 function Scan() {
   return (
     <motion.path
-      d="M202 0 H278"
+      d="M118 0 H194"
       strokeWidth="3.5"
       strokeLinecap="round"
       className="stroke-red-500"
@@ -255,7 +266,7 @@ function SentToCustomer({ sent }) {
   );
 }
 
-// Bubble over a head: a tick when the customer agrees, "+1" when stock comes back.
+// Bubble over a head: a tick when the customer agrees, the change in stock over the shopkeeper.
 function Bubble({ x, on, children }) {
   return (
     <motion.g initial={{ scale: 0, opacity: 0 }} animate={{ scale: on ? 1 : 0, opacity: on ? 1 : 0 }} transition={SPRING}>
@@ -284,8 +295,8 @@ function Coins({ phase }) {
 
 export default function SaleScene({ step }) {
   const [ref, phase] = useBeats(step, BEATS);
-  const customerHappy = (step === 0 && phase >= 2) || (step === 3 && phase >= 3);
-  const shopHappy = (step === 4 && phase >= 2) || (step === 5 && phase >= 3);
+  const customerHappy = (step === 0 && phase >= 2) || (step === CHALLAN && phase >= 2) || (step === INVOICE && phase >= 3);
+  const shopHappy = (step === RETURN && phase >= 2) || (step === PAYMENT && phase >= 3);
 
   return (
     <div ref={ref}>
@@ -302,12 +313,12 @@ export default function SaleScene({ step }) {
         <Bubble x={64} on={step === 0 && phase >= 2}>
           <Check x={50} y={115} width={28} height={28} strokeWidth={3.5} className="text-emerald-600" />
         </Bubble>
-        <Bubble x={416} on={step === 4 && phase >= 2}>
-          <text x="416" y="137" fontSize="22" textAnchor="middle" className="fill-emerald-700 font-bold">+1</text>
+        <Bubble x={416} on={(step === CHALLAN || step === RETURN) && phase >= 2}>
+          <text x="416" y="137" fontSize="22" textAnchor="middle" className={`font-bold ${step === CHALLAN ? 'fill-red-600' : 'fill-emerald-700'}`}>{step === CHALLAN ? '−15' : '+1'}</text>
         </Bubble>
-        {step === 3 && phase < 2 && <Scan />}
-        {step === 3 && <SentToCustomer sent={phase >= 3} />}
-        {step === 5 && <Coins phase={phase} />}
+        {step === INVOICE && phase < 2 && <Scan />}
+        {step === INVOICE && <SentToCustomer sent={phase >= 3} />}
+        {step === PAYMENT && <Coins phase={phase} />}
       </svg>
     </div>
   );

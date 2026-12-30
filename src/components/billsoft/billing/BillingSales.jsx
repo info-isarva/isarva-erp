@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, FileCheck2, FileClock, FileText, Printer, ScanBarcode, ShoppingCart, TrendingUp, Undo2, Wallet } from 'lucide-react';
+import { ArrowRight, FileCheck2, FileClock, FileText, Printer, ScanBarcode, ShoppingCart, TrendingUp, Truck, Undo2, Wallet } from 'lucide-react';
 import SaleScene from './SaleScene';
 import { Reveal, SectionHead } from './shared';
 
@@ -21,6 +21,11 @@ const STEPS = [
     icon: ShoppingCart,
     title: 'Sales Order',
     text: 'Take confirmed customer orders before delivery or billing. Track what is ordered, keep tax and discount details intact, and convert the order into a sales invoice when you are ready.',
+  },
+  {
+    icon: Truck,
+    title: 'Delivery Challan',
+    text: 'Send goods before billing, from a sales order or on its own, for full or partial dispatch. Stock updates on issue, and you can convert the challan into a sales invoice later.',
   },
   {
     icon: FileCheck2,
@@ -60,8 +65,7 @@ export default function BillingSales({ onOpenDemoModal }) {
 
         <Reveal className="mx-auto mb-6 max-w-3xl text-center lg:mb-8">
           <p>
-            Isarva covers the full sales journey in simple screens. Create documents quickly, convert when the deal is
-            ready, print clean invoices, and share them with customers on Email or WhatsApp.
+            Isarva covers the full sales journey in simple screens. Create documents quickly, dispatch goods when the order is ready, convert to an invoice for billing, print clean documents, and share them with customers on Email or WhatsApp.
           </p>
         </Reveal>
 
