@@ -211,7 +211,7 @@ export default function ProductsSectionV3({ header, products: allProducts, onOpe
   const getProductHref = (product) => {
     if (product.id === 'crm') return '/crm';
     if (product.id === 'billsoft' || product.id === 'bill-soft') return '/billsoft';
-    if (product.id === 'restaurant-pos' || product.id === 'pos') return '/restaurant-pos';
+    if (product.id === 'restaurant-pos' || product.id === 'pos') return country === 'SA' ? '/sa/restaurant-pos' : '/restaurant-pos';
     if (product.buttonLink && product.buttonLink.startsWith('/')) return product.buttonLink;
     return null;
   };

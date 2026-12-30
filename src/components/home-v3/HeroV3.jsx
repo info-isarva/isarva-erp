@@ -82,6 +82,8 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
   const tabsContainerRef = useRef(null);
   const tabButtonRefs = useRef([]);
 
+  const isSaudi = Boolean(heroProp?.mockupStats?.gstTag?.includes('ZATCA'));
+
   // Define the 5 high-fidelity hero slides
   const defaultSlides = [
     {
@@ -165,33 +167,46 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
       tabIcon: BarChart3,
       themeColor: '#2563eb',
       lightBg: 'rgba(37, 99, 235, 0.08)',
-      badge: 'ACCOUNTING & GST COMPLIANCE',
-      headlineMain: 'Automated GST e-Invoicing &',
+      badge: isSaudi ? 'ACCOUNTING & ZATCA COMPLIANCE' : 'ACCOUNTING & GST COMPLIANCE',
+      headlineMain: isSaudi ? 'Automated ZATCA Phase 2 e-Invoicing &' : 'Automated GST e-Invoicing &',
       headlineHighlight: 'Financial Accounting',
-      subheadline:
-        'Generate IRN and QR code-ready tax invoices in a single click. Manage purchases, stock inventory, receivables, TDS/TCS returns, and balance sheets effortlessly with 100% statutory compliance.',
+      subheadline: isSaudi
+        ? 'Generate bilingual Arabic/English tax invoices with cryptographic stamps, UUIDs, and ZATCA compliance checks in real time. Full ledger, VAT 15% return filing, stock inventory, and multi-branch balance sheets.'
+        : 'Generate IRN and QR code-ready tax invoices in a single click. Manage purchases, stock inventory, receivables, TDS/TCS returns, and balance sheets effortlessly with 100% statutory compliance.',
       primaryCtaText: 'Explore Billing Software',
       secondaryCtaText: 'Book Accounting Demo',
       modalType: 'demo',
       productName: 'Billing Software',
       image: '/images/hero-billsoft.jpg',
-      imageAlt: 'Billing Software and GST e-Invoicing Dashboard on Laptop',
-      highlights: [
-        'Direct GST Portal e-Invoice & IRN',
-        'Live Stock Valuation & Reorder Alerts',
-        'Multi-Branch Consolidated Ledgers'
-      ],
-      floatingMetric1: {
-        title: '1-Click e-Invoicing',
-        subtitle: 'Direct GST Portal Validated',
-        flag: 'IN'
-      },
+      imageAlt: isSaudi ? 'Billing Software and ZATCA Phase 2 e-Invoicing Dashboard' : 'Billing Software and GST e-Invoicing Dashboard on Laptop',
+      highlights: isSaudi
+        ? [
+            'ZATCA Phase 2 API Direct Integration',
+            'Live Stock Valuation & Reorder Alerts',
+            'Multi-Branch Consolidated Ledgers'
+          ]
+        : [
+            'Direct GST Portal e-Invoice & IRN',
+            'Live Stock Valuation & Reorder Alerts',
+            'Multi-Branch Consolidated Ledgers'
+          ],
+      floatingMetric1: isSaudi
+        ? {
+            title: 'ZATCA Certified',
+            subtitle: 'Phase 2 Fatoora Validated',
+            flag: 'SA'
+          }
+        : {
+            title: '1-Click e-Invoicing',
+            subtitle: 'Direct GST Portal Validated',
+            flag: 'IN'
+          },
       floatingMetric2: {
         title: 'Instant Financials',
         subtitle: 'Live P&L & Balance Sheet'
       },
       stats: [
-        { label: 'Compliance', value: heroProp?.mockupStats?.gstTag?.includes('ZATCA') ? 'ZATCA Phase 2' : '100% GST & IRN', icon: FileCheck },
+        { label: 'Compliance', value: isSaudi ? 'ZATCA Phase 2' : '100% GST & IRN', icon: FileCheck },
         { label: 'Speed', value: '1-Click Invoicing', icon: CheckCircle2 },
         { label: 'Financials', value: 'Live P&L Reports', icon: BarChart3 }
       ]
@@ -202,26 +217,38 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
       tabIcon: Users,
       themeColor: '#7c3aed',
       lightBg: 'rgba(124, 58, 237, 0.08)',
-      badge: 'HUMAN RESOURCE & WORKFORCE',
-      headlineMain: 'Streamlined Payroll, Leaves &',
+      badge: isSaudi ? 'SAUDI LABOR LAW & WORKFORCE' : 'HUMAN RESOURCE & WORKFORCE',
+      headlineMain: isSaudi ? 'Streamlined GOSI, WPS Payroll &' : 'Streamlined Payroll, Leaves &',
       headlineHighlight: 'People Operations',
-      subheadline:
-        'Automate monthly payroll, PF/ESI/TDS tax deductions, biometric attendance clock-ins, geofencing, employee self-service mobile portal, and onboarding workflows across multiple offices.',
+      subheadline: isSaudi
+        ? 'Automate WPS salary file generation, GOSI contributions, Iqama expiry alerts, biometric attendance, end-of-service benefits (EOSB) calculation, and employee self-service mobile app compliant with Saudi Labor Law.'
+        : 'Automate monthly payroll, PF/ESI/TDS tax deductions, biometric attendance clock-ins, geofencing, employee self-service mobile portal, and onboarding workflows across multiple offices.',
       primaryCtaText: 'Explore HRMS',
       secondaryCtaText: 'Book HRMS Demo',
       modalType: 'demo',
       productName: 'HRMS',
       image: '/images/hero-hrms.jpg',
       imageAlt: 'ISARVA HRMS and Employee Payroll Dashboard on Desktop & Mobile App',
-      highlights: [
-        'Automated PF, ESI & TDS Computations',
-        'Biometric & Mobile GPS Attendance',
-        'Employee Self-Service (ESS) Portal'
-      ],
-      floatingMetric1: {
-        title: 'Auto Payroll Run',
-        subtitle: '1-Click Payslip Generation'
-      },
+      highlights: isSaudi
+        ? [
+            'WPS Bank File & GOSI Calculations',
+            'Iqama & Document Expiry Tracking',
+            'End-of-Service Benefit (EOSB) Calc'
+          ]
+        : [
+            'Automated PF, ESI & TDS Computations',
+            'Biometric & Mobile GPS Attendance',
+            'Employee Self-Service (ESS) Portal'
+          ],
+      floatingMetric1: isSaudi
+        ? {
+            title: 'WPS & GOSI Ready',
+            subtitle: '1-Click Payroll Run'
+          }
+        : {
+            title: 'Auto Payroll Run',
+            subtitle: '1-Click Payslip Generation'
+          },
       floatingMetric2: {
         title: 'Mobile App Ready',
         subtitle: 'Leave & Attendance Tracking'
@@ -317,9 +344,15 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
       TabIcon = ICON_MAP[custom.iconName];
     }
 
+    const normalizedPrimaryCta =
+      custom.primaryCtaText === 'Explore BillSoft'
+        ? 'Explore Billing Software'
+        : custom.primaryCtaText;
+
     return {
       ...def,
       ...custom,
+      ...(normalizedPrimaryCta ? { primaryCtaText: normalizedPrimaryCta } : {}),
       tabIcon: TabIcon,
       themeColor: custom.themeColor || def.themeColor || '#007a55',
       lightBg: custom.lightBg || def.lightBg || 'rgba(0, 122, 85, 0.08)',
@@ -584,7 +617,7 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
                       </Link>
                     ) : slide.id === 'pos' || slide.id === 'restaurant-pos' ? (
                       <Link
-                        href="/restaurant-pos"
+                        href={isSaudi ? '/sa/restaurant-pos' : '/restaurant-pos'}
                         className="btn-brand-primary w-full sm:w-auto"
                       >
                         <span>{slide.primaryCtaText}</span>
@@ -739,7 +772,7 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
                         <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-lg shadow-slate-900/10">
                           {slide.floatingMetric1.flag ? (
                             <FlagIcon country={slide.floatingMetric1.flag} className="w-4 h-3.5 rounded-xs shadow-2xs" />
-                      ) : (
+                          ) : (
                             <span
                               className="w-2 h-2 rounded-full animate-pulse"
                               style={{ backgroundColor: slide.themeColor }}

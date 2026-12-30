@@ -112,7 +112,12 @@ export const saudiContent = {
         floatingMetric2: {
           title: 'Instant Financials',
           subtitle: 'Live P&L & Balance Sheet'
-        }
+        },
+        stats: [
+          { label: 'Compliance', value: 'ZATCA Phase 2' },
+          { label: 'Speed', value: '1-Click Invoicing' },
+          { label: 'Financials', value: 'Live P&L Reports' }
+        ]
       },
       {
         id: 'hrms',
