@@ -30,16 +30,16 @@ const SITE_SEARCH_PAGES = [
   { label: 'Restaurant POS', href: '/restaurant-pos', keywords: 'pos restaurant food cafe' },
   { label: 'HRMS & Payroll', href: '/hrms', keywords: 'hrms payroll hr attendance' },
   { label: 'CRM & Sales', href: '/crm', keywords: 'crm sales pipeline leads' },
-  { label: 'Restaurant Industry', href: '/verticals/restaurant', keywords: 'industries vertical restaurant cafe kitchen' },
-  { label: 'Manufacturing Industry', href: '/verticals/manufacturing', keywords: 'industries vertical manufacturing factory production' },
-  { label: 'BPO & ITES Industry', href: '/verticals/bpo-ites', keywords: 'industries vertical bpo ites call centre outsourcing' },
+  { label: 'Restaurant Vertical', href: '/verticals/restaurant', keywords: 'industries vertical restaurant cafe kitchen' },
+  { label: 'Manufacturing Vertical', href: '/verticals/manufacturing', keywords: 'industries vertical manufacturing factory production' },
+  { label: 'BPO & ITES Vertical', href: '/verticals/bpo-ites', keywords: 'industries vertical bpo ites call centre outsourcing' },
   { label: 'ERP Features', href: '/erp-features', keywords: 'features modules' },
   { label: 'Why Choose Us', href: '/why-choose-us', keywords: 'why choose benefits' },
   { label: 'Contact Us', href: '/contact', keywords: 'contact support demo' },
   { label: 'Privacy Policy', href: '/privacy-policy', keywords: 'privacy policy' }
 ];
 
-const INDUSTRIES = [
+const VERTICALS = [
   {
     label: 'Restaurant',
     text: 'Tables, kitchen & billing',
@@ -81,7 +81,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
     pathname === '/billsoft' ||
     pathname === '/hrms' ||
     pathname === '/crm';
-  const isIndustriesActive = pathname.startsWith('/verticals/');
+  const isVerticalsActive = pathname.startsWith('/verticals/');
   const isFeaturesActive = pathname === '/erp-features';
   const isWhyChooseActive = pathname === '/why-choose-us';
   const isContactActive = pathname === '/contact';
@@ -90,7 +90,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
   const selectedCountry = selectedCountryProp || content?.countries?.[0] || { code: 'IN', name: 'India' };
   const restaurantPosHref = selectedCountry?.code === 'SA' || pathname.startsWith('/sa') ? '/sa/restaurant-pos' : '/restaurant-pos';
   const [isSolutionsOpen, setIsSolutionsOpen] = useState(false);
-  const [isIndustriesOpen, setIsIndustriesOpen] = useState(false);
+  const [isVerticalsOpen, setIsVerticalsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -112,7 +112,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
   }, [normalizedQuery, isSearchOpen]);
 
   const solutionsRef = useRef(null);
-  const industriesRef = useRef(null);
+  const verticalsRef = useRef(null);
   const countryRef = useRef(null);
   const searchRef = useRef(null);
   const searchInputRef = useRef(null);
@@ -141,8 +141,8 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
       if (solutionsRef.current && !solutionsRef.current.contains(event.target)) {
         setIsSolutionsOpen(false);
       }
-      if (industriesRef.current && !industriesRef.current.contains(event.target)) {
-        setIsIndustriesOpen(false);
+      if (verticalsRef.current && !verticalsRef.current.contains(event.target)) {
+        setIsVerticalsOpen(false);
       }
       if (countryRef.current && !countryRef.current.contains(event.target)) {
         setIsCountryOpen(false);
@@ -319,35 +319,35 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
               )}
             </div>
 
-            {/* Industries Dropdown: always in the page (only hidden), so search engines can follow the links */}
+            {/* Verticals Dropdown: always in the page (only hidden), so search engines can follow the links */}
             <div
               className="relative"
-              ref={industriesRef}
-              onMouseLeave={() => setIsIndustriesOpen(false)}
-              onKeyDown={(event) => event.key === 'Escape' && setIsIndustriesOpen(false)}
+              ref={verticalsRef}
+              onMouseLeave={() => setIsVerticalsOpen(false)}
+              onKeyDown={(event) => event.key === 'Escape' && setIsVerticalsOpen(false)}
             >
               <button
                 type="button"
-                aria-expanded={isIndustriesOpen}
-                aria-controls="industries-menu"
-                onMouseEnter={() => setIsIndustriesOpen(true)}
-                onClick={() => setIsIndustriesOpen((prev) => !prev)}
+                aria-expanded={isVerticalsOpen}
+                aria-controls="verticals-menu"
+                onMouseEnter={() => setIsVerticalsOpen(true)}
+                onClick={() => setIsVerticalsOpen((prev) => !prev)}
                 className={`flex items-center gap-1 transition-colors py-2 ${
-                  isIndustriesActive ? 'text-brand-500 font-bold' : 'text-slate-600 hover:text-brand-500'
+                  isVerticalsActive ? 'text-brand-500 font-bold' : 'text-slate-600 hover:text-brand-500'
                 }`}
               >
-                <span>Industries</span>
-                <ChevronDown size={14} className={`transition-transform duration-200 ${isIndustriesOpen ? 'rotate-180 text-brand-500' : ''}`} />
+                <span>Verticals</span>
+                <ChevronDown size={14} className={`transition-transform duration-200 ${isVerticalsOpen ? 'rotate-180 text-brand-500' : ''}`} />
               </button>
               <div
-                id="industries-menu"
-                className={`card-shadow-emerald absolute top-full -left-4 w-72 bg-white rounded-2xl border border-slate-100 p-2.5 z-50 animate-fadeIn space-y-1 ${isIndustriesOpen ? '' : 'hidden'}`}
+                id="verticals-menu"
+                className={`card-shadow-emerald absolute top-full -left-4 w-72 bg-white rounded-2xl border border-slate-100 p-2.5 z-50 animate-fadeIn space-y-1 ${isVerticalsOpen ? '' : 'hidden'}`}
               >
-                {INDUSTRIES.map(({ label, text, href, icon: Icon, tone, hover }) => (
+                {VERTICALS.map(({ label, text, href, icon: Icon, tone, hover }) => (
                   <Link
                     key={href}
                     href={href}
-                    onClick={() => setIsIndustriesOpen(false)}
+                    onClick={() => setIsVerticalsOpen(false)}
                     className={`flex items-center gap-3 p-2.5 rounded-xl transition-colors ${hover}`}
                   >
                     <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${tone}`}>
@@ -445,7 +445,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
               onClick={() => {
                 setIsCountryOpen(false);
                 setIsSolutionsOpen(false);
-                setIsIndustriesOpen(false);
+                setIsVerticalsOpen(false);
                 setIsSearchOpen(true);
               }}
               className="h-9 w-9 inline-flex items-center justify-center rounded-full border border-slate-200 bg-slate-50/90 text-slate-600 hover:text-[#007a55] hover:border-slate-300 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
@@ -569,9 +569,9 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
 
           <div className="pb-1">
             <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-              Industries
+              Verticals
             </div>
-            {INDUSTRIES.map(({ label, href, current }) => (
+            {VERTICALS.map(({ label, href, current }) => (
               <Link
                 key={href}
                 href={href}
