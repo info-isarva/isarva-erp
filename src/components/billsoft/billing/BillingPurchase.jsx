@@ -61,7 +61,7 @@ const STAGES = [
   { name: 'Returns and payments', icon: Undo2, from: 6 },
 ];
 
-const STAY = 10000; // ms each step stays open on desktop
+const STAY = 4000; // ms each step stays open on desktop
 
 export default function BillingPurchase({ onOpenDemoModal }) {
   const [active, setActive] = useState(0);
@@ -80,7 +80,7 @@ export default function BillingPurchase({ onOpenDemoModal }) {
     return () => query.removeEventListener('change', update);
   }, []);
 
-  // Desktop: steps move on by themselves and wait while the mouse is over them. Phones: scrolling leads.
+  // Desktop: steps move on by themselves and wait while the mouse is over the list. Phones: scrolling leads.
   useEffect(() => {
     if (!moving) return undefined;
     const timer = setTimeout(() => {
@@ -118,11 +118,7 @@ export default function BillingPurchase({ onOpenDemoModal }) {
         </Reveal>
 
         {/* Desktop: step list beside the open step. Phones: the scene stays under the header while the steps scroll. */}
-        <div
-          className="lg:grid lg:grid-cols-12 lg:gap-8"
-          onPointerEnter={(event) => event.pointerType === 'mouse' && setHovering(true)}
-          onPointerLeave={() => setHovering(false)}
-        >
+        <div className="lg:grid lg:grid-cols-12 lg:gap-8">
           <div className="sticky top-20 z-10 -mx-4 bg-slate-50 px-4 pb-3 pt-2 lg:border lg:border-blue-200 lg:static lg:order-2 lg:col-span-8 xl:col-span-9 lg:mx-0 lg:flex lg:flex-col lg:overflow-hidden lg:rounded-3xl lg:bg-white lg:p-0">
             <div ref={ref} className="mx-auto max-w-md lg:mx-0 lg:max-w-none lg:overflow-hidden lg:bg-blue-50 lg:pt-4">
               <PurchaseScene step={active} phase={phase} wide={wide} />
@@ -143,7 +139,11 @@ export default function BillingPurchase({ onOpenDemoModal }) {
             </div>
           </div>
 
-          <div className={`card-shadow-blue text-left max-lg:!border-0 max-lg:!shadow-none lg:order-1 lg:col-span-4 xl:col-span-3 lg:rounded-3xl lg:border-l-8 lg:!border-l-billsoft lg:bg-white lg:p-4 ${closed.length ? '' : 'lg:flex lg:flex-col'}`}>
+          <div
+            onPointerEnter={(event) => event.pointerType === 'mouse' && setHovering(true)}
+            onPointerLeave={() => setHovering(false)}
+            className={`card-shadow-blue text-left max-lg:!border-0 max-lg:!shadow-none lg:order-1 lg:col-span-4 xl:col-span-3 lg:rounded-3xl lg:border-l-8 lg:!border-l-billsoft lg:bg-white lg:p-4 ${closed.length ? '' : 'lg:flex lg:flex-col'}`}
+          >
             {STAGES.map(({ name, icon: StageIcon, from }) => {
               const open = !wide || !closed.includes(name);
               const current = active >= from && active < from + 3;
