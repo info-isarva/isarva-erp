@@ -6,6 +6,7 @@ const SCENES = {
   town: () => import('./businessTown').then((scene) => scene.createBusinessTown),
   counter: () => import('../billsoft/billing/billingCounter').then((scene) => scene.createBillingCounter),
   robot: () => import('../billsoft/billing/assistantRobot').then((scene) => scene.createAssistantRobot),
+  bank: () => import('../banking/bankBranch').then((scene) => scene.createBankBranch),
   restaurant: () => import('../restaurant/scene/restaurantScene').then((scene) => scene.createRestaurant),
 };
 
