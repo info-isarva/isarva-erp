@@ -17,6 +17,12 @@ jobs:
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.actor.login == 'dependabot[bot]'
     steps:
+      - name: Checkout main for pre-update backup tag
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
       - name: Auto-merge non-major Dependabot PR after CI passes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -72,6 +78,14 @@ jobs:
             echo "Major version update detected in PR #$PR_NUMBER — leaving open for manual review."
             exit 0
           fi
+
+          # Create automatic pre-update Git backup tag on main before merging
+          TAG_NAME="backup/pre-update-pr-${PR_NUMBER}-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag "$TAG_NAME"
+          git push origin "$TAG_NAME"
+          echo "Created pre-update backup tag: $TAG_NAME"
 
           gh pr review "$PR_NUMBER" --repo "${{ github.repository }}" --approve || true
           gh pr merge "$PR_NUMBER" --repo "${{ github.repository }}" --squash --delete-branch
