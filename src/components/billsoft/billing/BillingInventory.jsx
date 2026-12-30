@@ -38,7 +38,7 @@ export default function BillingInventory({ onOpenDemoModal }) {
   const renderPoint = ({ icon: Icon, text }, i) => {
     const isActive = i === active;
     return (
-      <li key={text} className="relative flex border-b border-slate-200 lg:grow">
+      <li key={text} className={`card-shadow-blue relative flex overflow-hidden rounded-2xl border lg:grow ${isActive ? 'bg-billsoft' : 'bg-white'}`}>
         <button
           type="button"
           aria-current={isActive ? 'true' : undefined}
@@ -51,20 +51,19 @@ export default function BillingInventory({ onOpenDemoModal }) {
             setPicked(true);
             setActive(i);
           }}
-          className={`flex w-full items-center gap-3.5 py-3 text-left text-base font-semibold transition-colors duration-300 ${isActive ? 'text-billsoft' : 'text-slate-700'}`}
+          className={`flex w-full items-center gap-3.5 p-3.5 text-left text-base font-semibold transition-colors duration-300 ${isActive ? 'text-white' : 'text-slate-800'}`}
         >
-          <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${isActive ? 'bg-billsoft text-white' : 'bg-blue-50 text-billsoft'}`}>
+          <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 ${isActive ? 'bg-white text-billsoft' : 'bg-blue-100 text-billsoft'}`}>
             <Icon size={19} />
           </span>
           <span>{text}</span>
         </button>
-        {isActive && (
+        {isActive && moving && (
           <motion.span
-            key={moving ? 'running' : 'held'}
-            initial={{ scaleX: moving ? 0 : 1 }}
+            initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: moving ? STAY / 1000 : 0, ease: 'linear' }}
-            className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-billsoft"
+            transition={{ duration: STAY / 1000, ease: 'linear' }}
+            className="absolute inset-x-0 bottom-0 h-1 origin-left bg-blue-300"
             aria-hidden="true"
           />
         )}
@@ -89,17 +88,17 @@ export default function BillingInventory({ onOpenDemoModal }) {
           </p>
         </Reveal>
 
-        <div className="lg:grid lg:grid-cols-4 lg:gap-10">
+        <div className="lg:grid lg:grid-cols-4 lg:gap-8">
           {/* Phones: the shelf stays under the header while the points scroll */}
           <div ref={ref} className="sticky top-20 z-10 -mx-4 bg-white px-4 py-2 lg:static lg:order-2 lg:col-span-2 lg:mx-0 lg:p-0">
             <div className="mx-auto max-w-sm lg:max-w-lg">
               <StockScene step={active} phase={phase} />
             </div>
           </div>
-          <ul className="flex flex-col lg:order-1" onPointerLeave={() => setHovering(false)}>
+          <ul className="mt-3 flex flex-col gap-3 lg:order-1 lg:mt-0" onPointerLeave={() => setHovering(false)}>
             {POINTS.slice(0, LEFT_COUNT).map(renderPoint)}
           </ul>
-          <ul className="flex flex-col lg:order-3" onPointerLeave={() => setHovering(false)}>
+          <ul className="mt-3 flex flex-col gap-3 lg:order-3 lg:mt-0" onPointerLeave={() => setHovering(false)}>
             {POINTS.slice(LEFT_COUNT).map((point, i) => renderPoint(point, i + LEFT_COUNT))}
           </ul>
         </div>

@@ -1,5 +1,9 @@
 import MainPageContent from '../components/MainPageContent';
+import { getContent } from '../lib/content-store';
 import { homeGraph, jsonLdHtml } from '../lib/structured-data';
+
+// Text saved in /admin shows here within about a minute.
+export const revalidate = 60;
 
 export const metadata = {
   title: 'ISARVA ERP – Business Management, POS & Accounting Software',
@@ -40,11 +44,13 @@ export const metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const content = await getContent('IN');
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(homeGraph())} />
-      <MainPageContent initialCountry="IN" />
+      <MainPageContent countryCode="IN" content={content} />
     </>
   );
 }

@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import Navbar from './Navbar';
 import HeroV3 from './home-v3/HeroV3';
 import ProductsSectionV3 from './home-v3/ProductsSectionV3';
-import { getDefaultContentForCountry } from '../lib/content';
 
 const WhyChooseSection = dynamic(() => import('./WhyChooseSection'));
 const ComplianceSection = dynamic(() => import('./compliance/ComplianceSection'));
@@ -15,47 +14,18 @@ const FaqSection = dynamic(() => import('./FaqSection'));
 const Footer = dynamic(() => import('./Footer'));
 const LeadModal = dynamic(() => import('./LeadModal'), { ssr: false });
 
-export default function MainPageContent({ initialCountry = 'IN' }) {
+// `content` comes from the server with the page, so saved admin text shows from the first paint.
+export default function MainPageContent({ countryCode, content }) {
   const router = useRouter();
-  const [countryCode, setCountryCode] = useState(initialCountry);
-  const [content, setContent] = useState(() => getDefaultContentForCountry(initialCountry));
   const [modalState, setModalState] = useState({
     isOpen: false,
     type: 'started',
     selectedProduct: ''
   });
 
-  // Keep countryCode in sync with initialCountry if route changes
+  // Remember the country of this page for the rest of the site
   useEffect(() => {
-    setCountryCode(initialCountry);
-    setContent(getDefaultContentForCountry(initialCountry));
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('isarva_country', initialCountry);
-    }
-  }, [initialCountry]);
-
-  // Load dynamic CMS updates for the current country
-  useEffect(() => {
-    let isMounted = true;
-    async function loadContent() {
-      try {
-        const res = await fetch(`/api/content?country=${countryCode}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (data?.content && isMounted) {
-            setContent(data.content);
-          }
-        }
-      } catch (err) {
-        if (isMounted) {
-          setContent(getDefaultContentForCountry(countryCode));
-        }
-      }
-    }
-    loadContent();
-    return () => {
-      isMounted = false;
-    };
+    localStorage.setItem('isarva_country', countryCode);
   }, [countryCode]);
 
   const handleCountryChange = (countryObj) => {

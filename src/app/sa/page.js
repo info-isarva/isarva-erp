@@ -1,5 +1,9 @@
 import MainPageContent from '../../components/MainPageContent';
+import { getContent } from '../../lib/content-store';
 import { homeGraph, jsonLdHtml } from '../../lib/structured-data';
+
+// Text saved in /admin shows here within about a minute.
+export const revalidate = 60;
 
 export const metadata = {
   title: 'ISARVA ERP Saudi Arabia | Certified ZATCA Phase 2 Cloud ERP',
@@ -40,11 +44,13 @@ export const metadata = {
   },
 };
 
-export default function SaudiPage() {
+export default async function SaudiPage() {
+  const content = await getContent('SA');
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(homeGraph())} />
-      <MainPageContent initialCountry="SA" />
+      <MainPageContent countryCode="SA" content={content} />
     </>
   );
 }
