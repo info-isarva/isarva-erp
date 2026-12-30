@@ -61,7 +61,7 @@ const STAGES = [
   { name: 'Returns and payments', icon: Undo2, from: 6 },
 ];
 
-const STAY = 6000; // ms each step stays open on desktop
+const STAY = 10000; // ms each step stays open on desktop
 
 export default function BillingPurchase({ onOpenDemoModal }) {
   const [active, setActive] = useState(0);
@@ -143,7 +143,7 @@ export default function BillingPurchase({ onOpenDemoModal }) {
             </div>
           </div>
 
-          <div className={`card-shadow-blue text-left max-lg:!border-0 max-lg:!shadow-none lg:order-1 lg:col-span-4 xl:col-span-3 lg:rounded-3xl lg:border-l-8 lg:!border-l-billsoft lg:bg-white lg:p-4 ${closed.length ? '' : 'lg:flex lg:flex-col lg:justify-between'}`}>
+          <div className={`card-shadow-blue text-left max-lg:!border-0 max-lg:!shadow-none lg:order-1 lg:col-span-4 xl:col-span-3 lg:rounded-3xl lg:border-l-8 lg:!border-l-billsoft lg:bg-white lg:p-4 ${closed.length ? '' : 'lg:flex lg:flex-col'}`}>
             {STAGES.map(({ name, icon: StageIcon, from }) => {
               const open = !wide || !closed.includes(name);
               const current = active >= from && active < from + 3;
@@ -155,7 +155,7 @@ export default function BillingPurchase({ onOpenDemoModal }) {
               );
               const bar = `flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-bold transition-colors ${current ? 'bg-blue-200 text-blue-900' : 'bg-blue-100 text-blue-800'}`;
               return (
-                <div key={name} className="mt-4 lg:mt-0 lg:pb-3 lg:last:pb-0">
+                <div key={name} className="mt-4 lg:mt-0 lg:flex lg:grow lg:flex-col lg:pb-3 lg:last:pb-0">
                   {wide ? (
                     <button type="button" aria-expanded={open} onClick={() => toggleStage(name)} className={`${bar} hover:bg-blue-200`}>
                       {label}
@@ -165,10 +165,10 @@ export default function BillingPurchase({ onOpenDemoModal }) {
                     <span className={bar}>{label}</span>
                   )}
                   {open && (
-                    <div className="relative lg:pt-2">
+                    <div className="relative lg:flex lg:grow lg:flex-col lg:pt-2">
                       {/* Line that joins the step numbers */}
                       <span aria-hidden="true" className="absolute bottom-6 left-5 top-6 w-0.5 -translate-x-1/2 bg-blue-200 lg:left-7 lg:ml-0.5" />
-                      <ol start={from + 1}>
+                      <ol start={from + 1} className="lg:flex lg:grow lg:flex-col">
                         {STEPS.slice(from, from + 3).map(({ title, text }, offset) => {
                           const i = from + offset;
                           const isActive = i === active;
@@ -180,7 +180,7 @@ export default function BillingPurchase({ onOpenDemoModal }) {
                               }}
                               viewport={{ margin: '-62% 0px -34% 0px' }}
                               onClick={() => pick(i)}
-                              className={`group relative flex cursor-pointer gap-4 overflow-hidden py-4 transition-colors lg:items-center lg:gap-3 lg:rounded-xl lg:px-4 lg:py-1.5 ${isActive ? 'lg:bg-billsoft' : 'lg:hover:bg-blue-50'}`}
+                              className={`group relative flex cursor-pointer gap-4 overflow-hidden py-4 transition-colors lg:grow lg:items-center lg:gap-3 lg:rounded-xl lg:px-4 lg:py-1.5 ${isActive ? 'lg:bg-billsoft' : 'lg:hover:bg-blue-50'}`}
                             >
                               <span
                                 aria-hidden="true"
