@@ -39,7 +39,7 @@ const CONTACT_JSON_LD = {
   '@graph': [
     {
       '@type': 'ContactPage',
-      '@id': 'https://www.isarvaerp.com/contact/#webpage',
+      '@id': 'https://www.isarvaerp.com/contact#webpage',
       url: 'https://www.isarvaerp.com/contact',
       name: 'Contact ISARVA – Book a Free ERP Demo',
       description: "Have a project in mind? Send us a message and we'll respond within 24 hours.",
@@ -50,7 +50,7 @@ const CONTACT_JSON_LD = {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://www.isarvaerp.com/',
+            item: 'https://www.isarvaerp.com',
           },
           {
             '@type': 'ListItem',
@@ -65,7 +65,7 @@ const CONTACT_JSON_LD = {
       '@type': 'Organization',
       '@id': 'https://www.isarvaerp.com/#organization',
       name: 'ISARVA Infotech Private Limited',
-      url: 'https://www.isarvaerp.com/',
+      url: 'https://www.isarvaerp.com',
       logo: ORGANIZATION.logo,
       contactPoint: [
         {

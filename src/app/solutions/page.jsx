@@ -42,7 +42,7 @@ const SOLUTIONS_JSON_LD = {
   '@graph': [
     {
       '@type': 'CollectionPage',
-      '@id': 'https://www.isarvaerp.com/solutions/#webpage',
+      '@id': 'https://www.isarvaerp.com/solutions#webpage',
       url: 'https://www.isarvaerp.com/solutions',
       name: 'ERP Solutions – POS, Accounting, HRMS & CRM | ISARVA ERP',
       description:
@@ -54,7 +54,7 @@ const SOLUTIONS_JSON_LD = {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://www.isarvaerp.com/',
+            item: 'https://www.isarvaerp.com',
           },
           {
             '@type': 'ListItem',

@@ -30,6 +30,7 @@ function FaqIllustration() {
       <motion.img
         src="/images/pricing-faq-question.webp"
         alt=""
+        aria-hidden="true"
         width={519}
         height={451}
         loading="lazy"

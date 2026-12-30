@@ -43,7 +43,7 @@ const ABOUT_JSON_LD = {
   '@graph': [
     {
       '@type': 'AboutPage',
-      '@id': 'https://www.isarvaerp.com/about/#webpage',
+      '@id': 'https://www.isarvaerp.com/about#webpage',
       url: 'https://www.isarvaerp.com/about',
       name: 'About ISARVA – ERP & Software Company, Mangalore',
       description:
@@ -55,7 +55,7 @@ const ABOUT_JSON_LD = {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://www.isarvaerp.com/',
+            item: 'https://www.isarvaerp.com',
           },
           {
             '@type': 'ListItem',
@@ -70,7 +70,7 @@ const ABOUT_JSON_LD = {
       '@type': 'Organization',
       '@id': 'https://www.isarvaerp.com/#organization',
       name: 'ISARVA Infotech Private Limited',
-      url: 'https://www.isarvaerp.com/',
+      url: 'https://www.isarvaerp.com',
       logo: ORGANIZATION.logo,
       foundingDate: '2010',
       description:

@@ -45,7 +45,7 @@ export const metadata = {
   openGraph: {
     title: 'ISARVA ERP | Complete Business Management Platform',
     description: 'All-in-One ERP Platform featuring Restaurant POS, Accounting, HRMS, and CRM with Indian GST and e-Invoicing compliance.',
-    url: 'https://www.isarvaerp.com/',
+    url: 'https://www.isarvaerp.com',
     siteName: 'ISARVA ERP',
     locale: 'en_IN',
     type: 'website',

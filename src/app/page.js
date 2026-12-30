@@ -12,16 +12,16 @@ export const metadata = {
   alternates: {
     // India (/) and Saudi (/sa) versions of the home page, so Google serves the right one per country
     languages: {
-      'en-IN': 'https://www.isarvaerp.com/',
+      'en-IN': 'https://www.isarvaerp.com',
       'en-SA': 'https://www.isarvaerp.com/sa',
-      'x-default': 'https://www.isarvaerp.com/'
+      'x-default': 'https://www.isarvaerp.com'
     },
-    canonical: 'https://www.isarvaerp.com/',
+    canonical: 'https://www.isarvaerp.com',
   },
   openGraph: {
     title: 'ISARVA ERP – Business Management, POS & Accounting Software',
     description: 'ISARVA ERP helps businesses manage restaurant POS, GST accounting, inventory, payroll, HRMS and CRM in one integrated business management platform.',
-    url: 'https://www.isarvaerp.com/',
+    url: 'https://www.isarvaerp.com',
     siteName: 'ISARVA ERP',
     locale: 'en_IN',
     type: 'website',

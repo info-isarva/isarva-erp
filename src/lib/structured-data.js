@@ -8,7 +8,7 @@ export const ORGANIZATION = {
   '@id': `${SITE_URL}/#organization`,
   name: 'ISARVA Infotech Private Limited',
   alternateName: 'ISARVA ERP',
-  url: `${SITE_URL}/`,
+  url: SITE_URL,
   logo: {
     '@type': 'ImageObject',
     url: `${SITE_URL}/images/isarva-logo.png`,
@@ -34,7 +34,7 @@ export const WEBSITE = {
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
   name: 'ISARVA ERP',
-  url: `${SITE_URL}/`,
+  url: SITE_URL,
   publisher: { '@id': ORGANIZATION['@id'] }
 };
 
@@ -43,7 +43,7 @@ export function breadcrumb(path, name) {
     '@type': 'BreadcrumbList',
     '@id': `${SITE_URL}${path}#breadcrumb`,
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
       { '@type': 'ListItem', position: 2, name, item: `${SITE_URL}${path}` }
     ]
   };

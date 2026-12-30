@@ -63,7 +63,7 @@ const jsonLd = {
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.isarvaerp.com/' },
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.isarvaerp.com' },
         { '@type': 'ListItem', position: 2, name: 'ERP Features', item: url }
       ]
     }

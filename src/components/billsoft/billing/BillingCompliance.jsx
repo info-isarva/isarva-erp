@@ -152,7 +152,7 @@ function InvoiceHub({ tick }) {
       <div className="grid flex-1 items-center gap-4 md:grid-cols-2 xl:flex xl:flex-col xl:gap-3">
         <div>
           <span className="relative mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-white ring-1 ring-blue-200" aria-hidden="true">
-            <Image src="/images/isarva-mark.svg" alt="" width={60} height={61} />
+            <Image src="/images/isarva-mark.svg" alt="" aria-hidden="true" width={60} height={61} />
             <motion.span
               className="absolute -bottom-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white ring-4 ring-blue-100"
               animate={tick === SEND ? { scale: [1, 1.3, 1] } : { scale: 1 }}

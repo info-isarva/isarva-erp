@@ -24,11 +24,11 @@ const SUITE_THEME = {
 
 // 3D art per card (generated, transparent webp)
 const PLAN_ART = {
-  pos: { src: '/images/pricing-plan-pos.webp', w: 374, h: 385 },
-  billsoft: { src: '/images/pricing-plan-billsoft.webp', w: 295, h: 320 },
-  hrms: { src: '/images/pricing-plan-hrms.webp', w: 610, h: 418 },
-  crm: { src: '/images/pricing-plan-crm.webp', w: 319, h: 345 },
-  suite: { src: '/images/pricing-plan-suite.webp', w: 258, h: 315 }
+  pos: { src: '/images/pricing-plan-pos.webp', w: 374, h: 385, alt: 'POS billing screen showing food pictures' },
+  billsoft: { src: '/images/pricing-plan-billsoft.webp', w: 295, h: 320, alt: 'Invoice with a blue tick mark' },
+  hrms: { src: '/images/pricing-plan-hrms.webp', w: 610, h: 418, alt: 'Three smiling office employees' },
+  crm: { src: '/images/pricing-plan-crm.webp', w: 319, h: 345, alt: 'Orange bar chart with a rising arrow' },
+  suite: { src: '/images/pricing-plan-suite.webp', w: 258, h: 315, alt: 'Stacked green blocks joined into one system' }
 };
 
 const TRUST = { IN: '1,000+ Businesses', SA: '500+ GCC Businesses' };
@@ -80,7 +80,7 @@ function PlanCard({ name, subtitle, href, linkLabel, features, price, billing, t
               </span>
               <motion.img
                 src={art.src}
-                alt=""
+                alt={art.alt}
                 width={art.w}
                 height={art.h}
                 loading="lazy"

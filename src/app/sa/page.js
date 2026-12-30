@@ -12,9 +12,9 @@ export const metadata = {
   alternates: {
     // India (/) and Saudi (/sa) versions of the home page, so Google serves the right one per country
     languages: {
-      'en-IN': 'https://www.isarvaerp.com/',
+      'en-IN': 'https://www.isarvaerp.com',
       'en-SA': 'https://www.isarvaerp.com/sa',
-      'x-default': 'https://www.isarvaerp.com/'
+      'x-default': 'https://www.isarvaerp.com'
     },
     canonical: 'https://www.isarvaerp.com/sa',
   },
