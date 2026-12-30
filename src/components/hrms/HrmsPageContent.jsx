@@ -116,7 +116,7 @@ export default function HrmsPageContent() {
         <HrmsCapabilities />
 
         {/* 6 Deep-Dive Modules Section */}
-        <HrmsModules onOpenLightbox={handleOpenLightbox} />
+        <HrmsModules isSaudi={countryCode === 'SA'} />
 
         {/* 5-Step Hire-to-Retire Workflow */}
         <HrmsWorkflow />

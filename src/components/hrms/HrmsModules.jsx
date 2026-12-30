@@ -1,9 +1,10 @@
 'use client';
 
 import React from 'react';
-import { ZoomIn, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { StaffFolder, CheckInMap, PayrollPrinter, ShiftSkies, SelfServiceMachine, CostBuilding } from './HrmsModuleVisuals';
 
-export default function HrmsModules({ onOpenLightbox }) {
+export default function HrmsModules({ isSaudi }) {
   const modules = [
     {
       num: '01',
@@ -16,8 +17,7 @@ export default function HrmsModules({ onOpenLightbox }) {
         'Hardware and software asset tracking with assignment logs',
         'Multi-entity & multi-branch organization structuring',
       ],
-      image: '/images/hrms/concepts/onboarding-3d.jpg',
-      alt: 'Digital Employee Onboarding & Directory',
+      Visual: StaffFolder,
       reverse: false,
     },
     {
@@ -31,8 +31,7 @@ export default function HrmsModules({ onOpenLightbox }) {
         'Automatic late-in, early-out, and half-day deduction rules',
         'Live manager dashboard for real-time team presence tracking',
       ],
-      image: '/images/hrms/concepts/attendance-3d.jpg',
-      alt: 'Biometric & GPS Attendance',
+      Visual: CheckInMap,
       reverse: true,
     },
     {
@@ -46,8 +45,7 @@ export default function HrmsModules({ onOpenLightbox }) {
         'Custom salary structures with basic, allowances, and bonuses',
         'Multi-bank NEFT/RTGS salary disbursement file generation',
       ],
-      image: '/images/hrms/concepts/payroll-3d.jpg',
-      alt: 'Precision Payroll & Statutory Compliance Engine',
+      Visual: PayrollPrinter,
       reverse: false,
     },
     {
@@ -61,8 +59,7 @@ export default function HrmsModules({ onOpenLightbox }) {
         'Compensatory off (Comp-Off) and overtime multiplier policies',
         'Visual team leave calendar to avoid project understaffing',
       ],
-      image: '/images/hrms/concepts/shifts-leaves-3d.jpg',
-      alt: 'Shift Scheduling & Leave Approval',
+      Visual: ShiftSkies,
       reverse: true,
     },
     {
@@ -76,8 +73,7 @@ export default function HrmsModules({ onOpenLightbox }) {
         'Expense reimbursement submission with receipt photo uploads',
         'Direct WhatsApp & Email payslip dispatch automation',
       ],
-      image: '/images/hrms/concepts/ess-portal-3d.jpg',
-      alt: 'Employee Self-Service (ESS) Portal',
+      Visual: SelfServiceMachine,
       reverse: false,
     },
     {
@@ -91,14 +87,13 @@ export default function HrmsModules({ onOpenLightbox }) {
         'Overtime and absenteeism cost impact indicators',
         '1-Click CSV and Excel export for statutory and executive audits',
       ],
-      image: '/images/hrms/concepts/analytics-3d.jpg',
-      alt: 'Workforce BI & Payroll Analytics',
+      Visual: CostBuilding,
       reverse: true,
     },
   ];
 
   return (
-    <section id="modules" className="section-padding bg-gray-50/70 relative overflow-hidden scroll-mt-20">
+    <section id="modules" className="section-padding bg-gray-50/70 relative overflow-clip scroll-mt-20">
       <div className="site-container relative z-10">
         
         {/* Exact Section Header from Source Theme */}
@@ -168,7 +163,7 @@ export default function HrmsModules({ onOpenLightbox }) {
                 </div>
               </div>
 
-              {/* Graphic Column */}
+              {/* Picture Column */}
               <div
                 data-aos={mod.reverse ? 'fade-right' : 'fade-left'}
                 data-aos-delay="150"
@@ -177,28 +172,8 @@ export default function HrmsModules({ onOpenLightbox }) {
                   mod.reverse ? 'lg:order-1' : 'lg:order-2'
                 }`}
               >
-                <div
-                  className="group relative rounded-2xl bg-white border border-gray-200/80 p-2 sm:p-2.5 shadow-lg hover:shadow-2xl hover:border-purple-300 transition-all duration-300 overflow-hidden cursor-zoom-in w-full max-w-lg"
-                  onClick={() => onOpenLightbox(mod.image, mod.alt)}
-                >
-                  <div className="overflow-hidden rounded-xl bg-slate-100">
-                    <img
-                      src={mod.image}
-                      alt={mod.alt}
-                      className="w-full h-auto max-h-[440px] object-contain rounded-xl sm:rounded-2xl transition-transform duration-300 group-hover:scale-[1.01]"
-                      loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.src = '/images/hrms-card-preview.jpg';
-                      }}
-                    />
-                  </div>
-
-                  <div className="absolute inset-0 bg-slate-900/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none rounded-2xl">
-                    <span className="px-3.5 py-1.5 rounded-xl bg-white/95 text-[#7c3aed] text-xs font-bold shadow-md border border-purple-100 inline-flex items-center gap-1.5">
-                      <ZoomIn size={14} />
-                      <span>Click to Enlarge</span>
-                    </span>
-                  </div>
+                <div className="w-full max-w-xl lg:max-w-none">
+                  <mod.Visual isSaudi={isSaudi} />
                 </div>
               </div>
 
