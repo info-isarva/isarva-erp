@@ -34,15 +34,17 @@ const SCAN_X = -1.05;
 const PAPER_WIDTH = 0.86;
 const PAPER_HEIGHT = 1.72;
 
-// Sample products; the GST shown is 18%
+// Sample products and tax for each country: India bills in rupees with 18% GST, Saudi Arabia in riyals with 15% VAT.
 const ITEMS = [
-  { name: 'Notebook Set', price: 240 },
-  { name: 'Water Bottle', price: 350 },
-  { name: 'Gift Box', price: 410 },
+  { name: 'Notebook Set', IN: 240, SA: 24 },
+  { name: 'Water Bottle', IN: 350, SA: 35 },
+  { name: 'Gift Box', IN: 410, SA: 41 },
 ];
-const GST = 0.18;
-
-const money = (n) => `₹${n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const TAXES = {
+  IN: { rate: 0.18, label: 'GST 18%', coin: '₹', money: (n) => `₹${n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` },
+  SA: { rate: 0.15, label: 'VAT 15%', coin: 'SAR', money: (n) => `SAR ${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` },
+};
+const priceOf = (item, tax) => item[tax === TAXES.SA ? 'SA' : 'IN'];
 const part = (value, from, to) => MathUtils.clamp((value - from) / (to - from), 0, 1);
 const smooth = (t) => t * t * (3 - 2 * t);
 const standard = (color, roughness = 0.35, metalness = 0) => new MeshStandardMaterial({ color, roughness, metalness });
@@ -59,7 +61,7 @@ function tube(top, bottom, height, material, x = 0, y = 0, z = 0) {
   return mesh;
 }
 
-function drawScreen(ctx, font, count) {
+function drawScreen(ctx, font, count, tax) {
   const row = (label, value, y, { size = 33, weight = 600, color = '#334155' } = {}) => {
     ctx.font = `${weight} ${size}px ${font}`;
     ctx.fillStyle = color;
@@ -79,21 +81,21 @@ function drawScreen(ctx, font, count) {
       ctx.fillStyle = '#dbeafe';
       ctx.fillRect(12, 88 + i * 54, 616, 50);
     }
-    row(item.name, money(item.price), 125 + i * 54, { weight: 700, color: '#0f172a' });
+    row(item.name, tax.money(priceOf(item, tax)), 125 + i * 54, { weight: 700, color: '#0f172a' });
   });
-  const subtotal = ITEMS.slice(0, count).reduce((sum, item) => sum + item.price, 0);
+  const subtotal = ITEMS.slice(0, count).reduce((sum, item) => sum + priceOf(item, tax), 0);
   ctx.fillStyle = '#e2e8f0';
   ctx.fillRect(32, 256, 576, 3);
-  row('GST 18%', money(subtotal * GST), 301);
+  row(tax.label, tax.money(subtotal * tax.rate), 301);
   ctx.fillStyle = count ? '#2563eb' : '#94a3b8';
   ctx.beginPath();
   ctx.roundRect(16, 324, 608, 104, 16);
   ctx.fill();
-  row('Total', money(subtotal * (1 + GST)), 397, { size: 60, weight: 700, color: '#ffffff' });
+  row('Total', tax.money(subtotal * (1 + tax.rate)), 397, { size: 60, weight: 700, color: '#ffffff' });
 }
 
-function drawPaper(ctx, font, mark) {
-  const subtotal = ITEMS.reduce((sum, item) => sum + item.price, 0);
+function drawPaper(ctx, font, mark, tax) {
+  const subtotal = ITEMS.reduce((sum, item) => sum + priceOf(item, tax), 0);
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, 320, 640);
   if (mark) ctx.drawImage(mark, 108, 26, 104, 107);
@@ -101,7 +103,10 @@ function drawPaper(ctx, font, mark) {
   ctx.textAlign = 'center';
   ctx.font = `700 40px ${font}`;
   ctx.fillText('TAX INVOICE', 160, 180);
+  // Riyal prices are longer, so the Saudi receipt uses a smaller font
+  const fit = tax.coin.length > 1 ? 0.84 : 1;
   const line = (label, value, y, weight = 600, size = 25) => {
+    size = Math.round(size * fit);
     ctx.font = `${weight} ${size}px ${font}`;
     ctx.textAlign = 'left';
     ctx.fillText(label, 24, y);
@@ -109,10 +114,10 @@ function drawPaper(ctx, font, mark) {
     ctx.fillText(value, 296, y);
   };
   ctx.fillRect(24, 204, 272, 3);
-  ITEMS.forEach((item, i) => line(item.name, money(item.price), 244 + i * 38));
-  line('GST 18%', money(subtotal * GST), 358);
+  ITEMS.forEach((item, i) => line(item.name, tax.money(priceOf(item, tax)), 244 + i * 38));
+  line(tax.label, tax.money(subtotal * tax.rate), 358);
   ctx.fillRect(24, 382, 272, 3);
-  line('Total', money(subtotal * (1 + GST)), 432, 700, 36);
+  line('Total', tax.money(subtotal * (1 + tax.rate)), 432, 700, 36);
   for (let i = 0, x = 50; x < 268; i += 1) {
     const width = 2 + ((i * 7) % 5);
     ctx.fillRect(x, 480, width, 90);
@@ -246,7 +251,7 @@ function buildPaper(texture) {
   return new Mesh(geometry, new MeshBasicMaterial({ map: texture, side: DoubleSide, toneMapped: false }));
 }
 
-function buildBackdrop(font) {
+function buildBackdrop(font, tax) {
   const backdrop = new Group();
   const disc = paintedTexture(256, 256, (ctx) => {
     const fill = ctx.createLinearGradient(30, 0, 226, 256);
@@ -272,10 +277,10 @@ function buildBackdrop(font) {
     ctx.arc(64, 64, 52, 0, Math.PI * 2);
     ctx.stroke();
     ctx.fillStyle = '#92400e';
-    ctx.font = `700 76px ${font}`;
+    ctx.font = `700 ${tax.coin.length > 1 ? 34 : 76}px ${font}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('₹', 64, 68);
+    ctx.fillText(tax.coin, 64, 68);
   });
   face.paint();
   const edge = standard('#f59e0b', 0.3, 0.3);
@@ -302,10 +307,12 @@ function buildBackdrop(font) {
 /**
  * Draws the counter inside `container`. Throws when the browser has no WebGL.
  * `onEvent` is told about 'scan' and 'invoice'.
+ * `country` (IN or SA) picks the currency and tax on the bill.
  * `banner` is for the home slider, which has its own circle behind: plays faster and starts over on every visit.
  */
-export function createBillingCounter(container, { still = false, banner = false, settled = false, onEvent } = {}) {
+export function createBillingCounter(container, { still = false, banner = false, settled = false, country = 'IN', onEvent } = {}) {
   const font = sceneFont();
+  const tax = TAXES[country] || TAXES.IN;
   const materials = {
     white: standard('#f8fafc', 0.3),
     slab: standard('#dbe7f8', 0.25),
@@ -316,15 +323,15 @@ export function createBillingCounter(container, { still = false, banner = false,
   };
   const parts = buildCounter(materials);
   const products = buildProducts();
-  const { backdrop, coins, circles } = buildBackdrop(font);
+  const { backdrop, coins, circles } = buildBackdrop(font, tax);
   if (banner) circles.forEach((item) => { item.visible = false; });
 
-  const screen = paintedTexture(640, 440, (ctx, count) => drawScreen(ctx, font, count));
+  const screen = paintedTexture(640, 440, (ctx, count) => drawScreen(ctx, font, count, tax));
   const display = new Mesh(new PlaneGeometry(2.04, 1.4), new MeshBasicMaterial({ map: screen.texture, toneMapped: false }));
   display.position.z = 0.065;
   parts.monitor.add(display);
 
-  const bill = paintedTexture(320, 640, (ctx, mark) => drawPaper(ctx, font, mark));
+  const bill = paintedTexture(320, 640, (ctx, mark) => drawPaper(ctx, font, mark, tax));
   bill.paint(null);
   const paper = buildPaper(bill.texture);
 
