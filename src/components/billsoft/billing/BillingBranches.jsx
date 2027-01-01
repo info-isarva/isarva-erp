@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, KeyRound, Network, UserCog } from 'lucide-react';
 import BranchScene, { BRANCH_BEATS } from './BranchScene';
-import { Reveal, SectionHead, useBeats } from './shared';
+import { LazyVisual, Reveal, SectionHead, useBeats } from './shared';
 
 const POINTS = [
   { icon: KeyRound, text: 'Role-based permissions' },
@@ -95,7 +95,9 @@ export default function BillingBranches({ onOpenDemoModal }) {
 
           <Reveal className="lg:col-span-7">
             <div ref={ref} className="mx-auto max-w-xl lg:max-w-none">
-              <BranchScene step={active} phase={phase} />
+              <LazyVisual className="min-h-80">
+                <BranchScene step={active} phase={phase} />
+              </LazyVisual>
             </div>
           </Reveal>
         </div>

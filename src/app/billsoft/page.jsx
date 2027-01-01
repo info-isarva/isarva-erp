@@ -3,10 +3,15 @@ import { jsonLdHtml, softwareProduct } from '../../lib/structured-data';
 
 export const metadata = {
   title: 'BillSoft – GST Billing & Accounting Software | ISARVA ERP',
-  description: 'GST billing, e-invoicing with signed QR, e-way bills and multi-branch inventory in one accounting software for India and Saudi Arabia. Book a free demo.',
+  description: 'GST billing, IRN e-invoicing, e-way bills and multi-branch inventory for India and Saudi Arabia. Book a free demo.',
   keywords: 'BillSoft accounting software, GST billing software India, E-Invoicing IRN software, E-Way bill automation, Multi-branch accounting software, ZATCA Phase 2 billing Saudi Arabia, Inventory ERP, Party ledgers and SOA, Wholesale and retail billing software',
   alternates: {
     canonical: 'https://www.isarvaerp.com/billsoft',
+    languages: {
+      'en-IN': 'https://www.isarvaerp.com/billsoft',
+      'en-SA': 'https://www.isarvaerp.com/sa/billsoft',
+      'x-default': 'https://www.isarvaerp.com/billsoft',
+    },
   },
   openGraph: {
     title: 'BillSoft – GST Billing & Accounting Software | ISARVA ERP',

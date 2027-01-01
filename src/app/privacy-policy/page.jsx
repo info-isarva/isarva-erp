@@ -1,9 +1,10 @@
 import PrivacyPolicyContent from '../../components/privacy-policy/PrivacyPolicyContent';
+import { lastModifiedFor } from '../../lib/routes';
 import { SITE_URL, ORGANIZATION, breadcrumb, jsonLdHtml } from '../../lib/structured-data';
 
 export const metadata = {
   title: 'Privacy Policy – ISARVA Infotech',
-  description: 'How ISARVA Infotech collects, uses and protects your personal data, and your privacy rights under GDPR and Indian data protection law.',
+  description: 'How ISARVA Infotech protects personal data and your rights under GDPR & Indian data protection law.',
   keywords: 'Privacy Policy, Data Protection, GDPR, Isarva Infotech, Personal Data, Cookie Policy, Data Security, User Rights',
   alternates: {
     canonical: 'https://www.isarvaerp.com/privacy-policy',
@@ -43,6 +44,7 @@ const JSON_LD = {
       name: metadata.title,
       description: metadata.description,
       url: `${SITE_URL}/privacy-policy`,
+      dateModified: lastModifiedFor('/privacy-policy'),
       publisher: { '@id': ORGANIZATION['@id'] },
     },
     breadcrumb('/privacy-policy', 'Privacy Policy'),

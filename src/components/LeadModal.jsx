@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { createPortal } from 'react-dom';
 import {
   X,
@@ -391,9 +392,13 @@ export default function LeadModal({ isOpen, onClose, modalType = 'demo', selecte
             <div className="hidden md:flex md:w-[41%] lg:w-[37%] xl:w-[36%] flex-col justify-between p-5 md:p-6 lg:p-8 xl:p-9 relative overflow-hidden bg-[#eaf8f1] border-b md:border-b-0 md:border-r border-emerald-100/60 md:rounded-l-2xl">
               {/* Background Graphic matching E:\IsarvaIt-Nextjs-wordpress */}
               <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
-                <img
+                <Image
                   src="/images/modal-left-bg.png"
+                  width={476}
+                  height={760}
+                  sizes="(max-width: 768px) 100vw, 40vw"
                   alt=""
+                  aria-hidden="true"
                   className="object-cover object-left-top w-full h-full absolute inset-0"
                 />
               </div>
@@ -548,9 +553,13 @@ export default function LeadModal({ isOpen, onClose, modalType = 'demo', selecte
             <div className="w-full md:w-[59%] lg:w-[63%] xl:w-[64%] p-5 sm:p-6 lg:p-8 xl:p-9 flex flex-col justify-between bg-[#eaf8f1] md:bg-white relative overflow-hidden md:rounded-r-2xl rounded-xl">
               {/* Background Image on Mobile */}
               <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0 md:hidden opacity-95">
-                <img
+                <Image
                   src="/images/modal-left-bg.png"
+                  width={476}
+                  height={760}
+                  sizes="(max-width: 768px) 100vw, 40vw"
                   alt=""
+                  aria-hidden="true"
                   className="object-cover object-top w-full h-full absolute inset-0"
                 />
               </div>

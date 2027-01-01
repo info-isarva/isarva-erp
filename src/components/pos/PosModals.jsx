@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { X } from 'lucide-react';
 import LeadModal from '../LeadModal';
 
@@ -21,10 +22,13 @@ export function PosLightboxModal({ isOpen, onClose, imageSrc, imageAlt }) {
         >
           <X size={20} />
         </button>
-        <img
+        <Image
           src={imageSrc}
           alt={imageAlt || 'Preview'}
-          className="max-w-full max-h-[85vh] rounded-2xl shadow-2xl object-contain border border-white/20"
+          width={1600}
+          height={1000}
+          sizes="90vw"
+          className="h-auto w-auto max-w-full max-h-[85vh] rounded-2xl shadow-2xl object-contain border border-white/20"
           onClick={(e) => e.stopPropagation()}
         />
       </div>

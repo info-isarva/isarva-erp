@@ -3,10 +3,15 @@ import { jsonLdHtml, softwareProduct } from '../../lib/structured-data';
 
 export const metadata = {
   title: 'ISARVA CRM – Lead Management & Sales Pipeline Software',
-  description: 'Capture leads, track deals on a visual pipeline and send GST quotations in one click with ISARVA CRM, on web and mobile. Book a free demo today.',
+  description: 'CRM software for leads, visual Kanban pipelines & 1-click GST quotes on web & mobile. Live in 2–7 days.',
   keywords: 'CRM software India, Lead management software, Kanban sales pipeline, GST quotation software, Mobile CRM app, B2B sales management, Cloud CRM',
   alternates: {
     canonical: 'https://www.isarvaerp.com/crm',
+    languages: {
+      'en-IN': 'https://www.isarvaerp.com/crm',
+      'en-SA': 'https://www.isarvaerp.com/sa/crm',
+      'x-default': 'https://www.isarvaerp.com/crm',
+    },
   },
   openGraph: {
     title: 'ISARVA CRM – Lead Management & Sales Pipeline Software',

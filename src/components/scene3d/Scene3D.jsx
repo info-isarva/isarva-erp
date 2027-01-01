@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { useInView, useReducedMotion } from 'framer-motion';
 
 // Runs when the browser is free, so the 3D never holds up the page itself.
@@ -67,11 +68,14 @@ export default function Scene3D({ load, running, mood, onEvent, fallback = null,
   return (
     <>
       {poster && status !== 'failed' && (
-        <img
+        <Image
           src={poster}
           alt=""
-          width="1000"
-          height="1000"
+          aria-hidden="true"
+          width={1000}
+          height={1000}
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          loading="eager"
           className={`absolute inset-0 h-full w-full object-contain transition-opacity delay-300 duration-300 ${status === 'ready' ? 'opacity-0' : 'opacity-100'}`}
         />
       )}

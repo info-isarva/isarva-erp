@@ -4,6 +4,7 @@ import React, { useState, useRef } from 'react';
 import { ChevronDown, ArrowRight } from 'lucide-react';
 import { useSyncedFaqHeights } from '../../hooks/useSyncedFaqHeights';
 import FaqJsonLd from '../FaqJsonLd';
+import { SAUDI_FAQS } from '../../lib/content/pos-saudi';
 
 export default function PosFaq({ countryCode = 'IN', onOpenDemoModal }) {
   const isSaudi = countryCode === 'SA';
@@ -28,22 +29,7 @@ export default function PosFaq({ countryCode = 'IN', onOpenDemoModal }) {
           q: 'Can we export accounts to Zoho Books or QuickBooks, and manage our own delivery riders?',
           a: 'Yes. You can export ready-to-import journals for Zoho Books, QuickBooks, and Excel, and your own drivers get a simple PIN-protected mobile screen to track deliveries and reconcile COD cash in SAR.',
         },
-        {
-          q: 'Can I customize dining areas, move tables, or merge group bills?',
-          a: 'Yes. Design visual layouts for Main Hall, Family, Outdoor Patio, and VIP rooms with live color status. Move active orders with one-tap Change Table, merge multiple tables onto one bill, and view all unpaid bills in one place.',
-        },
-        {
-          q: 'What happens if the internet or Wi-Fi drops during a busy service?',
-          a: 'ISARVA POS operates offline-first. If internet drops mid-shift, your cashiers can continue taking orders, splitting bills, and printing receipts locally. Once connectivity restores, all shift data automatically syncs to cloud reports.',
-        },
-        {
-          q: 'Does it support Drive-Thru, Quick Serve, Barcode scanning, and Guest QR table ordering?',
-          a: 'Yes. Record vehicle plate and phone numbers in Drive-Thru, run fast counter billing in Quick Serve mode, scan packaged items with a barcode scanner, and let seated guests order directly from their phone via table QR codes.',
-        },
-        {
-          q: 'What hardware and receipt printers are supported?',
-          a: 'ISARVA POS runs right in the browser on Android tablets, Apple iPads, smartphones, and Windows touch PCs — with standard ESC/POS thermal receipt printers (USB, LAN, Bluetooth, or Wi-Fi), barcode scanners, and cash drawers.',
-        },
+        ...SAUDI_FAQS,
       ]
     : [
         {

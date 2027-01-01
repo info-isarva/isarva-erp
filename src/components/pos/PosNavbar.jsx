@@ -52,12 +52,9 @@ export default function PosNavbar({ onOpenDemoModal, onOpenBrochureModal }) {
 
             <Link href="/restaurant-pos" className="flex items-center gap-2.5">
               <img
-                src="/images/isarva-logo.svg"
+                src="/images/isarva-new-logo.png"
                 alt="ISARVA Restaurant POS"
                 className="h-8 sm:h-9 w-auto object-contain"
-                onError={(e) => {
-                  e.currentTarget.src = '/images/isarva-logo.png';
-                }}
               />
               <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wide">
                 Restaurant POS
@@ -118,12 +115,9 @@ export default function PosNavbar({ onOpenDemoModal, onOpenBrochureModal }) {
           <div className="flex items-center justify-between pb-4 border-b border-slate-100">
             <div className="flex items-center gap-2">
               <img
-                src="/images/isarva-logo.svg"
+                src="/images/isarva-new-logo.png"
                 alt="ISARVA Restaurant POS"
                 className="h-8 w-auto object-contain"
-                onError={(e) => {
-                  e.currentTarget.src = '/images/isarva-logo.png';
-                }}
               />
               <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase">
                 Restaurant POS

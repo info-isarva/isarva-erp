@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { WifiOff, RefreshCw, Headphones, ArrowRight, FileText, Zap } from 'lucide-react';
 import PosHeroBuilding from './PosHeroBuilding';
 
@@ -95,6 +96,25 @@ export default function PosHero({ countryCode = 'IN', onOpenDemoModal, onOpenBro
                 <FileText size={17} className="text-[#FF6B12] shrink-0" />
                 <span>Download Brochure</span>
               </button>
+            </div>
+
+            {/* Crawlable regional edition switch link */}
+            <div className="mb-5 text-xs font-semibold text-slate-600">
+              {isSaudi ? (
+                <span>
+                  Operating in India?{' '}
+                  <Link href="/restaurant-pos" className="text-[#007a55] underline underline-offset-2 hover:text-[#005e41]">
+                    Switch to India GST Edition
+                  </Link>
+                </span>
+              ) : (
+                <span>
+                  Operating in Saudi Arabia?{' '}
+                  <Link href="/sa/restaurant-pos" className="text-[#007a55] underline underline-offset-2 hover:text-[#005e41]">
+                    Switch to Saudi Arabia (Arabic &amp; ZATCA Phase 2) Edition
+                  </Link>
+                </span>
+              )}
             </div>
 
             {/* 3 Trust Cards */}

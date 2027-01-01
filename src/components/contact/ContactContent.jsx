@@ -149,6 +149,13 @@ export default function ContactContent() {
                           Stay connected with us on social media for updates, insights, and more.
                         </p>
 
+                        <ul className="mb-6 flex flex-wrap justify-center lg:justify-start gap-2 text-xs font-medium text-emerald-900">
+                          <li className="px-2.5 py-1 rounded-full bg-white/80 border border-emerald-200/70">Mangalore HQ (IN)</li>
+                          <li className="px-2.5 py-1 rounded-full bg-white/80 border border-emerald-200/70">Bangalore (IN)</li>
+                          <li className="px-2.5 py-1 rounded-full bg-white/80 border border-emerald-200/70">Dubai (UAE)</li>
+                          <li className="px-2.5 py-1 rounded-full bg-white/80 border border-emerald-200/70">United Kingdom</li>
+                        </ul>
+
                         <div className="flex gap-4 lg:justify-start justify-center">
                           <a
                             href="https://www.linkedin.com/company/isarvait"

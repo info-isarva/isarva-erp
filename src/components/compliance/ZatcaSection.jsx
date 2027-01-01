@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Check, ShieldCheck } from 'lucide-react';
+import Image from 'next/image';
+import { Check, ShieldCheck, ExternalLink } from 'lucide-react';
 import ZatcaGraphic from './ZatcaGraphic';
 import { renderTitleWithGradient } from '../../lib/render-title';
 
@@ -39,11 +40,14 @@ export default function ZatcaSection({ zatcaData }) {
             <div className="relative w-full max-w-[260px] sm:max-w-[280px] lg:max-w-[290px] aspect-square flex items-center justify-center">
               {/* Dotted Matrix Cyber Map Asset */}
               <div className="w-full h-full rounded-2xl overflow-hidden border border-emerald-500/20 shadow-2xl bg-[#003620]/60 p-2 flex items-center justify-center">
-                <img
+                <Image
                   src="/images/zatca-saudi-map.jpg"
                   alt="Saudi Arabia ZATCA Digital Compliance Map"
+                  width={1024}
+                  height={1024}
+                  sizes="(max-width: 1024px) 90vw, 40vw"
                   className="w-full h-full object-contain rounded-xl"
-                  loading="eager"
+                  loading="lazy"
                 />
               </div>
 
@@ -97,6 +101,19 @@ export default function ZatcaSection({ zatcaData }) {
                   </span>
                 </div>
               ))}
+            </div>
+
+            {/* Official ZATCA Reference */}
+            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-xs text-emerald-100">
+              <span>Standard rate: <strong>15% VAT</strong> · Phase 1 &amp; Phase 2 (Fatoora)</span>
+              <a
+                href="https://zatca.gov.sa/en/E-Invoicing/Pages/default.aspx"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-emerald-300 underline underline-offset-2 hover:text-white"
+              >
+                ZATCA e-Invoicing Portal <ExternalLink size={11} aria-hidden="true" />
+              </a>
             </div>
           </div>
 

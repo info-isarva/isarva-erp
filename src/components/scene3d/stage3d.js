@@ -139,7 +139,7 @@ export function loadMark(onReady) {
   }
   const image = new Image();
   image.onload = () => onReady(image);
-  image.src = '/images/isarva-mark.svg';
+  image.src = '/favicon.png';
 }
 
 /**

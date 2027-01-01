@@ -3,7 +3,7 @@ import { jsonLdHtml, softwareProduct } from '../../../lib/structured-data';
 
 const title = 'Manufacturing ERP – Stock, Production, Costing | ISARVA';
 const description =
-  'Plan production, track materials and know the cost of every product. Stock, shop-floor displays, quality checklists and GST or ZATCA billing in one place.';
+  'Plan production, track stock & product costs with shop-floor displays, QC checklists and GST or ZATCA billing.';
 const url = 'https://www.isarvaerp.com/verticals/manufacturing';
 const ogImage = '/images/manufacturing/manufacturing-shop-floor.jpg';
 

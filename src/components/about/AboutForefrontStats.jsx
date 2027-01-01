@@ -53,9 +53,9 @@ export default function AboutForefrontStats() {
             <Image
               src="/enterprise-transformation-bg.png"
               alt="Digital Excellence"
-              fill
+              width={1600} height={678}
               sizes="(max-width: 1024px) 100vw, 60vw"
-              className="object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
               priority
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#16423C]/90 via-transparent to-transparent flex items-end p-6 md:p-12">
@@ -66,8 +66,8 @@ export default function AboutForefrontStats() {
           </div>
 
           {/* Clean Feature List (2x2 Grid) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-10">
-            <div className="flex gap-4 md:gap-6">
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-10">
+            <li className="flex gap-4 md:gap-6">
               <div className="flex-none w-12 h-12 rounded-xl bg-[#16423C]/5 flex items-center justify-center border border-[#16423C]/10">
                 <Users className="w-6 h-6 text-[#10b981]" />
               </div>
@@ -77,9 +77,9 @@ export default function AboutForefrontStats() {
                   We build with people in mind, ensuring intuitive and impactful experiences that drive engagement and value.
                 </p>
               </div>
-            </div>
+            </li>
 
-            <div className="flex gap-4 md:gap-6">
+            <li className="flex gap-4 md:gap-6">
               <div className="flex-none w-12 h-12 rounded-xl bg-[#16423C]/5 flex items-center justify-center border border-[#16423C]/10">
                 <Lightbulb className="w-6 h-6 text-[#10b981]" />
               </div>
@@ -89,9 +89,9 @@ export default function AboutForefrontStats() {
                   Innovating with intention and real-world value, we solve complex challenges with smart, adaptive technologies.
                 </p>
               </div>
-            </div>
+            </li>
 
-            <div className="flex gap-4 md:gap-6">
+            <li className="flex gap-4 md:gap-6">
               <div className="flex-none w-12 h-12 rounded-xl bg-[#16423C]/5 flex items-center justify-center border border-[#16423C]/10">
                 <TrendingUp className="w-6 h-6 text-[#10b981]" />
               </div>
@@ -101,9 +101,9 @@ export default function AboutForefrontStats() {
                   Scalable solutions tailored to grow your business faster and smarter, aligning every digital brick with your vision.
                 </p>
               </div>
-            </div>
+            </li>
 
-            <div className="flex gap-4 md:gap-6">
+            <li className="flex gap-4 md:gap-6">
               <div className="flex-none w-12 h-12 rounded-xl bg-[#16423C]/5 flex items-center justify-center border border-[#16423C]/10">
                 <Sparkles className="w-6 h-6 text-[#10b981]" />
               </div>
@@ -113,8 +113,8 @@ export default function AboutForefrontStats() {
                   Stripping away complexity to deliver clean and efficient solutions that provide ultimate clarity and performance.
                 </p>
               </div>
-            </div>
-          </div>
+            </li>
+          </ul>
         </div>
 
       </div>

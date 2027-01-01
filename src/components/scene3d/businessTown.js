@@ -453,7 +453,7 @@ export function createBusinessTown(container, { still = false, settled = false, 
   stage.open();
 
   loadMark((image) => {
-    const painted = paintedTexture(256, 262, (ctx) => ctx.drawImage(image, 0, 0, 256, 262));
+    const painted = paintedTexture(256, 262, (ctx) => ctx.drawImage(image, 0, 3, 256, 256));
     painted.paint();
     markMaterial.map = painted.texture;
     markMaterial.opacity = 1;

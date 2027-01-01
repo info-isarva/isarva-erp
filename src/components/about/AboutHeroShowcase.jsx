@@ -15,13 +15,13 @@ export default function AboutHeroShowcase() {
         {/* Eyebrow & Main Headings */}
         <div data-aos="fade-up" data-aos-duration="700" className="inline-flex flex-col items-center mb-6 md:mb-10 section-animate">
           <span className="text-[#10b981] font-black tracking-[0.2em] capitalize text-xs sm:text-sm mb-4">
-            Isarva Infotech
+            About Isarva Infotech
           </span>
           <h1 className="max-w-5xl mb-6">
-            Precision in <span className="italic text-[#10b981] font-bold">Technology</span>
-            <br />
-            Purpose in <span className="italic text-[#10b981] font-bold">Impact</span>
+            ERP &amp; Business Software Company in{' '}
+            <span className="italic text-[#10b981] font-bold">Mangalore, India</span>
           </h1>
+          <span className="text-lg sm:text-xl font-bold text-emerald-900">Precision in Technology, Purpose in Impact</span>
           <p className="mt-2 text-base lg:text-xl text-[#53606b] max-w-3xl mx-auto leading-relaxed font-medium">
             At Isarva Infotech, we are more than an IT consulting firm — we are a strategic technology partner and a catalyst for progress in an ever-evolving digital world.
           </p>

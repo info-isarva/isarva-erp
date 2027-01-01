@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
 } from 'lucide-react';
+import { withSaudiCopy, SAUDI_CAPABILITIES } from '../../lib/content/pos-saudi';
 
 export default function PosCapabilities({ countryCode = 'IN' }) {
   const isSaudi = countryCode === 'SA';
@@ -184,7 +185,7 @@ export default function PosCapabilities({ countryCode = 'IN' }) {
 
         {/* 12 Capabilities Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {capabilities.map((cap, idx) => {
+          {(isSaudi ? withSaudiCopy(capabilities, SAUDI_CAPABILITIES) : capabilities).map((cap, idx) => {
             const Icon = cap.icon;
             return (
               <div

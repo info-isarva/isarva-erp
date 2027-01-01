@@ -81,9 +81,9 @@ export default function AboutPhilosophyGlobe() {
                 <Image
                   src="/globe-final-hd.png"
                   alt="Digital Impact"
-                  fill
+                  width={1024} height={1024}
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#10b981]/10 to-transparent pointer-events-none" />
               </div>

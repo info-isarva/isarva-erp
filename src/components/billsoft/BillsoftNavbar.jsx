@@ -53,12 +53,9 @@ export default function BillsoftNavbar({ onOpenDemoModal, onOpenBrochureModal })
 
             <Link href="/billsoft" className="flex items-center gap-2.5">
               <img
-                src="/images/isarva-logo.svg"
+                src="/images/isarva-new-logo.png"
                 alt="ISARVA BillSoft Accounting Software"
                 className="h-8 sm:h-9 w-auto object-contain"
-                onError={(e) => {
-                  e.currentTarget.src = '/images/isarva-logo.png';
-                }}
               />
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-blue-100 text-[#2563eb] text-xs font-extrabold uppercase tracking-wider">
                 BillSoft ERP

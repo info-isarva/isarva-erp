@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import {
   TrendingUp,
   ShieldCheck,
@@ -101,11 +102,15 @@ export default function SolutionsMetricsRoi() {
         <div data-aos="fade-up" data-aos-duration="700" className="w-full rounded-3xl p-7 sm:p-9 bg-gradient-to-br from-[#002617] via-[#003d27] to-[#002214] text-white border border-emerald-400/30 card-shadow-dark-emerald relative overflow-hidden">
           <Quote className="absolute right-6 bottom-4 w-24 h-24 text-white/5 pointer-events-none" />
           <div className="relative z-10 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
-            <div className="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 p-2 flex items-center justify-center shrink-0 shadow-inner">
-              <img
+            <div className="w-16 h-16 rounded-2xl bg-white border border-white/20 p-2 flex items-center justify-center shrink-0 shadow-inner">
+              <Image
                 src="/favicon.png"
-                alt="ISARVA Logo"
-                className="w-full h-full object-contain brightness-0 invert drop-shadow"
+                alt=""
+                aria-hidden="true"
+                width={48}
+                height={48}
+                className="w-full h-full object-contain"
+                unoptimized
               />
             </div>
             <div>

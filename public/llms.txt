@@ -12,8 +12,11 @@
 - [Restaurant POS (India)](https://www.isarvaerp.com/restaurant-pos): Table layouts, kitchen display, split bills, Swiggy and Zomato orders, and GST bills.
 - [Restaurant POS (Saudi Arabia)](https://www.isarvaerp.com/sa/restaurant-pos): Arabic and English POS with 15% VAT, ZATCA QR receipts, and HungerStation, Jahez and Keeta orders.
 - [Billing Software (BillSoft)](https://www.isarvaerp.com/billsoft): GST billing, e-invoices, E-Way Bills, ledgers and stock across branches.
+- [Billing Software (Saudi Arabia)](https://www.isarvaerp.com/sa/billsoft): Arabic and English invoices, 15% VAT and ZATCA Phase 2.
 - [HRMS & Payroll](https://www.isarvaerp.com/hrms): Biometric and GPS attendance, leave, payroll and employee self-service.
+- [HRMS & Payroll (Saudi Arabia)](https://www.isarvaerp.com/sa/hrms): WPS files, GOSI, Iqama alerts and end-of-service pay.
 - [CRM & Sales](https://www.isarvaerp.com/crm): Leads, a visual sales pipeline, quotations and follow-ups.
+- [CRM (Saudi Arabia)](https://www.isarvaerp.com/sa/crm): WhatsApp leads, quotes in SAR with 15% VAT, and follow-ups.
 - [Pricing](https://www.isarvaerp.com/pricing): What each plan includes, compared side by side.
 
 ## Industries
@@ -21,6 +24,19 @@
 - [Restaurants](https://www.isarvaerp.com/verticals/restaurant): Tables, kitchen, billing, recipe stock and cost, staff shifts and branches in one system.
 - [Manufacturing](https://www.isarvaerp.com/verticals/manufacturing): Stock, shop-floor displays, machine monitoring, quality checklists and cost per product.
 - [BPO and ITES](https://www.isarvaerp.com/verticals/bpo-ites): Day and night shifts, attendance, overtime, allowances and payroll.
+- [Banking and financial services](https://www.isarvaerp.com/verticals/banking-financial-services): Modernising old systems, mobile services, data use, and banking websites and software.
+
+## Guides
+
+- [GST e-invoicing guide](https://www.isarvaerp.com/blog/gst-e-invoicing-guide): Turnover limit, 30-day rule, IRN steps and common errors.
+- [ZATCA Phase 2 guide](https://www.isarvaerp.com/blog/zatca-phase-2-guide): Waves 24 and 25, invoice types and a checklist.
+
+## Comparisons
+
+- [ISARVA vs Petpooja](https://www.isarvaerp.com/compare/petpooja): Restaurant POS in India.
+- [ISARVA vs Foodics](https://www.isarvaerp.com/compare/foodics): Restaurant POS in Saudi Arabia.
+- [ISARVA vs TallyPrime](https://www.isarvaerp.com/compare/tally): Billing and accounting.
+- [ISARVA vs Zoho Books](https://www.isarvaerp.com/compare/zoho-books): Billing and accounting.
 
 ## Company
 
@@ -35,3 +51,4 @@
 ## Optional
 
 - [Privacy policy](https://www.isarvaerp.com/privacy-policy): How personal data is collected, used and protected.
+- [Terms of service](https://www.isarvaerp.com/terms): Rules for using the website, demos and software.

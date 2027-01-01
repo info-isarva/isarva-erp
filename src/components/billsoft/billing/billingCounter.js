@@ -424,7 +424,7 @@ export function createBillingCounter(container, { still = false, banner = false,
   stage.open();
 
   loadMark((image) => {
-    const mark = paintedTexture(256, 262, (ctx) => ctx.drawImage(image, 0, 0, 256, 262));
+    const mark = paintedTexture(256, 262, (ctx) => ctx.drawImage(image, 0, 3, 256, 256));
     mark.paint();
     parts.markMaterial.map = mark.texture;
     parts.markMaterial.opacity = 1;

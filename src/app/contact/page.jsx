@@ -1,9 +1,10 @@
 import ContactContent from '../../components/contact/ContactContent';
+import { lastModifiedFor } from '../../lib/routes';
 import { ORGANIZATION } from '../../lib/structured-data';
 
 export const metadata = {
   title: 'Contact ISARVA – Book a Free ERP Demo',
-  description: 'Talk to ISARVA about Restaurant POS, BillSoft accounting, HRMS and CRM. Book a free demo or send us a message and we\'ll reply within 24 hours.',
+  description: 'Book a free demo for Restaurant POS, BillSoft, HRMS or CRM, or message our team — we reply within 24 hours.',
   keywords: 'Contact ISARVA, ERP Consultation, Restaurant POS Support, BillSoft Accounting Demo, HRMS Software Contact, ISARVA Infotech Mangalore Bangalore Dubai UK, Business Management Software',
   alternates: {
     canonical: 'https://www.isarvaerp.com/contact',
@@ -43,6 +44,7 @@ const CONTACT_JSON_LD = {
       url: 'https://www.isarvaerp.com/contact',
       name: 'Contact ISARVA – Book a Free ERP Demo',
       description: "Have a project in mind? Send us a message and we'll respond within 24 hours.",
+      dateModified: lastModifiedFor('/contact'),
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -62,17 +64,14 @@ const CONTACT_JSON_LD = {
       },
     },
     {
-      '@type': 'Organization',
-      '@id': 'https://www.isarvaerp.com/#organization',
-      name: 'ISARVA Infotech Private Limited',
-      url: 'https://www.isarvaerp.com',
-      logo: ORGANIZATION.logo,
+      ...ORGANIZATION,
       contactPoint: [
         {
           '@type': 'ContactPoint',
           telephone: '+91-9902863697',
           contactType: 'customer support',
           email: 'marketing@isarvait.com',
+          areaServed: ['IN', 'SA'],
           availableLanguage: ['English', 'Hindi', 'Arabic'],
           hoursAvailable: {
             '@type': 'OpeningHoursSpecification',
@@ -81,37 +80,6 @@ const CONTACT_JSON_LD = {
             closes: '18:30',
           },
         },
-      ],
-      address: [
-        {
-          '@type': 'PostalAddress',
-          addressLocality: 'Mangalore',
-          addressRegion: 'Karnataka',
-          addressCountry: 'IN',
-          streetAddress: 'Bajpe',
-        },
-        {
-          '@type': 'PostalAddress',
-          addressLocality: 'Bangalore',
-          addressRegion: 'Karnataka',
-          addressCountry: 'IN',
-        },
-        {
-          '@type': 'PostalAddress',
-          addressLocality: 'Dubai',
-          addressCountry: 'AE',
-        },
-        {
-          '@type': 'PostalAddress',
-          addressLocality: 'United Kingdom',
-          addressCountry: 'GB',
-        },
-      ],
-      sameAs: [
-        'https://www.linkedin.com/company/isarvait',
-        'https://www.facebook.com/IsarvaInfotech',
-        'https://www.instagram.com/isarvait',
-        'https://www.youtube.com/@isarvainfotech',
       ],
     },
   ],

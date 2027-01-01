@@ -65,6 +65,7 @@ export default function HrmsPageContent() {
     if (typeof window !== 'undefined') {
       localStorage.setItem('isarva_country', code);
     }
+    if (code === 'SA') router.push('/sa/hrms');
   };
 
   const currentCountry = content?.countries?.find((c) => c.code === countryCode) || {

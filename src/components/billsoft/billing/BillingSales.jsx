@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, FileCheck2, FileClock, FileText, Printer, ScanBarcode, ShoppingCart, TrendingUp, Truck, Undo2, Wallet } from 'lucide-react';
 import SaleScene from './SaleScene';
-import { Reveal, SectionHead } from './shared';
+import { LazyVisual, Reveal, SectionHead } from './shared';
 
 const STEPS = [
   {
@@ -73,7 +73,9 @@ export default function BillingSales({ onOpenDemoModal }) {
           {/* The scene stays in view while the steps scroll: beside it on desktop, under it on phones */}
           <div className="sticky top-20 z-10 -mx-4 bg-white px-4 pb-3 pt-2 lg:static lg:mx-0 lg:p-0">
             <div className="mx-auto max-w-sm lg:sticky lg:top-28 lg:max-w-xl">
-              <SaleScene step={active} />
+              <LazyVisual ratio="480 / 400">
+                <SaleScene step={active} />
+              </LazyVisual>
             </div>
           </div>
 

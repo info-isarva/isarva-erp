@@ -3,10 +3,15 @@ import { jsonLdHtml, softwareProduct } from '../../lib/structured-data';
 
 export const metadata = {
   title: 'ISARVA HRMS – Payroll, Attendance & Compliance Software',
-  description: 'Automate payroll, biometric and GPS attendance, and PF, ESI, TDS and WPS compliance with ISARVA HRMS, plus mobile self-service. Book a free demo.',
+  description: 'HRMS & payroll software: biometric/GPS attendance, PF, ESI, TDS & WPS compliance. Live in 2–5 days.',
   keywords: 'HRMS software India, Payroll software India, Biometric attendance software, GPS attendance app, PF ESI TDS compliance software, Employee self service portal, Cloud payroll ERP, Saudi Arabia WPS payroll',
   alternates: {
     canonical: 'https://www.isarvaerp.com/hrms',
+    languages: {
+      'en-IN': 'https://www.isarvaerp.com/hrms',
+      'en-SA': 'https://www.isarvaerp.com/sa/hrms',
+      'x-default': 'https://www.isarvaerp.com/hrms',
+    },
   },
   openGraph: {
     title: 'ISARVA HRMS – Payroll, Attendance & Compliance Software',

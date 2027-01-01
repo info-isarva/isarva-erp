@@ -1,10 +1,11 @@
 import AboutPageContent from '../../components/about/AboutPageContent';
+import { lastModifiedFor } from '../../lib/routes';
 import { ORGANIZATION } from '../../lib/structured-data';
 
 export const metadata = {
   title: 'About ISARVA – ERP & Software Company, Mangalore',
   description:
-    'ISARVA Infotech builds cloud ERP, Restaurant POS, accounting, HRMS and CRM software for growing businesses in India and Saudi Arabia. Meet the team behind it.',
+    'Founded in 2010, ISARVA Infotech builds cloud ERP, POS, HRMS & CRM for India and Saudi Arabia.',
   keywords:
     'about us, company profile, IT company, software development company, technology partner, innovation, web design, web development, software development, Next.js, React, WordPress, ERP, CRM, HRMS, custom software, digital transformation',
   alternates: {
@@ -48,6 +49,7 @@ const ABOUT_JSON_LD = {
       name: 'About ISARVA – ERP & Software Company, Mangalore',
       description:
         "Precision in Technology. Purpose in Impact. Learn about Isarva Infotech's legacy of innovation, our expert team, and commitment to delivering exceptional digital solutions.",
+      dateModified: lastModifiedFor('/about'),
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -67,20 +69,9 @@ const ABOUT_JSON_LD = {
       },
     },
     {
-      '@type': 'Organization',
-      '@id': 'https://www.isarvaerp.com/#organization',
-      name: 'ISARVA Infotech Private Limited',
-      url: 'https://www.isarvaerp.com',
-      logo: ORGANIZATION.logo,
-      foundingDate: '2010',
+      ...ORGANIZATION,
       description:
         'Strategic technology partner providing enterprise ERP, cloud software, retail POS, and custom digital transformation solutions.',
-      sameAs: [
-        'https://www.linkedin.com/company/isarvait',
-        'https://www.facebook.com/IsarvaInfotech',
-        'https://www.instagram.com/isarvait',
-        'https://www.youtube.com/@isarvainfotech',
-      ],
     },
   ],
 };

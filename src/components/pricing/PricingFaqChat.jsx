@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 
@@ -27,7 +28,7 @@ const STATIC_MESSAGES = SCRIPT.slice(0, 2).flatMap((m, i) => [
 function Avatar() {
   return (
     <span className="flex items-center justify-center w-7 h-7 rounded-full bg-white ring-1 ring-brand-100 shrink-0">
-      <img src="/images/favicon.png" alt="" width={18} height={18} className="w-4 h-4" />
+      <Image unoptimized src="/favicon.png" alt="" aria-hidden="true" width={18} height={18} className="w-4 h-4" />
     </span>
   );
 }
@@ -86,7 +87,7 @@ export default function PricingFaqChat({ onOpenModal }) {
       {/* Chat header */}
       <div className="flex items-center gap-3 px-5 py-4 border-b border-brand-100 bg-gradient-to-r from-brand-500 to-brand-700">
         <span className="flex items-center justify-center w-10 h-10 rounded-full bg-white shrink-0">
-          <img src="/images/favicon.png" alt="" width={24} height={24} className="w-6 h-6" />
+          <Image unoptimized src="/favicon.png" alt="" aria-hidden="true" width={24} height={24} className="w-6 h-6" />
         </span>
         <span className="min-w-0">
           <span className="block text-sm font-bold text-white">ISARVA Support</span>

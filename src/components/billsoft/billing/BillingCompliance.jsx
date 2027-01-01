@@ -16,6 +16,7 @@ import {
   Cloud,
   CloudUpload,
   Database,
+  ExternalLink,
   FileCheck2,
   FileOutput,
   FileSearch,
@@ -152,7 +153,7 @@ function InvoiceHub({ tick }) {
       <div className="grid flex-1 items-center gap-4 md:grid-cols-2 xl:flex xl:flex-col xl:gap-3">
         <div>
           <span className="relative mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-white ring-1 ring-blue-200" aria-hidden="true">
-            <Image src="/images/isarva-mark.svg" alt="" aria-hidden="true" width={60} height={61} />
+            <Image src="/favicon.png" alt="" aria-hidden="true" width={60} height={60} unoptimized />
             <motion.span
               className="absolute -bottom-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white ring-4 ring-blue-100"
               animate={tick === SEND ? { scale: [1, 1.3, 1] } : { scale: 1 }}
@@ -418,6 +419,25 @@ export default function BillingCompliance() {
           <span className="h-4 w-px bg-blue-300" aria-hidden="true" />
           <span>Compliant</span>
           <span className="hidden h-px w-16 bg-blue-300 sm:block" aria-hidden="true" />
+        </div>
+
+        {/* Verified Statutory Specifications & Official Portals */}
+        <div className="mt-6 max-w-4xl mx-auto rounded-2xl border border-blue-100 bg-slate-50/80 px-4 py-4 sm:px-6 text-center text-xs sm:text-sm text-slate-700">
+          <p className="font-semibold text-slate-900 mb-2">
+            Built for Indian GST (CGST, SGST, IGST) · E-Invoice IRN &amp; QR · 8-Step E-Way Bill &amp; IRN Lifecycle
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs">
+            <span className="text-slate-500 font-medium">Official documentation:</span>
+            <a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900">
+              GST Portal (gst.gov.in) <ExternalLink size={11} aria-hidden="true" />
+            </a>
+            <a href="https://einvoice1.gst.gov.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900">
+              e-Invoice IRP (einvoice1.gst.gov.in) <ExternalLink size={11} aria-hidden="true" />
+            </a>
+            <a href="https://ewaybillgst.gov.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900">
+              E-Way Bill Portal (ewaybillgst.gov.in) <ExternalLink size={11} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

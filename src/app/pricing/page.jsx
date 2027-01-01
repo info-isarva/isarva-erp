@@ -1,9 +1,11 @@
 import PricingPageContent from '../../components/pricing/PricingPageContent';
 import { getSiteDetails } from '../../lib/content-store';
+import { PRICING_PRODUCTS } from '../../lib/content/pricing';
+import { jsonLdHtml, pricedProducts, webPageGraph } from '../../lib/structured-data';
 
 const title = 'ISARVA ERP Pricing – POS, BillSoft, HRMS & CRM Plans';
 const description =
-  'Compare ISARVA ERP plans for Restaurant POS, BillSoft accounting, HRMS payroll and CRM. No per-user penalty, GST & ZATCA ready, with a Full Suite bundle.';
+  'Compare ISARVA ERP plans: POS, BillSoft, HRMS & CRM. No per-user fees, GST & ZATCA ready. Free demo.';
 const url = 'https://www.isarvaerp.com/pricing';
 
 // Details saved in /admin show here within about a minute.
@@ -24,8 +26,8 @@ export const metadata = {
     type: 'website',
     images: [
       {
-        url: '/isarva-og.jpg',
-        secureUrl: 'https://www.isarvaerp.com/isarva-og.jpg',
+        url: '/images/og/pricing-og.jpg',
+        secureUrl: 'https://www.isarvaerp.com/images/og/pricing-og.jpg',
         width: 1200,
         height: 630,
         alt: title,
@@ -37,12 +39,25 @@ export const metadata = {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/isarva-og.jpg']
+    images: ['/images/og/pricing-og.jpg']
   }
 };
+
+const PRICING_JSON_LD = webPageGraph({
+  path: '/pricing',
+  name: title,
+  description,
+  breadcrumbName: 'Pricing'
+});
+PRICING_JSON_LD['@graph'].push(...pricedProducts(PRICING_PRODUCTS));
 
 export default async function PricingPage() {
   const siteDetails = await getSiteDetails();
 
-  return <PricingPageContent siteDetails={siteDetails} />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(PRICING_JSON_LD)} />
+      <PricingPageContent siteDetails={siteDetails} />
+    </>
+  );
 }

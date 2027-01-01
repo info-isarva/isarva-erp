@@ -65,6 +65,7 @@ export default function CrmPageContent() {
     if (typeof window !== 'undefined') {
       localStorage.setItem('isarva_country', code);
     }
+    if (code === 'SA') router.push('/sa/crm');
   };
 
   const currentCountry = content?.countries?.find((c) => c.code === countryCode) || {

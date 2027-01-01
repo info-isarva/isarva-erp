@@ -1,0 +1,100 @@
+# ISARVA ERP — Full Product & Compliance Reference
+
+> Last updated: 2026-12-31
+> Publisher: ISARVA Infotech Private Limited (founded 2010, HQ: Bajpe, Mangalore, Karnataka, India)
+> Canonical site: https://www.isarvaerp.com
+> Sales & support: marketing@isarvait.com | +91 9902863697 (Mon–Fri, 09:30–18:30 IST; 24/7 support available for peak-hour operations)
+> Offices: Mangalore (IN), Bangalore (IN), Dubai (AE), United Kingdom (GB)
+> Markets served: India (en-IN, INR) and Saudi Arabia (en-SA / ar-SA, SAR)
+
+## Platform Overview
+
+ISARVA ERP is a modular, cloud-ready business management suite. Businesses can adopt one module and add others later on a unified database without per-user seat penalties.
+
+Core platform facts:
+- 4 flagship modules: Restaurant POS, BillSoft Accounting, HRMS & Payroll, and CRM & Sales
+- 4 dedicated industry verticals: Restaurants, Manufacturing, BPO & ITES, and Banking & Financial Services
+- Deployment timeline: 2–4 weeks for full ERP rollout (2–5 business days HRMS, 2–7 business days CRM)
+- Uptime SLA: 99.98% platform target (99.9% AWS cloud SLA on HRMS & CRM)
+- Security: 256-bit SSL encryption, role-based access control, 4-digit staff PINs, audit logs
+- Pricing model: Per business, branch, or module (no per-user penalty); quotes on request; free live demos
+
+---
+
+## Products
+
+### 1. Restaurant POS — India (`https://www.isarvaerp.com/restaurant-pos`)
+- Tax compliance: Indian GST (CGST, SGST, IGST) with 1-click bulk tax updates by category
+- Payments: Cash (INR), UPI (GPay, PhonePe, Paytm), debit/credit cards, wallets, gift cards, food vouchers, customer credit
+- Delivery integrations: Swiggy, Zomato, direct web store, and in-house delivery riders (4-digit PIN mobile app + COD reconciliation)
+- Core workflows: 8 deep-dive modules, 10 outlet formats (Food Courts, Cafés, Fine Dining, Bars, Pizzerias, QSR, Desserts, Chains, Bakery, Cloud Kitchens), 12 core capabilities
+- Operations: Offline-first billing (tested with 100+ concurrent peak orders), KDS with instant "Sold Out" toggle, recipe BOM & prep yield, Drive-Thru, Quick Serve, Barcode Mode, Guest QR table ordering
+- Accounting exports: Zoho Books, QuickBooks, and Excel
+- Hardware: Browser-based on Android tablets, iPads, smartphones, Windows touch PCs, ESC/POS thermal printers (USB/LAN/BT/Wi-Fi), barcode scanners, cash drawers
+- Official references: https://www.gst.gov.in/ | https://einvoice1.gst.gov.in/
+
+### 2. Restaurant POS — Saudi Arabia (`https://www.isarvaerp.com/sa/restaurant-pos`)
+- Tax compliance: 15% VAT, ZATCA Phase 1 & Phase 2 (Fatoora) onboarding with bilingual QR receipts, live invoice status queue, and retry handling
+- Languages: Arabic (RTL) and English across billing screens, KDS, manager reports, and customer receipts
+- Payments: SAR, mada, Visa/Mastercard, Apple Pay, STC Pay, contactless SoftPOS, gift cards, vouchers, split checks
+- Delivery integrations: HungerStation, Jahez, Keeta, direct web store, separate app pricing, and own-rider COD in SAR
+- Accounting exports: Zoho Books, QuickBooks, and Excel with 15% VAT journal mapping
+- Official reference: https://zatca.gov.sa/en/E-Invoicing/Pages/default.aspx
+
+### 3. BillSoft Accounting (`https://www.isarvaerp.com/billsoft`)
+- Billing & compliance: Indian GST (CGST, SGST, IGST), direct IRP e-Invoice IRN & signed QR generation, 8-step E-Way Bill lifecycle (generate, update vehicle, extend validity, cancel), and ZATCA Phase 2 support for Saudi Arabia
+- Multi-branch & inventory: Headquarters, warehouses, and retail branches synced in real time; inter-branch Material Transfer Notes (MTN); branch-wise P&L and consolidated balance sheets
+- Banking & ledgers: 30/60/90-day debtor/creditor aging, Excel/CSV bank reconciliation, Statements of Account (SOA), WhatsApp payment reminders
+- Templates & migration: 13+ invoice themes (A4, A5, 80mm thermal); 1-click Excel/CSV import from Tally, Busy, or spreadsheets
+- Official references: https://www.gst.gov.in/ | https://einvoice1.gst.gov.in/ | https://ewaybillgst.gov.in/
+
+### 4. HRMS & Payroll (`https://www.isarvaerp.com/hrms`)
+- Statutory compliance: India EPFO (PF), ESIC (ESI), Professional Tax, TDS withholding, and GCC/Saudi Wage Protection System (WPS)
+- Attendance & shifts: Biometric machine integration, geofenced GPS mobile punch, day/night/rotational shifts, overtime & allowances
+- Payroll & ESS: 1-click monthly payslips via WhatsApp & Email, leave approval hierarchies, role-based access, employee self-service on web & mobile
+- Scale & onboarding: 10 to 10,000+ employees; 2–5 business days guided go-live; 99.9% AWS uptime SLA
+- Official references: https://www.epfindia.gov.in/ | https://www.esic.gov.in/ | https://www.incometaxindia.gov.in/
+
+### 5. CRM & Sales (`https://www.isarvaerp.com/crm`)
+- Lead & pipeline management: Omnichannel lead capture (web forms, WhatsApp, Email), visual drag-and-drop Kanban pipeline, automated follow-up reminders & escalations
+- Quotations & mobile: Instant GST quotations on web and mobile, custom fields & vertical templates (IT, Manufacturing, Healthcare, Retail, Real Estate), field-rep visit logging
+- Scale & onboarding: 5 to 5,000+ sales reps; 2–7 business days guided go-live; 99.9% AWS uptime SLA; 256-bit SSL encryption
+
+### 6. Saudi Arabia product pages
+- Billing (`https://www.isarvaerp.com/sa/billsoft`): Arabic and English tax and simplified invoices, 15% VAT, ZATCA Phase 2 clearance and reporting, stock and branch reports
+- HRMS (`https://www.isarvaerp.com/sa/hrms`): WPS salary files, GOSI contributions, Iqama and passport expiry alerts, end-of-service pay
+- CRM (`https://www.isarvaerp.com/sa/crm`): WhatsApp leads, quotations in SAR with 15% VAT, follow-ups and field visit notes
+
+---
+
+## Industry Verticals
+
+- **Restaurants** (`https://www.isarvaerp.com/verticals/restaurant`): Floor plans, KDS, recipe costing & stock, staff shifts, multi-branch control for India & Saudi Arabia.
+- **Manufacturing** (`https://www.isarvaerp.com/verticals/manufacturing`): Raw material stock, production planning, shop-floor displays, machine monitoring, QC checklists, product costing, GST/ZATCA billing.
+- **BPO & ITES** (`https://www.isarvaerp.com/verticals/bpo-ites`): 24/7 day/night shift rosters, biometric attendance, overtime & night allowances, automated payroll.
+- **Banking & Financial Services** (`https://www.isarvaerp.com/verticals/banking-financial-services`): Modernising old systems, mobile services, data use, and banking websites and software.
+
+---
+
+## Key Pages & Official Links
+
+- Home (India): https://www.isarvaerp.com
+- Home (Saudi Arabia): https://www.isarvaerp.com/sa
+- All Solutions: https://www.isarvaerp.com/solutions
+- ERP Features: https://www.isarvaerp.com/erp-features
+- Why Choose ISARVA: https://www.isarvaerp.com/why-choose-us
+- Pricing: https://www.isarvaerp.com/pricing
+- About: https://www.isarvaerp.com/about
+- Contact: https://www.isarvaerp.com/contact
+- GST e-invoicing guide: https://www.isarvaerp.com/blog/gst-e-invoicing-guide
+- ZATCA Phase 2 guide: https://www.isarvaerp.com/blog/zatca-phase-2-guide
+- Comparisons (Petpooja, Foodics, TallyPrime, Zoho Books): https://www.isarvaerp.com/compare
+- Privacy Policy: https://www.isarvaerp.com/privacy-policy
+- Terms of Service: https://www.isarvaerp.com/terms
+
+## Social Profiles (`sameAs`)
+
+- LinkedIn: https://www.linkedin.com/company/isarvait
+- Facebook: https://www.facebook.com/IsarvaInfotech
+- Instagram: https://www.instagram.com/isarvait
+- YouTube: https://www.youtube.com/@isarvainfotech

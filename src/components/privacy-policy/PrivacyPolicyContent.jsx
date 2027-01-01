@@ -38,6 +38,7 @@ import {
   ArrowUp,
 } from 'lucide-react';
 import { renderTitleWithGradient } from '../../lib/render-title';
+import DataTable from '../article/DataTable';
 import Navbar from '../Navbar';
 import Footer from '../Footer';
 import LeadModal from '../LeadModal';
@@ -388,11 +389,11 @@ function PrinciplesSection() {
           </p>
         </div>
 
-        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <ul className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {CORE_PRINCIPLES.map((principle, idx) => {
             const Icon = principle.icon;
             return (
-              <div
+              <li
                 key={idx}
                 data-aos="fade-up"
                 data-aos-delay={(idx % 3) * 90 + 80}
@@ -411,10 +412,36 @@ function PrinciplesSection() {
                 </div>
                 <h3>{principle.title}</h3>
                 <p className="mt-2">{principle.description}</p>
-              </div>
+              </li>
             );
           })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// The policy in one table; the sections below hold the full wording.
+const DATA_SUMMARY = [
+  ['Details you give us', 'Name, email, phone number, company, project details', 'Reply to enquiries, prepare quotes and deliver services', 'Ask us to correct or delete it'],
+  ['Technical data', 'IP address, browser, device, pages visited, referring page', 'Understand site use and improve the website', 'Control cookies in your browser'],
+  ['Data from other platforms', 'Details shared by LinkedIn, Google or referral partners', 'Follow up when you contact us through them', 'Ask us for a copy or deletion'],
+  ['Marketing choices', 'Your consent to receive updates', 'Send news and offers only if you agreed', 'Unsubscribe in any email'],
+];
+
+function DataSummary() {
+  return (
+    <section className="section-padding-sm bg-slate-50">
+      <div className="site-container">
+        <div className="section-header">
+          <span className="section-eyebrow">AT A GLANCE</span>
+          <h2>{renderTitleWithGradient('What we collect and why')}</h2>
         </div>
+        <DataTable
+          caption="Personal data ISARVA Infotech collects, why, and your control over it"
+          head={['Data', 'Examples', 'Why we use it', 'Your control']}
+          rows={DATA_SUMMARY}
+        />
       </div>
     </section>
   );
@@ -484,7 +511,7 @@ function TableOfContents({ activeId, onNavClick }) {
     <div className="sticky top-24 w-full">
       <div className="rounded-2xl bg-white border border-slate-200/80 shadow-lg shadow-slate-900/5 p-4 sm:p-5 space-y-3 max-h-[calc(100vh-7rem)] overflow-y-auto">
         <div className="pb-3 border-b border-slate-100 text-center">
-          <h4>On This Page</h4>
+          <h3 className="as-h4">On This Page</h3>
         </div>
         <nav className="space-y-1.5">
           {TABLE_OF_CONTENTS.map((item) => {
@@ -532,7 +559,7 @@ function MobileTableOfContents({ activeId, onNavClick }) {
   return (
     <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-sm space-y-2.5">
       <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-        <h4>On This Page</h4>
+        <h3 className="as-h4">On This Page</h3>
         <span className="text-xs text-slate-400">Scroll to explore</span>
       </div>
       <div className="flex gap-2 overflow-x-auto pb-1 pt-0.5 scrollbar-none">
@@ -575,9 +602,9 @@ function PolicySection({ section }) {
       </div>
 
       {/* Content Items */}
-      <div className="space-y-4 pl-0 sm:pl-13">
+      <ul className="space-y-4 pl-0 sm:pl-13">
         {section.items.map((item, idx) => (
-          <div
+          <li
             key={idx}
             className="rounded-xl bg-slate-50/80 border border-slate-200/60 p-5 hover:border-slate-300/80 transition-colors"
           >
@@ -595,9 +622,9 @@ function PolicySection({ section }) {
                 </div>
               )}
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
@@ -959,6 +986,9 @@ export default function PrivacyPolicyContent() {
 
         {/* Core Principles */}
         <PrinciplesSection />
+
+        {/* Summary table */}
+        <DataSummary />
 
         {/* Policy Sections with Sidebar TOC */}
         <section className="section-padding bg-white relative">
