@@ -16,6 +16,7 @@ import {
   Handshake,
   Factory,
   Headset,
+  Landmark,
   Store,
   ArrowRight,
   Check
@@ -33,6 +34,7 @@ const SITE_SEARCH_PAGES = [
   { label: 'Restaurant Vertical', href: '/verticals/restaurant', keywords: 'industries vertical restaurant cafe kitchen' },
   { label: 'Manufacturing Vertical', href: '/verticals/manufacturing', keywords: 'industries vertical manufacturing factory production' },
   { label: 'BPO & ITES Vertical', href: '/verticals/bpo-ites', keywords: 'industries vertical bpo ites call centre outsourcing' },
+  { label: 'Banking & Financial Services', href: '/verticals/banking-financial-services', keywords: 'industries vertical banking financial services finance' },
   { label: 'ERP Features', href: '/erp-features', keywords: 'features modules' },
   { label: 'Why Choose Us', href: '/why-choose-us', keywords: 'why choose benefits' },
   { label: 'Contact Us', href: '/contact', keywords: 'contact support demo' },
@@ -66,6 +68,15 @@ const VERTICALS = [
     tone: 'bg-purple-100 text-purple-600',
     hover: 'hover:bg-purple-50',
     current: 'border-purple-500 text-purple-700 bg-purple-50/50',
+  },
+  {
+    label: 'Banking & Finance',
+    text: 'Digital banking & modernization',
+    href: '/verticals/banking-financial-services',
+    icon: Landmark,
+    tone: 'bg-teal-100 text-teal-700',
+    hover: 'hover:bg-teal-50',
+    current: 'border-teal-500 text-teal-700 bg-teal-50/50',
   },
 ];
 

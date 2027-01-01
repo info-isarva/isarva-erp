@@ -17,6 +17,7 @@ const PUBLIC_ROUTES = [
   { path: '/verticals/restaurant', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/verticals/manufacturing', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/verticals/bpo-ites', changeFrequency: 'monthly', priority: 0.8 },
+  { path: '/verticals/banking-financial-services', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/privacy-policy', changeFrequency: 'yearly', priority: 0.3 }
 ];
 
