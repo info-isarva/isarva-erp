@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 
 /**
  * India National Flag Component
@@ -8,9 +9,11 @@ import React from 'react';
  */
 export function IndiaFlag({ className = 'w-5 h-3.5' }) {
   return (
-    <img
+    <Image
       src="/images/flags/in-flag.png"
       alt="Flag of India"
+      width={32}
+      height={21}
       className={`inline-block object-cover rounded-xs shadow-2xs border border-slate-200/80 overflow-hidden shrink-0 ${className}`}
       loading="eager"
     />
@@ -23,9 +26,11 @@ export function IndiaFlag({ className = 'w-5 h-3.5' }) {
  */
 export function SaudiFlag({ className = 'w-5 h-3.5' }) {
   return (
-    <img
+    <Image
       src="/images/flags/sa-flag.png"
       alt="Flag of Saudi Arabia"
+      width={32}
+      height={21}
       className={`inline-block object-cover rounded-xs shadow-2xs border border-slate-200/80 overflow-hidden shrink-0 ${className}`}
       loading="eager"
     />

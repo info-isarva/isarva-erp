@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
@@ -22,13 +23,18 @@ import {
   Check
 } from 'lucide-react';
 import FlagIcon from './FlagIcon';
+import { regionalHref } from '../lib/routes';
 
 const SITE_SEARCH_PAGES = [
   { label: 'Home', href: '/', keywords: 'home erp platform' },
   { label: 'About Us', href: '/about', keywords: 'about company isarva' },
   { label: 'All Solutions', href: '/solutions', keywords: 'solutions overview' },
   { label: 'Billing Software', href: '/billsoft', keywords: 'billsoft accounting billing gst invoice' },
-  { label: 'Restaurant POS', href: '/restaurant-pos', keywords: 'pos restaurant food cafe' },
+  { label: 'Restaurant POS', href: '/restaurant-pos', keywords: 'pos restaurant food cafe india gst' },
+  { label: 'Saudi Restaurant POS', href: '/sa/restaurant-pos', keywords: 'pos restaurant saudi arabia zatca arabic ksa' },
+  { label: 'Saudi Billing Software', href: '/sa/billsoft', keywords: 'billing accounting saudi arabia zatca vat fatoora ksa' },
+  { label: 'Saudi HRMS & Payroll', href: '/sa/hrms', keywords: 'hrms payroll saudi arabia wps gosi iqama ksa' },
+  { label: 'Saudi CRM', href: '/sa/crm', keywords: 'crm sales saudi arabia whatsapp ksa' },
   { label: 'HRMS & Payroll', href: '/hrms', keywords: 'hrms payroll hr attendance' },
   { label: 'CRM & Sales', href: '/crm', keywords: 'crm sales pipeline leads' },
   { label: 'Restaurant Vertical', href: '/verticals/restaurant', keywords: 'industries vertical restaurant cafe kitchen' },
@@ -38,7 +44,12 @@ const SITE_SEARCH_PAGES = [
   { label: 'ERP Features', href: '/erp-features', keywords: 'features modules' },
   { label: 'Why Choose Us', href: '/why-choose-us', keywords: 'why choose benefits' },
   { label: 'Contact Us', href: '/contact', keywords: 'contact support demo' },
-  { label: 'Privacy Policy', href: '/privacy-policy', keywords: 'privacy policy' }
+  { label: 'Blog & Guides', href: '/blog', keywords: 'blog guides articles' },
+  { label: 'GST E-Invoicing Guide', href: '/blog/gst-e-invoicing-guide', keywords: 'gst e-invoice einvoice irn guide india' },
+  { label: 'ZATCA Phase 2 Guide', href: '/blog/zatca-phase-2-guide', keywords: 'zatca phase 2 wave 25 fatoora guide saudi' },
+  { label: 'Compare ISARVA', href: '/compare', keywords: 'compare versus vs petpooja foodics tally zoho books alternative' },
+  { label: 'Privacy Policy', href: '/privacy-policy', keywords: 'privacy policy' },
+  { label: 'Terms of Service', href: '/terms', keywords: 'terms of service conditions legal' }
 ];
 
 const VERTICALS = [
@@ -87,11 +98,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
   const isAboutActive = pathname === '/about';
   const isSolutionsActive =
     pathname === '/solutions' ||
-    pathname === '/restaurant-pos' ||
-    pathname === '/sa/restaurant-pos' ||
-    pathname === '/billsoft' ||
-    pathname === '/hrms' ||
-    pathname === '/crm';
+    ['/restaurant-pos', '/billsoft', '/hrms', '/crm'].includes(pathname.replace(/^\/sa/, ''));
   const isVerticalsActive = pathname.startsWith('/verticals/');
   const isFeaturesActive = pathname === '/erp-features';
   const isWhyChooseActive = pathname === '/why-choose-us';
@@ -99,7 +106,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
 
   const [isCountryOpen, setIsCountryOpen] = useState(false);
   const selectedCountry = selectedCountryProp || content?.countries?.[0] || { code: 'IN', name: 'India' };
-  const restaurantPosHref = selectedCountry?.code === 'SA' || pathname.startsWith('/sa') ? '/sa/restaurant-pos' : '/restaurant-pos';
+  const country = pathname === '/sa' || pathname.startsWith('/sa/') ? 'SA' : selectedCountry?.code;
   const [isSolutionsOpen, setIsSolutionsOpen] = useState(false);
   const [isVerticalsOpen, setIsVerticalsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -221,11 +228,14 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
 
           {/* Brand Logo */}
           <Link href="/" className="flex items-center group shrink-0">
-            <img
-              src="/images/isarva-logo.png"
+            <Image
+              unoptimized
+              decoding="sync"
+              src="/images/isarva-new-logo.png"
               alt="ISARVA ERP home"
-              width={600}
-              height={240}
+              width={150}
+              height={66}
+              loading="eager"
               className="h-10 sm:h-12 lg:h-11 xl:h-14 w-auto object-contain group-hover:scale-105 transition-transform"
             />
           </Link>
@@ -261,7 +271,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
                   onMouseEnter={() => setIsSolutionsOpen(true)}
                 >
                   <Link
-                    href={restaurantPosHref}
+                    href={regionalHref('/restaurant-pos', country)}
                     onClick={() => setIsSolutionsOpen(false)}
                     className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-emerald-50 transition-colors group"
                   >
@@ -275,7 +285,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
                   </Link>
 
                   <Link
-                    href="/billsoft"
+                    href={regionalHref('/billsoft', country)}
                     onClick={() => setIsSolutionsOpen(false)}
                     className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-blue-50 transition-colors group"
                   >
@@ -289,7 +299,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
                   </Link>
 
                   <Link
-                    href="/hrms"
+                    href={regionalHref('/hrms', country)}
                     onClick={() => setIsSolutionsOpen(false)}
                     className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-purple-50 transition-colors group"
                   >
@@ -303,7 +313,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
                   </Link>
 
                   <Link
-                    href="/crm"
+                    href={regionalHref('/crm', country)}
                     onClick={() => setIsSolutionsOpen(false)}
                     className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-orange-50 transition-colors group"
                   >
@@ -533,7 +543,7 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
               All Solutions Overview &rarr;
             </Link>
             <Link
-              href={restaurantPosHref}
+              href={regionalHref('/restaurant-pos', country)}
               onClick={() => setIsMobileMenuOpen(false)}
               className={`block py-2 text-sm font-semibold pl-2 border-l-2 mb-1 ${
                 pathname === '/restaurant-pos' || pathname === '/sa/restaurant-pos'
@@ -544,10 +554,10 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
               Restaurant POS Software
             </Link>
             <Link
-              href="/billsoft"
+              href={regionalHref('/billsoft', country)}
               onClick={() => setIsMobileMenuOpen(false)}
               className={`block py-2 text-sm font-semibold pl-2 border-l-2 mb-1 ${
-                pathname === '/billsoft'
+                pathname === regionalHref('/billsoft', country)
                   ? 'border-blue-500 text-blue-700 bg-blue-50/50'
                   : 'border-slate-200 text-slate-700 hover:text-blue-600'
               }`}
@@ -555,10 +565,10 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
               Billing Software
             </Link>
             <Link
-              href="/hrms"
+              href={regionalHref('/hrms', country)}
               onClick={() => setIsMobileMenuOpen(false)}
               className={`block py-2 text-sm font-semibold pl-2 border-l-2 mb-1 ${
-                pathname === '/hrms'
+                pathname === regionalHref('/hrms', country)
                   ? 'border-purple-500 text-purple-700 bg-purple-50/50'
                   : 'border-slate-200 text-slate-700 hover:text-purple-600'
               }`}
@@ -566,10 +576,10 @@ export default function Navbar({ content, onOpenModal, selectedCountry: selected
               HRMS &amp; Payroll Software
             </Link>
             <Link
-              href="/crm"
+              href={regionalHref('/crm', country)}
               onClick={() => setIsMobileMenuOpen(false)}
               className={`block py-2 text-sm font-semibold pl-2 border-l-2 ${
-                pathname === '/crm'
+                pathname === regionalHref('/crm', country)
                   ? 'border-orange-500 text-orange-700 bg-orange-50/50'
                   : 'border-slate-200 text-slate-700 hover:text-orange-600'
               }`}

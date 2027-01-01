@@ -10,10 +10,11 @@ export default function AboutBottomCta() {
       <div className="absolute inset-0 z-0">
         <Image
           src="/agency_design_process_abstract_1773850147849.png"
-          alt="Abstract"
-          fill
+          alt=""
+          aria-hidden="true"
+          width={640} height={640}
           sizes="100vw"
-          className="object-cover opacity-[0.08] mix-blend-screen"
+          className="absolute inset-0 h-full w-full object-cover opacity-[0.08] mix-blend-screen"
         />
       </div>
 

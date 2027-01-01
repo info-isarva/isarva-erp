@@ -487,7 +487,7 @@ export function createRestaurant(container, { still = false, settled = false, co
   stage.open();
 
   loadMark((image) => {
-    const painted = paintedTexture(256, 262, (ctx) => ctx.drawImage(image, 0, 0, 256, 262));
+    const painted = paintedTexture(256, 262, (ctx) => ctx.drawImage(image, 0, 3, 256, 256));
     painted.paint();
     mark.material.map = painted.texture;
     mark.material.opacity = 1;

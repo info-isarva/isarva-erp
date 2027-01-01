@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { withSaudiCopy, SAUDI_STEPS } from '../../lib/content/pos-saudi';
 
 export default function PosWorkflow({ countryCode = 'IN' }) {
   const isSaudi = countryCode === 'SA';
@@ -105,13 +106,15 @@ export default function PosWorkflow({ countryCode = 'IN' }) {
             </span>
           </h2>
           <p className="max-w-2xl mx-auto">
-            The exact operational rhythm your front-of-house, kitchen, and cashier run on every shift—engineered for speed during peak dining rushes.
+            {isSaudi
+              ? 'From greeting a family at the door to sending the last invoice to ZATCA, this is one evening on ISARVA POS.'
+              : 'The exact operational rhythm your front-of-house, kitchen, and cashier run on every shift—engineered for speed during peak dining rushes.'}
           </p>
         </div>
 
         {/* 5-Step Process Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-x-6 gap-y-10 pt-6">
-          {steps.map((s, idx) => (
+          {(isSaudi ? withSaudiCopy(steps, SAUDI_STEPS) : steps).map((s, idx) => (
             <div
               key={idx}
               data-aos="fade-up"

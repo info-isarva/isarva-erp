@@ -1,7 +1,9 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { QrCode, Car, Zap, Barcode } from 'lucide-react';
+import { withSaudiCopy, SAUDI_ORDER_MODES } from '../../lib/content/pos-saudi';
 
 export default function PosOutlets({ countryCode = 'IN' }) {
   const isSaudi = countryCode === 'SA';
@@ -89,14 +91,13 @@ export default function PosOutlets({ countryCode = 'IN' }) {
               className="card-shadow-emerald flex flex-col items-center text-center p-3.5 sm:p-5 rounded-2xl bg-white border border-emerald-200/70 group"
             >
               <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-emerald-100 shadow-md mb-4 bg-emerald-50 shrink-0">
-                <img
+                <Image
                   src={outlet.image}
                   alt={outlet.title}
+                  width={192}
+                  height={192}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 block"
                   loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.src = '/images/pos-card-preview.jpg';
-                  }}
                 />
               </div>
               <h3 className="as-h4 line-clamp-2">
@@ -108,7 +109,7 @@ export default function PosOutlets({ countryCode = 'IN' }) {
 
         {/* Extra Order Channels Highlight */}
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {orderModes.map((mode, idx) => {
+          {(isSaudi ? withSaudiCopy(orderModes, SAUDI_ORDER_MODES) : orderModes).map((mode, idx) => {
             const Icon = mode.icon;
             return (
               <div

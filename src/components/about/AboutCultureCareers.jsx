@@ -51,9 +51,9 @@ export default function AboutCultureCareers() {
               <Image
                 src="/about_tech_light_v2.png"
                 alt="Our Tech Culture"
-                fill
+                width={1024} height={1024}
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
+                className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
             <div className="absolute -top-6 -right-6 w-24 h-24 bg-[#10b981] lg:flex hidden rounded-2xl items-center justify-center text-white shadow-2xl transform rotate-12">

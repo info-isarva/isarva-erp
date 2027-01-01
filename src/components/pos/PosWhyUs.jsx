@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import { ExternalLink } from 'lucide-react';
+import { withSaudiCopy, SAUDI_WHY } from '../../lib/content/pos-saudi';
 
 export default function PosWhyUs({ countryCode = 'IN' }) {
   const isSaudi = countryCode === 'SA';
@@ -99,13 +101,15 @@ export default function PosWhyUs({ countryCode = 'IN' }) {
             </span>
           </h2>
           <p className="max-w-2xl mx-auto">
-            Traditional cash registers fail during dinner rush. ISARVA POS is built with modern cloud resilience to keep service swift and guests happy.
+            {isSaudi
+              ? 'Saudi restaurants open late, fill up at once and answer to ZATCA. ISARVA POS is built for that kind of evening.'
+              : 'Traditional cash registers fail during dinner rush. ISARVA POS is built with modern cloud resilience to keep service swift and guests happy.'}
           </p>
         </div>
 
         {/* 6 Value Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {cards.map((c, idx) => (
+          {(isSaudi ? withSaudiCopy(cards, SAUDI_WHY) : cards).map((c, idx) => (
             <div
               key={idx}
               data-aos="fade-up"
@@ -138,6 +142,145 @@ export default function PosWhyUs({ countryCode = 'IN' }) {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Regional Compliance, Payments & Delivery Spec Table (AEO + E-E-A-T + Official Citations) */}
+        <div data-aos="fade-up" data-aos-duration="600" className="mt-12 lg:mt-16 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm">
+          <div className="mb-5 text-center lg:text-left">
+            <h3 className="mb-1.5">
+              {isSaudi
+                ? 'Saudi Arabia Compliance, Payment & Delivery Specifications'
+                : 'India GST, Payment & Delivery Specifications'}
+            </h3>
+            <p className="text-sm text-slate-600">
+              {isSaudi
+                ? 'Key technical specifications configured specifically for restaurants, cafés, and multi-branch hospitality groups operating in the Kingdom of Saudi Arabia (SAR).'
+                : 'Key technical specifications configured for restaurants, cafés, QSRs, and multi-outlet dining chains operating across India (INR).'}
+            </p>
+          </div>
+
+          <p className="mt-2 text-[11px] font-medium text-slate-400 sm:hidden">
+            Swipe left/right to view all columns &rarr;
+          </p>
+          <div className="overflow-x-auto">
+            {isSaudi ? (
+              <table className="w-full min-w-[520px] text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                    <th className="py-3 pr-4 font-bold">Requirement</th>
+                    <th className="py-3 pr-4 font-bold">Saudi Arabia (KSA) Configuration</th>
+                    <th className="py-3 font-bold">Operational Detail</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td className="py-3 pr-4 font-semibold text-slate-900">Tax &amp; e-Invoicing</td>
+                    <td className="py-3 pr-4">15% VAT · ZATCA Phase 1 &amp; Phase 2 (Fatoora)</td>
+                    <td className="py-3">Bilingual QR receipts, live invoice status queue &amp; retry handling</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 font-semibold text-slate-900">Languages &amp; Layout</td>
+                    <td className="py-3 pr-4">Arabic (RTL) &amp; English</td>
+                    <td className="py-3">Switch cashier billing, KDS screens, reports &amp; receipts seamlessly</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 font-semibold text-slate-900">Payments &amp; Currency</td>
+                    <td className="py-3 pr-4">SAR · mada, Visa/Mastercard, Apple Pay, STC Pay</td>
+                    <td className="py-3">Supports SoftPOS, gift cards, vouchers &amp; split checks by guest</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 font-semibold text-slate-900">Aggregator Sync</td>
+                    <td className="py-3 pr-4">HungerStation, Jahez &amp; Keeta</td>
+                    <td className="py-3">Unified screen with separate app pricing &amp; SAR COD rider settlement</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 font-semibold text-slate-900">Security &amp; Resilience</td>
+                    <td className="py-3 pr-4">Offline-first · 4-digit staff PINs · 24/7 support</td>
+                    <td className="py-3">Tested with 100+ concurrent peak-rush orders &amp; 1 to 100+ branches</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 font-semibold text-slate-900">Accounting Exports</td>
+                    <td className="py-3 pr-4">Zoho Books, QuickBooks &amp; Excel</td>
+                    <td className="py-3">Ready-to-import 15% VAT journals &amp; food cost mapping</td>
+                  </tr>
+                </tbody>
+              </table>
+            ) : (
+              <table className="w-full min-w-[520px] text-left text-xs sm:text-sm border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                    <th className="py-3 pr-4 font-bold">Requirement</th>
+                    <th className="py-3 pr-4 font-bold">India Configuration</th>
+                    <th className="py-3 font-bold">Operational Detail</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 text-slate-700">
+                  <tr>
+                    <td className="py-3 pr-4 font-semibold text-slate-900">Tax Compliance</td>
+                    <td className="py-3 pr-4">GST (CGST, SGST &amp; IGST)</td>
+                    <td className="py-3">Automated tax breakdowns &amp; 1-click bulk updates by menu category</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 font-semibold text-slate-900">Payments &amp; Currency</td>
+                    <td className="py-3 pr-4">INR · Cash, UPI (GPay, PhonePe, Paytm), Cards</td>
+                    <td className="py-3">Split checks by guest/amount, customer credit &amp; gift vouchers</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 font-semibold text-slate-900">Delivery Channels</td>
+                    <td className="py-3 pr-4">Swiggy, Zomato &amp; Direct Web Store</td>
+                    <td className="py-3">Single order board with separate online pricing &amp; rider COD tracking</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 font-semibold text-slate-900">Security &amp; Resilience</td>
+                    <td className="py-3 pr-4">Offline-first · 4-digit staff PINs · 24/7 support</td>
+                    <td className="py-3">Tested with 100+ concurrent peak-rush orders &amp; 1 to 100+ outlets</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 pr-4 font-semibold text-slate-900">Accounting Exports</td>
+                    <td className="py-3 pr-4">Zoho Books, QuickBooks &amp; Excel</td>
+                    <td className="py-3">Balanced GST, tender &amp; daily expense journals for audit prep</td>
+                  </tr>
+                </tbody>
+              </table>
+            )}
+          </div>
+
+          <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <span>
+              {isSaudi ? 'Official regulatory reference:' : 'Official regulatory references:'}
+            </span>
+            <div className="flex flex-wrap items-center gap-4">
+              {isSaudi ? (
+                <a
+                  href="https://zatca.gov.sa/en/E-Invoicing/Pages/default.aspx"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-[#007a55] underline underline-offset-2 hover:text-[#005e41]"
+                >
+                  ZATCA e-Invoicing Portal (zatca.gov.sa) <ExternalLink size={11} aria-hidden="true" />
+                </a>
+              ) : (
+                <>
+                  <a
+                    href="https://www.gst.gov.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#007a55] underline underline-offset-2 hover:text-[#005e41]"
+                  >
+                    GST Portal (gst.gov.in) <ExternalLink size={11} aria-hidden="true" />
+                  </a>
+                  <a
+                    href="https://einvoice1.gst.gov.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#007a55] underline underline-offset-2 hover:text-[#005e41]"
+                  >
+                    e-Invoice IRP (einvoice1.gst.gov.in) <ExternalLink size={11} aria-hidden="true" />
+                  </a>
+                </>
+              )}
+            </div>
+          </div>
         </div>
 
       </div>

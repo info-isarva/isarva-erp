@@ -62,12 +62,9 @@ export default function CrmFooter({ onOpenDemoModal, onOpenBrochureModal }) {
           {/* Logo */}
           <Link href="/crm" className="flex items-center gap-2.5 group">
             <img
-              src="/images/isarva-logo.svg"
+              src="/images/isarva-new-logo.png"
               alt="ISARVA Logo"
               className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-              onError={(e) => {
-                e.currentTarget.src = '/images/isarva-logo.png';
-              }}
             />
             <span className="px-2 py-0.5 rounded-md bg-orange-100 text-orange-700 text-xs font-extrabold uppercase tracking-wide">
               CRM

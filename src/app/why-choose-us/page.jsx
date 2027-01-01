@@ -1,6 +1,8 @@
 import React from 'react';
 import WhyChooseUsContent from '../../components/why-choose-us/WhyChooseUsContent';
 import { getSiteDetails } from '../../lib/content-store';
+import { lastModifiedFor } from '../../lib/routes';
+import { ORGANIZATION, jsonLdHtml } from '../../lib/structured-data';
 
 // Details saved in /admin show here within about a minute.
 export const revalidate = 60;
@@ -8,7 +10,7 @@ export const revalidate = 60;
 export const metadata = {
   title: 'Why Choose ISARVA ERP – GST & ZATCA Ready Cloud ERP',
   description:
-    'See why 1,000+ businesses choose ISARVA ERP: native GST and ZATCA Phase 2 compliance, no per-user fees, 99.98% uptime and go-live in 2–4 weeks. Book a demo.',
+    'Why ISARVA ERP: native GST & ZATCA Phase 2, zero per-user fees, 99.98% uptime, live in 2–4 weeks.',
   keywords:
     'Why Choose ISARVA ERP, Cloud ERP Comparison, Best ERP India, Best ERP Saudi Arabia, ZATCA Phase 2 ERP, GST Compliant ERP, Enterprise Resource Planning, Business Management Software, Retail POS & ERP',
   alternates: {
@@ -52,6 +54,8 @@ const jsonLd = {
       name: 'Why Choose ISARVA ERP – High-Performance Cloud Business Software',
       description:
         'Detailed comparison and core architectural pillars explaining why enterprises trust ISARVA ERP for multi-branch retail, manufacturing, logistics, and healthcare.',
+      dateModified: lastModifiedFor('/why-choose-us'),
+      publisher: { '@id': ORGANIZATION['@id'] },
       isPartOf: {
         '@type': 'WebSite',
         '@id': 'https://www.isarvaerp.com/#website',
@@ -107,6 +111,7 @@ const jsonLd = {
         },
       ],
     },
+    ORGANIZATION,
   ],
 };
 
@@ -115,10 +120,7 @@ export default async function WhyChooseUsPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
       <WhyChooseUsContent siteDetails={siteDetails} />
     </>
   );

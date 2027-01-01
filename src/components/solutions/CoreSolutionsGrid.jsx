@@ -209,23 +209,35 @@ export default function CoreSolutionsGrid({ activeTab, onTabChange, onOpenModal 
                     {sol.description}
                   </p>
 
+                  {sol.id === 'pos' && (
+                    <p className="-mt-3 mb-4 text-xs">
+                      <Link
+                        href="/sa/restaurant-pos"
+                        className="font-semibold text-[#007a55] hover:underline"
+                      >
+                        Saudi Arabia edition (Arabic RTL &amp; ZATCA Phase 2) &rarr;
+                      </Link>
+                    </p>
+                  )}
+
                   {/* Key Capabilities Checklist */}
                   <div className="pt-2 mb-6 border-t border-slate-100">
                     <div className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-2">
                       Key Highlights
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {sol.features.map((feat, fIdx) => (
-                        <div key={fIdx} className="flex items-start gap-2 text-xs text-slate-700">
+                        <li key={fIdx} className="flex items-start gap-2 text-xs text-slate-700">
                           <CheckCircle2
                             size={14}
                             className="shrink-0 mt-0.5"
                             style={{ color: sol.accent }}
+                            aria-hidden="true"
                           />
                           <span>{feat}</span>
-                        </div>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 </div>
 

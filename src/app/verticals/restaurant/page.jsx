@@ -3,9 +3,9 @@ import { jsonLdHtml, softwareProduct } from '../../../lib/structured-data';
 
 const title = 'Restaurant Management Software & Billing | ISARVA ERP';
 const description =
-  'Run your whole restaurant in one system: live table plan, kitchen screens, billing, recipe stock and cost, staff shifts and every branch, for India and Saudi Arabia.';
+  'Restaurant software: tables, KDS, billing, recipe costing, shifts & branches for India & Saudi Arabia.';
 const url = 'https://www.isarvaerp.com/verticals/restaurant';
-const ogImage = '/images/og/restaurant-pos-og.jpg';
+const ogImage = '/images/og/restaurant-vertical-og.jpg';
 
 export const metadata = {
   title,

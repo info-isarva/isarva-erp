@@ -1,6 +1,6 @@
 import { pointerAim } from './pointerAim';
 
-const MARK = { width: 256, height: 262 };
+const MARK = { width: 256, height: 256 };
 
 // One scene is prepared at a time, so the first one is ready as soon as possible.
 let queue = Promise.resolve();
@@ -30,7 +30,7 @@ function pageFont() {
   return null;
 }
 
-// Workers cannot read SVG files, so the logo is drawn here
+// Workers cannot load an <img>, so the icon is drawn here
 function pageMark() {
   return new Promise((resolve) => {
     const image = new Image();
@@ -41,7 +41,7 @@ function pageMark() {
       createImageBitmap(canvas).then(resolve, () => resolve(null));
     };
     image.onerror = () => resolve(null);
-    image.src = '/images/isarva-mark.svg';
+    image.src = '/favicon.png';
   });
 }
 

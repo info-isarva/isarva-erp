@@ -391,7 +391,7 @@ export function createAssistantRobot(container, { still = false } = {}) {
 
   // The Isarva mark on the laptop lid
   loadMark((image) => {
-    const mark = paintedTexture(256, 262, (ctx) => ctx.drawImage(image, 0, 0, 256, 262));
+    const mark = paintedTexture(256, 262, (ctx) => ctx.drawImage(image, 0, 3, 256, 256));
     mark.paint();
     logoMaterial.map = mark.texture;
     logoMaterial.opacity = 1;

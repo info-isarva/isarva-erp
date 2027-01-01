@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeftRight, ArrowRight, Barcode, BellRing, Blocks, FolderTree, Percent, SlidersHorizontal, Tags, Warehouse } from 'lucide-react';
 import StockScene, { STOCK_BEATS } from './StockScene';
-import { Reveal, SectionHead, useBeats } from './shared';
+import { LazyVisual, Reveal, SectionHead, useBeats } from './shared';
 
 const POINTS = [
   { icon: Tags, text: 'Add products with pricing and tax (GST, IGST, Cess & Non-Cess)' },
@@ -93,7 +93,9 @@ export default function BillingInventory({ onOpenDemoModal }) {
           {/* Phones: the shelf stays under the header while the points scroll */}
           <div ref={ref} className="sticky top-20 z-10 -mx-4 bg-white px-4 py-2 lg:static lg:order-2 lg:col-span-2 lg:mx-0 lg:p-0">
             <div className="mx-auto max-w-sm lg:max-w-lg">
-              <StockScene step={active} phase={phase} />
+              <LazyVisual ratio="480 / 440">
+                <StockScene step={active} phase={phase} />
+              </LazyVisual>
             </div>
           </div>
           <ul className="flex flex-col lg:order-1" onPointerLeave={() => setHovering(false)}>

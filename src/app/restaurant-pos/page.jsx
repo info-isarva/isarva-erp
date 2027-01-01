@@ -3,7 +3,7 @@ import { jsonLdHtml, softwareProduct } from '../../lib/structured-data';
 
 export const metadata = {
   title: 'Restaurant POS Software India – GST & KDS | ISARVA',
-  description: 'India Restaurant POS with live floor plans, kitchen display (KDS), split billing, UPI, Swiggy & Zomato sync, accounting exports, loyalty, and GST invoicing.',
+  description: 'Restaurant POS India: floor plans, KDS, UPI, Swiggy/Zomato sync & GST billing. Tested for 100+ rush orders.',
   keywords: 'Restaurant POS software India, GST restaurant billing software, Kitchen Display System KDS, Swiggy Zomato POS integration, Restaurant floor management, Cloud restaurant billing India, Dine-in and QSR billing, Restaurant accounting export Zoho QuickBooks',
   alternates: {
     languages: {

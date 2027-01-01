@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Navbar from '../Navbar';
 import { MotionConfig } from 'framer-motion';
 import BillingHero from './billing/BillingHero';
@@ -15,6 +16,7 @@ import BillingCompliance from './billing/BillingCompliance';
 import BillingBranches from './billing/BillingBranches';
 import BillingReports from './billing/BillingReports';
 import BillingFeatures from './billing/BillingFeatures';
+import BillsoftFaq from './BillsoftFaq';
 import Footer from '../Footer';
 import BillsoftWhatsAppWidget from './BillsoftWhatsAppWidget';
 import { BillsoftLightboxModal, BillsoftBrochureModal, BillsoftDemoModal } from './BillsoftModals';
@@ -22,6 +24,7 @@ import { getDefaultContentForCountry } from '../../lib/content';
 
 // /billsoft: the redesigned BillSoft page. The earlier page is kept in BillsoftPageContent.
 export default function BillsoftV2Content() {
+  const router = useRouter();
   const [countryCode, setCountryCode] = useState('IN');
   const [content, setContent] = useState(() => getDefaultContentForCountry('IN'));
 
@@ -50,6 +53,7 @@ export default function BillsoftV2Content() {
     if (typeof window !== 'undefined') {
       localStorage.setItem('isarva_country', code);
     }
+    if (code === 'SA') router.push('/sa/billsoft');
   };
 
   const currentCountry = content?.countries?.find((c) => c.code === countryCode) || {
@@ -103,6 +107,7 @@ export default function BillsoftV2Content() {
           <BillingBranches onOpenDemoModal={handleOpenDemoModal} />
           <BillingReports onOpenDemoModal={handleOpenDemoModal} />
           <BillingFeatures onOpenDemoModal={handleOpenDemoModal} country={countryCode} />
+          <BillsoftFaq onOpenDemoModal={handleOpenDemoModal} />
         </main>
       </MotionConfig>
 

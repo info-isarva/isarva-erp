@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, Columns3, FileClock, FileText, Package, PackageCheck, ReceiptText, ShoppingCart, Undo2, UserCheck, Wallet } from 'lucide-react';
 import PurchaseScene, { PURCHASE_BEATS } from './PurchaseScene';
-import { Reveal, SectionHead, useBeats } from './shared';
+import { LazyVisual, Reveal, SectionHead, useBeats } from './shared';
 
 const STEPS = [
   {
@@ -121,7 +121,9 @@ export default function BillingPurchase({ onOpenDemoModal }) {
         <div className="lg:grid lg:grid-cols-12 lg:gap-8">
           <div className="sticky top-20 z-10 -mx-4 bg-slate-50 px-4 pb-3 pt-2 lg:border lg:border-blue-200 lg:static lg:order-2 lg:col-span-8 xl:col-span-9 lg:mx-0 lg:flex lg:flex-col lg:overflow-hidden lg:rounded-3xl lg:bg-white lg:p-0">
             <div ref={ref} className="mx-auto max-w-md lg:mx-0 lg:max-w-none lg:overflow-hidden lg:bg-blue-50 lg:pt-4">
-              <PurchaseScene step={active} phase={phase} wide={wide} />
+              <LazyVisual ratio={wide ? '804 / 298' : '516 / 298'}>
+                <PurchaseScene step={active} phase={phase} wide={wide} />
+              </LazyVisual>
             </div>
             <div className="hidden grow items-start gap-5 p-8 text-left lg:flex">
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-billsoft text-white" aria-hidden="true">

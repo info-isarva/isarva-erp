@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Check, ShieldCheck, Zap, FileText } from 'lucide-react';
+import Image from 'next/image';
+import { Check, ShieldCheck, Zap, FileText, ExternalLink } from 'lucide-react';
 import TaxInvoiceGraphic from '../TaxInvoiceGraphic';
 import { renderTitleWithGradient } from '../../lib/render-title';
 
@@ -13,11 +14,14 @@ export default function GstSection({ gstData }) {
     >
       {/* Simple, Clean Architectural India Monuments Line-Art — Edge-to-Edge Across Full Width */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
-        <img
+        <Image
           src="/images/gst-india-minimal-skyline.jpg"
           alt="Clean India Monuments Line Art Silhouette - India Gate, Taj Mahal, Gateway of India, Rashtrapati Bhavan"
+          width={1376}
+          height={768}
+          sizes="100vw"
           className="w-full h-full object-cover object-bottom opacity-70 sm:opacity-80 mix-blend-multiply transition-opacity duration-500"
-          loading="eager"
+          loading="lazy"
         />
 
         {/* Delicate top gradient fade to blend open sky seamlessly */}
@@ -79,7 +83,7 @@ export default function GstSection({ gstData }) {
             </div>
 
             {/* Compliance Trust Feature Pills */}
-            <div className="pt-4 border-t border-emerald-950/8 w-full">
+            <div className="pt-4 border-t border-emerald-950/8 w-full space-y-3">
               <div className="w-fit max-w-full mx-auto lg:mx-0 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
                 {(gstData?.trustPills || [
                   { label: 'GST-Ready Invoicing', iconName: 'ShieldCheck' },
@@ -97,6 +101,35 @@ export default function GstSection({ gstData }) {
                     </div>
                   );
                 })}
+              </div>
+
+              {/* Authoritative Official GST Documentation References */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-xs text-slate-700">
+                <span className="font-semibold text-slate-800">Official standards:</span>
+                <a
+                  href="https://www.gst.gov.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-[#007a55] underline underline-offset-2 hover:text-[#005e41]"
+                >
+                  GST Portal <ExternalLink size={11} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://einvoice1.gst.gov.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-[#007a55] underline underline-offset-2 hover:text-[#005e41]"
+                >
+                  e-Invoice (IRP) <ExternalLink size={11} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://ewaybillgst.gov.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-[#007a55] underline underline-offset-2 hover:text-[#005e41]"
+                >
+                  E-Way Bill System <ExternalLink size={11} aria-hidden="true" />
+                </a>
               </div>
             </div>
 

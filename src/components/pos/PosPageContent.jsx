@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Navbar from '../Navbar';
 import PosHero from './PosHero';
+import PosArabicSection from './PosArabicSection';
 import PosCapabilities from './PosCapabilities';
 import PosModules from './PosModules';
 import PosOutlets from './PosOutlets';
@@ -73,6 +74,9 @@ export default function PosPageContent({ initialCountry = 'IN' }) {
           onOpenDemoModal={handleOpenDemoModal}
           onOpenBrochureModal={handleOpenBrochureModal}
         />
+
+        {/* Saudi page only: Arabic right-to-left example */}
+        {countryCode === 'SA' && <PosArabicSection />}
 
         {/* Core Capabilities Section */}
         <PosCapabilities countryCode={countryCode} />

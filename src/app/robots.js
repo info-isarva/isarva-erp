@@ -13,7 +13,9 @@ const AI_CRAWLERS = [
   'Claude-User',
   'PerplexityBot',
   'Perplexity-User',
-  'Google-Extended'
+  'Google-Extended',
+  'Applebot-Extended',
+  'CCBot'
 ];
 
 export default function robots() {

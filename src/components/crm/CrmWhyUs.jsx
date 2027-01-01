@@ -209,6 +209,52 @@ export default function CrmWhyUs() {
           </div>
         </div>
 
+        {/* CRM Platform Specifications Table */}
+        <div data-aos="fade-up" data-aos-duration="600" className="mt-12 rounded-2xl border border-sky-200/80 bg-white p-5 sm:p-8 shadow-sm">
+          <div className="mb-4 text-center lg:text-left">
+            <h3 className="mb-1.5">CRM &amp; Sales Pipeline Specifications</h3>
+            <p className="text-sm text-slate-600">
+              Built-in capabilities for B2B sales teams across IT Services, Manufacturing, Healthcare, Retail, and Real Estate.
+            </p>
+          </div>
+          <p className="mb-2 text-[11px] font-medium text-slate-400 sm:hidden">
+            Swipe left/right to view all columns &rarr;
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[520px] text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                  <th className="py-3 pr-4 font-bold">Capability</th>
+                  <th className="py-3 pr-4 font-bold">Configuration</th>
+                  <th className="py-3 font-bold">Operational Detail</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-slate-900">Lead &amp; Pipeline</td>
+                  <td className="py-3 pr-4">Omnichannel capture + Kanban board</td>
+                  <td className="py-3">Web forms, WhatsApp &amp; Email with follow-up reminders</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-slate-900">Quotations</td>
+                  <td className="py-3 pr-4">1-click GST quotation PDFs</td>
+                  <td className="py-3">Custom fields, branding &amp; discount approval controls</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-slate-900">Scale &amp; Onboarding</td>
+                  <td className="py-3 pr-4">5 to 5,000+ sales reps</td>
+                  <td className="py-3">2–7 business days guided go-live &amp; Excel/CSV migration</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-slate-900">Infrastructure &amp; Security</td>
+                  <td className="py-3 pr-4">99.9% AWS uptime SLA · 256-bit SSL</td>
+                  <td className="py-3">Role-based access control, audit logs &amp; daily backups</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
       </div>
     </section>
   );

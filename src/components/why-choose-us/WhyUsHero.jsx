@@ -48,14 +48,15 @@ export default function WhyUsHero({ onOpenModal }) {
 
             {/* Space Grotesk h1 - uses global base styling */}
             <h1 data-aos="fade-up" data-aos-delay="100" data-aos-duration="700">
-              Engineered for Modern Enterprises That{' '}
+              Why Choose ISARVA ERP for{' '}
               <span className="text-[#007a55]">
-                Refuse to Settle
+                Business in India &amp; Saudi Arabia
               </span>
             </h1>
 
             {/* Standard Paragraph */}
             <p data-aos="fade-up" data-aos-delay="200" data-aos-duration="700" className="max-w-2xl mx-auto lg:mx-0">
+              <strong>Engineered for modern enterprises that refuse to settle.</strong>{' '}
               Tired of fragmented SaaS tools, rigid legacy ERP architectures, and exorbitant per-user pricing?
               ISARVA ERP unites operational intelligence, real-time inventory, human capital, and statutory compliance
               across India and Saudi Arabia into a single, cohesive business core.

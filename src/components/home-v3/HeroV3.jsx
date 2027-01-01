@@ -44,6 +44,7 @@ import {
   Cpu
 } from 'lucide-react';
 import FlagIcon from '../FlagIcon';
+import { regionalHref } from '../../lib/routes';
 import HeroBackdrop, { HeroSun } from './HeroBackdrop';
 
 const ICON_MAP = {
@@ -75,6 +76,7 @@ const SLIDE_GRADIENTS = {
 };
 
 export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
+  const country = heroProp?.mockupStats?.gstTag?.includes('ZATCA') ? 'SA' : 'IN';
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef(null);
@@ -605,7 +607,7 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
                   <div className="pt-1 sm:pt-2 flex flex-wrap justify-center lg:justify-start items-center gap-3.5 sm:gap-4 w-full">
                     {slide.id === 'crm' ? (
                       <Link
-                        href="/crm"
+                        href={regionalHref('/crm', country)}
                         className="w-full sm:w-auto px-8 py-3.5 rounded-full text-white font-bold text-base shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2.5"
                         style={{
                           backgroundColor: slide.themeColor,
@@ -617,7 +619,7 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
                       </Link>
                     ) : slide.id === 'pos' || slide.id === 'restaurant-pos' ? (
                       <Link
-                        href={isSaudi ? '/sa/restaurant-pos' : '/restaurant-pos'}
+                        href={regionalHref('/restaurant-pos', country)}
                         className="btn-brand-primary w-full sm:w-auto"
                       >
                         <span>{slide.primaryCtaText}</span>
@@ -625,7 +627,7 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
                       </Link>
                     ) : slide.id === 'billsoft' ? (
                       <Link
-                        href="/billsoft"
+                        href={regionalHref('/billsoft', country)}
                         className="btn-shimmer border border-transparent border-t-white/40 w-full sm:w-auto px-8 py-3.5 rounded-full text-white font-bold text-base shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2.5"
                         style={{
                           backgroundColor: slide.themeColor,
@@ -637,7 +639,7 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
                       </Link>
                     ) : slide.id === 'hrms' ? (
                       <Link
-                        href="/hrms"
+                        href={regionalHref('/hrms', country)}
                         className="btn-shimmer border border-transparent border-t-white/40 w-full sm:w-auto px-8 py-3.5 rounded-full text-white font-bold text-base shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2.5"
                         style={{
                           backgroundColor: slide.themeColor,
@@ -747,12 +749,14 @@ export default function HeroV3({ hero: heroProp, products = [], onOpenModal }) {
                         return (
                           <Visual
                             active={isActive}
-                            country={heroProp?.mockupStats?.gstTag?.includes('ZATCA') ? 'SA' : 'IN'}
+                            country={country}
                           />
                         );
                       })()}
                       {loadedSlides.has(index) && !CODED_VISUALS[slide.image] && (
                         <img
+                          width={1200}
+                          height={800}
                           src={slide.image}
                           alt={slide.imageAlt}
                           className="w-full h-full object-cover block"

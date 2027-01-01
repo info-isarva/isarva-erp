@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Check } from 'lucide-react';
+import { Check, ExternalLink } from 'lucide-react';
 
 export default function HrmsWhyUs() {
   const cards = [
@@ -206,6 +206,71 @@ export default function HrmsWhyUs() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* Statutory Compliance & Workforce Specifications Table */}
+        <div data-aos="fade-up" data-aos-duration="600" className="mt-12 rounded-2xl border border-purple-200/80 bg-white p-5 sm:p-8 shadow-sm">
+          <div className="mb-4 text-center lg:text-left">
+            <h3 className="mb-1.5">HRMS Payroll, Attendance &amp; Statutory Specifications</h3>
+            <p className="text-sm text-slate-600">
+              Verified compliance and operational coverage for growing businesses in India and GCC markets.
+            </p>
+          </div>
+          <p className="mb-2 text-[11px] font-medium text-slate-400 sm:hidden">
+            Swipe left/right to view all columns &rarr;
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[520px] text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                  <th className="py-3 pr-4 font-bold">Area</th>
+                  <th className="py-3 pr-4 font-bold">Supported Coverage</th>
+                  <th className="py-3 font-bold">Operational Spec</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-slate-900">India Statutory</td>
+                  <td className="py-3 pr-4">EPFO (PF), ESIC (ESI), Professional Tax &amp; TDS</td>
+                  <td className="py-3">Auto-calculated monthly deductions &amp; payroll summaries</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-slate-900">GCC / Saudi Arabia</td>
+                  <td className="py-3 pr-4">Wage Protection System (WPS)</td>
+                  <td className="py-3">Shift policies, overtime &amp; bank-ready salary files</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-slate-900">Attendance Capture</td>
+                  <td className="py-3 pr-4">Biometric devices &amp; geofenced GPS mobile punch</td>
+                  <td className="py-3">Day, night &amp; rotational shift syncing</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-slate-900">Scale &amp; Onboarding</td>
+                  <td className="py-3 pr-4">10 to 10,000+ employees</td>
+                  <td className="py-3">2–5 business days guided go-live · 99.9% AWS SLA</td>
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 font-semibold text-slate-900">Payslips &amp; Security</td>
+                  <td className="py-3 pr-4">1-click WhatsApp &amp; Email payslips</td>
+                  <td className="py-3">256-bit SSL encryption &amp; role-based access logs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <span>Official statutory references:</span>
+            <div className="flex flex-wrap items-center gap-4">
+              <a href="https://www.epfindia.gov.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-[#7c3aed] underline underline-offset-2 hover:text-purple-900">
+                EPFO (epfindia.gov.in) <ExternalLink size={11} aria-hidden="true" />
+              </a>
+              <a href="https://www.esic.gov.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-[#7c3aed] underline underline-offset-2 hover:text-purple-900">
+                ESIC (esic.gov.in) <ExternalLink size={11} aria-hidden="true" />
+              </a>
+              <a href="https://www.incometaxindia.gov.in/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-[#7c3aed] underline underline-offset-2 hover:text-purple-900">
+                Income Tax India (TDS) <ExternalLink size={11} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
 

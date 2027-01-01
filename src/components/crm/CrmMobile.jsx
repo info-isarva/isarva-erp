@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 
 export default function CrmMobile({ onOpenLightbox }) {
   return (
@@ -44,9 +45,12 @@ export default function CrmMobile({ onOpenLightbox }) {
                 onClick={() => onOpenLightbox?.('/images/crm/mockups/CRM-mobile-mockup.png', 'Isarva CRM Mobile App')}
                 title="Click to enlarge"
               >
-                <img
+                <Image
                   src="/images/crm/mockups/CRM-mobile-mockup.png"
                   alt="Isarva CRM Mobile App"
+                  width={1038}
+                  height={1336}
+                  sizes="380px"
                   className="w-full h-auto drop-shadow-xl transition-transform duration-300 group-hover:scale-105 object-contain"
                 />
               </div>

@@ -1,6 +1,8 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
+import { Apple } from 'lucide-react';
 
 export default function HrmsMobile({ onOpenLightbox }) {
   return (
@@ -34,11 +36,12 @@ export default function HrmsMobile({ onOpenLightbox }) {
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 sm:gap-4">
                 {/* Google Play Store Badge */}
                 <div className="inline-flex min-h-[56px] items-center gap-3.5 rounded-2xl border border-gray-200 bg-white px-5 py-2.5 shadow-2xs cursor-default hover:border-gray-300 transition-colors">
-                  <img
-                    src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Google_Play_Arrow_logo.svg"
-                    alt="Google Play"
-                    className="w-6 h-6 shrink-0"
-                  />
+                  <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" aria-hidden="true">
+                    <path d="M3 1.5 13.5 12 3 22.5Z" fill="#00c3ff" />
+                    <path d="M3 1.5 17 9 13.5 12Z" fill="#00d95f" />
+                    <path d="M3 22.5 17 15l-3.5-3Z" fill="#ff3d47" />
+                    <path d="M17 9l5 3-5 3-3.5-3Z" fill="#ffcf00" />
+                  </svg>
                   <div className="flex flex-col items-start leading-none">
                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider font-heading">
                       GET IT ON
@@ -51,11 +54,7 @@ export default function HrmsMobile({ onOpenLightbox }) {
 
                 {/* Apple App Store Badge */}
                 <div className="inline-flex min-h-[56px] items-center gap-3.5 rounded-2xl border border-gray-200 bg-white px-5 py-2.5 shadow-2xs cursor-default hover:border-gray-300 transition-colors">
-                  <img
-                    src="https://www.vectorlogo.zone/logos/apple/apple-icon.svg"
-                    alt="App Store"
-                    className="w-6 h-6 object-contain shrink-0"
-                  />
+                  <Apple size={24} className="shrink-0 fill-slate-900 text-slate-900" aria-hidden="true" />
                   <div className="flex flex-col items-start leading-none">
                     <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider font-heading">
                       Download on the
@@ -80,9 +79,12 @@ export default function HrmsMobile({ onOpenLightbox }) {
                 onClick={() => onOpenLightbox?.('/images/hrms/mockups/HRMS-mobile-mockup.png', 'ISARVA HRMS Mobile Self-Service App')}
                 title="Click to enlarge"
               >
-                <img
+                <Image
                   src="/images/hrms/mockups/HRMS-mobile-mockup.png"
                   alt="ISARVA HRMS Mobile Self-Service App"
+                  width={1200}
+                  height={896}
+                  sizes="(max-width: 1024px) 90vw, 480px"
                   className="w-full h-auto drop-shadow-xl transition-transform duration-300 group-hover:scale-105 object-contain"
                 />
               </div>

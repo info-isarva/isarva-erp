@@ -708,13 +708,9 @@ export default function AdminCMS() {
       <header className="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between sticky top-0 z-50 shadow-xs">
         <div className="flex items-center gap-3">
           <img
-            src="/images/isarva-logo.png"
+            src="/images/isarva-new-logo.png"
             alt="ISARVA Logo"
             className="h-8 w-auto object-contain"
-            onError={(e) => {
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = '/images/isarva-logo.png';
-            }}
           />
           <span className="text-xs text-brand-700 font-bold px-2 py-0.5 rounded bg-brand-50 border border-brand-200 hidden sm:inline-block">
             Admin CMS

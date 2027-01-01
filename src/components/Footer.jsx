@@ -1,9 +1,12 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Facebook, Linkedin, Youtube, Instagram } from 'lucide-react';
 import PreFooterCta from './PreFooterCta';
+import { formatDate, lastModifiedFor } from '../lib/routes';
 
 export default function Footer({
   content,
@@ -21,6 +24,7 @@ export default function Footer({
   const metaPhone = content?.meta?.phone || '+91 9902863697';
   const metaEmail = content?.meta?.email || 'marketing@isarvait.com';
   const isSaudi = selectedCountry?.code === 'SA';
+  const updated = lastModifiedFor(usePathname());
 
   return (
     <footer id="contact" className="relative overflow-hidden bg-gradient-to-b from-[#f8faf9] via-white to-[#f1f6f3] pt-14 pb-10">
@@ -44,11 +48,12 @@ export default function Footer({
           {/* Column 1: Brand Info, Regional Hubs & Socials (5 cols) */}
           <div className="lg:col-span-5 space-y-4 text-center lg:text-left flex flex-col items-center lg:items-start">
             <Link href="/" className="inline-block">
-              <img
-                src="/images/isarva-logo.png"
+              <Image
+                unoptimized
+                src="/images/isarva-new-logo.png"
                 alt="ISARVA ERP home"
-                width={600}
-                height={240}
+                width={150}
+                height={66}
                 loading="lazy"
                 className="h-11 sm:h-12 w-auto object-contain mx-auto lg:mx-0"
               />
@@ -110,9 +115,13 @@ export default function Footer({
               <li><Link href="/solutions" className="hover:text-[#007a55] transition-colors">All ERP Solutions</Link></li>
               <li><Link href="/erp-features" className="hover:text-[#007a55] transition-colors">ERP Platform Features</Link></li>
               <li><Link href="/billsoft" className="hover:text-[#007a55] transition-colors">Billing Software</Link></li>
-              <li><Link href={isSaudi ? '/sa/restaurant-pos' : '/restaurant-pos'} className="hover:text-[#007a55] transition-colors">Restaurant POS</Link></li>
+              <li><Link href="/restaurant-pos" className="hover:text-[#007a55] transition-colors">Restaurant POS</Link></li>
+              <li><Link href="/sa/restaurant-pos" className="hover:text-[#007a55] transition-colors">Saudi Restaurant POS</Link></li>
+              <li><Link href="/sa/billsoft" className="hover:text-[#007a55] transition-colors">Saudi Billing Software</Link></li>
               <li><Link href="/hrms" className="hover:text-[#007a55] transition-colors">HRMS &amp; Payroll</Link></li>
+              <li><Link href="/sa/hrms" className="hover:text-[#007a55] transition-colors">Saudi HRMS &amp; Payroll</Link></li>
               <li><Link href="/crm" className="hover:text-[#007a55] transition-colors">CRM &amp; Sales</Link></li>
+              <li><Link href="/sa/crm" className="hover:text-[#007a55] transition-colors">Saudi CRM</Link></li>
             </ul>
           </div>
 
@@ -126,6 +135,8 @@ export default function Footer({
               <li><Link href="/about" className="hover:text-[#007a55] transition-colors">About Us</Link></li>
               <li><Link href="/why-choose-us" className="hover:text-[#007a55] transition-colors">Why Choose Us</Link></li>
               <li><Link href="/sa" className="hover:text-[#007a55] transition-colors">Saudi Arabia Edition</Link></li>
+              <li><Link href="/blog" className="hover:text-[#007a55] transition-colors">Guides &amp; Blog</Link></li>
+              <li><Link href="/compare" className="hover:text-[#007a55] transition-colors">Compare ISARVA</Link></li>
               <li><Link href="/pricing" className="hover:text-[#007a55] transition-colors">Pricing</Link></li>
               <li><Link href="/contact" className="hover:text-[#007a55] transition-colors">Contact Us</Link></li>
             </ul>
@@ -158,6 +169,7 @@ export default function Footer({
               </li>
               <li><Link href="/contact" className="hover:text-[#007a55] transition-colors">Support &amp; Inquiries</Link></li>
               <li><Link href="/privacy-policy" className="hover:text-[#007a55] transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="hover:text-[#007a55] transition-colors">Terms of Service</Link></li>
             </ul>
           </div>
         </div>
@@ -172,6 +184,11 @@ export default function Footer({
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center md:text-left w-full md:w-auto">
             <span>© 2026 ISARVA IT Solutions Pvt. Ltd. All rights reserved.</span>
           </div>
+          {updated && (
+            <div className="text-slate-400">
+              Updated <time dateTime={updated}>{formatDate(updated)}</time>
+            </div>
+          )}
         </div>
 
       </div>

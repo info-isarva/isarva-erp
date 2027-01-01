@@ -13,6 +13,7 @@ import {
   Boxes,
   Package
 } from 'lucide-react';
+import { regionalHref } from '../../lib/routes';
 import { renderTitleWithGradient } from '../../lib/render-title';
 import ProductCardVisual, { REPLACED_CARD_IMAGES, hasCardVisual } from '../product-visuals/ProductCardVisual';
 
@@ -209,10 +210,10 @@ export default function ProductsSectionV3({ header, products: allProducts, onOpe
   };
 
   const getProductHref = (product) => {
-    if (product.id === 'crm') return '/crm';
-    if (product.id === 'billsoft' || product.id === 'bill-soft') return '/billsoft';
-    if (product.id === 'restaurant-pos' || product.id === 'pos') return country === 'SA' ? '/sa/restaurant-pos' : '/restaurant-pos';
-    if (product.buttonLink && product.buttonLink.startsWith('/')) return product.buttonLink;
+    if (product.id === 'crm') return regionalHref('/crm', country);
+    if (product.id === 'billsoft' || product.id === 'bill-soft') return regionalHref('/billsoft', country);
+    if (product.id === 'restaurant-pos' || product.id === 'pos') return regionalHref('/restaurant-pos', country);
+    if (product.buttonLink && product.buttonLink.startsWith('/')) return regionalHref(product.buttonLink, country);
     return null;
   };
 
@@ -274,6 +275,8 @@ export default function ProductsSectionV3({ header, products: allProducts, onOpe
                       <ProductCardVisual id={product.id} country={country} delay={idx * 220} />
                     ) : (
                     <img
+                      width={1200}
+                      height={800}
                       src={imageUrl}
                       alt={`${product.title} Interface Preview`}
                       className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 rounded-xl"

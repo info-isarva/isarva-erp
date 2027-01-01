@@ -72,7 +72,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${bodyFont.variable} ${headingFont.variable}`}>
       <head>
-        <link rel="icon" href="/favicon.png" sizes="any" />
+        <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="512x512" />
       </head>
       <body className="antialiased bg-slate-50 text-slate-900 min-h-screen">
         <AosInitializer />

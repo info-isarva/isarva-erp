@@ -1,9 +1,11 @@
 import SolutionsContent from '../../components/solutions/SolutionsContent';
+import { lastModifiedFor } from '../../lib/routes';
+import { ORGANIZATION, jsonLdHtml } from '../../lib/structured-data';
 
 export const metadata = {
   title: 'ERP Solutions – POS, Accounting, HRMS & CRM | ISARVA ERP',
   description:
-    'Explore ISARVA ERP: Restaurant POS, BillSoft accounting, HRMS & payroll, CRM and multi-branch control, with India GST and Saudi ZATCA built in. Book a demo.',
+    'ERP solutions in one platform: POS, BillSoft, HRMS & CRM with India GST & Saudi ZATCA built in. Free demo.',
   keywords:
     'ERP Solutions, Business Management Software, Restaurant POS Software, BillSoft Accounting, GST Invoicing Software, HRMS and Payroll Software, CRM Software India, Multi-Branch ERP, ZATCA e-Invoicing ERP',
   alternates: {
@@ -47,6 +49,8 @@ const SOLUTIONS_JSON_LD = {
       name: 'ERP Solutions – POS, Accounting, HRMS & CRM | ISARVA ERP',
       description:
         'Explore the full suite of modular and interconnected cloud business software from ISARVA ERP.',
+      dateModified: lastModifiedFor('/solutions'),
+      publisher: { '@id': ORGANIZATION['@id'] },
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -102,16 +106,14 @@ const SOLUTIONS_JSON_LD = {
         },
       ],
     },
+    ORGANIZATION,
   ],
 };
 
 export default function SolutionsPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(SOLUTIONS_JSON_LD) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(SOLUTIONS_JSON_LD)} />
       <SolutionsContent />
     </>
   );

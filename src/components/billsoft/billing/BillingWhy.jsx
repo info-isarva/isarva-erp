@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import PapersToBill from './PapersToBill';
-import { Reveal, SectionHead, useLoop } from './shared';
+import { LazyVisual, Reveal, SectionHead, useLoop } from './shared';
 
 // `beats`: when each part of the point's scene plays (ms). `length`: how long the scene stays.
 const POINTS = [
@@ -70,7 +70,9 @@ export default function BillingWhy() {
           </Reveal>
 
           <div className="mx-auto w-full max-w-lg lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
-            <PapersToBill step={step} phase={phase} />
+            <LazyVisual ratio="480 / 420">
+              <PapersToBill step={step} phase={phase} />
+            </LazyVisual>
           </div>
 
           <div className="text-left">

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { Reveal, SectionHead } from './shared';
+import { LazyVisual, Reveal, SectionHead } from './shared';
 import {
   AssistantVisual,
   BarcodeVisual,
@@ -62,7 +62,9 @@ export default function BillingFeatures({ onOpenDemoModal, country = 'IN' }) {
           {features.map(({ Visual, title, text, wide = '' }, i) => (
             <Reveal key={title} delay={(i % 3) * 0.08} className={wide}>
               <article className="flex h-full flex-col overflow-hidden rounded-2xl border bg-white text-left card-shadow-blue">
-                <Visual />
+                <LazyVisual className="h-40 sm:h-48">
+                  <Visual />
+                </LazyVisual>
                 <div className="p-5 sm:p-6">
                   <h3 className="mb-2">{title}</h3>
                   <p>{text}</p>

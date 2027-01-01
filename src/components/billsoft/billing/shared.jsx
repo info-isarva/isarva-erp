@@ -63,6 +63,18 @@ export function SectionHead({ label, title, tagline, intro = false }) {
   );
 }
 
+// Decorative picture that is added to the page shortly before it scrolls into view, so its markup is not
+// part of the server HTML. `className` / `ratio` reserve the space the picture will take.
+export function LazyVisual({ children, className = '', ratio }) {
+  const ref = useRef(null);
+  const near = useInView(ref, { once: true, margin: '800px 0px' });
+  return (
+    <div ref={ref} className={className} style={near || !ratio ? undefined : { aspectRatio: ratio }}>
+      {near && children}
+    </div>
+  );
+}
+
 // True only while the element is on screen and the visitor allows motion.
 export function useLoop() {
   const ref = useRef(null);

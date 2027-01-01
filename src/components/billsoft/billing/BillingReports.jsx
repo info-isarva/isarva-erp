@@ -7,7 +7,7 @@ import {
   ShieldCheck, ShoppingCart, Sigma, SlidersHorizontal, TrendingUp, Users, Wallet,
 } from 'lucide-react';
 import ReportScene, { REPORT_BEATS_LIST } from './ReportScene';
-import { Reveal, SectionHead, useBeats } from './shared';
+import { LazyVisual, Reveal, SectionHead, useBeats } from './shared';
 
 const WHY = {
   title: 'Why these reports matter',
@@ -206,7 +206,9 @@ export default function BillingReports({ onOpenDemoModal }) {
 
           <div ref={ref} className="lg:col-span-7">
             <div className="mx-auto max-w-xl lg:max-w-none">
-              <ReportScene step={active} phase={phase} />
+              <LazyVisual className="min-h-96">
+                <ReportScene step={active} phase={phase} />
+              </LazyVisual>
             </div>
           </div>
 

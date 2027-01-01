@@ -3,7 +3,7 @@ import { jsonLdHtml, softwareProduct } from '../../../lib/structured-data';
 
 export const metadata = {
   title: 'Restaurant POS Saudi Arabia – ZATCA & Arabic | ISARVA',
-  description: 'Arabic and English restaurant POS for Saudi Arabia: ZATCA Phase 2 VAT invoices, mada, Apple Pay, STC Pay, HungerStation, Jahez and Keeta orders, and KDS.',
+  description: 'Saudi Restaurant POS: Arabic RTL, ZATCA Phase 2, 15% VAT, mada, STC Pay, HungerStation, Jahez & KDS.',
   keywords: 'Restaurant POS Saudi Arabia, ZATCA Phase 2 POS, Arabic English RTL restaurant POS, HungerStation POS integration, Jahez POS integration, Keeta POS integration, mada Apple Pay STC Pay POS, 15% VAT QR restaurant billing, Saudi cafe POS software',
   alternates: {
     languages: {
@@ -22,8 +22,8 @@ export const metadata = {
     type: 'website',
     images: [
       {
-        url: '/images/og/restaurant-pos-og.jpg',
-        secureUrl: 'https://www.isarvaerp.com/images/og/restaurant-pos-og.jpg',
+        url: '/images/og/sa-restaurant-pos-og.jpg',
+        secureUrl: 'https://www.isarvaerp.com/images/og/sa-restaurant-pos-og.jpg',
         width: 1200,
         height: 630,
         alt: 'ISARVA Restaurant POS Saudi Arabia — Bilingual ZATCA Phase 2 Cloud POS',
@@ -35,7 +35,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Restaurant POS Saudi Arabia – ZATCA & Arabic | ISARVA',
     description: 'Manage floor tables, fire KDS tickets, sync HungerStation/Jahez/Keeta, and issue ZATCA Phase 2 15% VAT bilingual receipts.',
-    images: ['/images/og/restaurant-pos-og.jpg'],
+    images: ['/images/og/sa-restaurant-pos-og.jpg'],
   },
 };
 
@@ -44,7 +44,7 @@ const JSON_LD = softwareProduct({
   name: 'ISARVA Restaurant POS Saudi Arabia',
   description: metadata.description,
   category: 'BusinessApplication',
-  image: '/images/og/restaurant-pos-og.jpg'
+  image: '/images/og/sa-restaurant-pos-og.jpg'
 });
 
 export default function SaudiRestaurantPosPage() {

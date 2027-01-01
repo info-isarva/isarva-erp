@@ -8,6 +8,7 @@ import LeadModal from '../LeadModal';
 import { getDefaultContentForCountry } from '../../lib/content';
 import AboutHeroShowcase from './AboutHeroShowcase';
 import AboutForefrontStats from './AboutForefrontStats';
+import AboutFacts from './AboutFacts';
 import AboutVisionMission from './AboutVisionMission';
 import AboutPhilosophyGlobe from './AboutPhilosophyGlobe';
 import AboutCultureCareers from './AboutCultureCareers';
@@ -81,6 +82,9 @@ export default function AboutPageContent({ initialCountry = 'IN' }) {
 
         {/* 2. 15+ Years Stats & Forefront Transformation Banner with 4 Pillars */}
         <AboutForefrontStats />
+
+        {/* Company facts: one table people and search tools can quote */}
+        <AboutFacts />
 
         {/* 3. Dual Vision & Mission Bento Cards */}
         <AboutVisionMission />

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { ShieldCheck, RefreshCw, Headphones, ZoomIn, ArrowRight, FileText, Zap } from 'lucide-react';
 
 export default function HrmsHero({ onOpenDemoModal, onOpenBrochureModal, onOpenLightbox }) {
@@ -194,13 +195,15 @@ export default function HrmsHero({ onOpenDemoModal, onOpenBrochureModal, onOpenL
             >
               <div className="absolute inset-4 bg-gradient-to-tr from-[#7c3aed]/25 via-[#6366F1]/20 to-purple-200/30 blur-3xl rounded-full pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity animate-hrms-pulse-glow" />
               <div className="relative">
-                <img
+                <Image
                   src="/images/hrms/HRMS-dashboard-v3.png"
                   alt="ISARVA HRMS Live Workforce & Payroll Dashboard"
+                  width={1103}
+                  height={437}
+                  sizes="(max-width: 1024px) 100vw, 760px"
+                  loading="eager"
+                  fetchPriority="high"
                   className="w-full h-auto object-contain drop-shadow-[0_24px_60px_rgba(124,58,237,0.22)] transition-transform duration-500 group-hover:scale-[1.02]"
-                  onError={(e) => {
-                    e.currentTarget.src = '/images/hero-hrms.jpg';
-                  }}
                 />
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                   <span className="px-4 py-2 rounded-xl bg-white/95 text-[#7c3aed] text-xs font-bold shadow-lg border border-purple-100 inline-flex items-center gap-1.5">

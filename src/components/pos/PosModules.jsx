@@ -3,6 +3,7 @@
 import React from 'react';
 import { Check, BookOpen, Gift, Bike, CheckCircle2 } from 'lucide-react';
 import { DiningRoom, TillReceipt, KitchenJars, SalesSkyline, DeliveryMap } from './PosModuleVisuals';
+import { withSaudiCopy, SAUDI_MODULES, SAUDI_EXTRA_MODULES } from '../../lib/content/pos-saudi';
 
 export default function PosModules({ countryCode = 'IN' }) {
   const isSaudi = countryCode === 'SA';
@@ -202,7 +203,7 @@ export default function PosModules({ countryCode = 'IN' }) {
 
         {/* Alternating Deep-Dive Modules (01-05) */}
         <div className="space-y-16 lg:space-y-24">
-          {modules.map((m, idx) => (
+          {(isSaudi ? withSaudiCopy(modules, SAUDI_MODULES) : modules).map((m, idx) => (
             <div
               key={idx}
               className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
@@ -272,7 +273,7 @@ export default function PosModules({ countryCode = 'IN' }) {
 
         {/* New Modules 06, 07, 08 Showcase */}
         <div className="mt-16 lg:mt-24 grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-          {newModules.map((mod, idx) => {
+          {(isSaudi ? withSaudiCopy(newModules, SAUDI_EXTRA_MODULES) : newModules).map((mod, idx) => {
             const Icon = mod.icon;
             return (
               <div

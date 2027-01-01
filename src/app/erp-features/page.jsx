@@ -1,9 +1,11 @@
 import ErpFeaturesPageContent from '../../components/erp-features/ErpFeaturesPageContent';
 import { getSiteDetails } from '../../lib/content-store';
+import { lastModifiedFor } from '../../lib/routes';
+import { ORGANIZATION, jsonLdHtml } from '../../lib/structured-data';
 
 const title = 'ERP Features – Everything Your Business Needs | ISARVA ERP';
 const description =
-  'Explore ISARVA ERP features: accounting, inventory, manufacturing, sales CRM, HRMS payroll and multi-branch control on one platform, GST & ZATCA ready.';
+  'ERP features: accounting, inventory, manufacturing, CRM, HRMS payroll & multi-branch, GST & ZATCA ready.';
 const url = 'https://www.isarvaerp.com/erp-features';
 const ogImage = '/images/erp-features/erp-features-og.jpg'; // 1200×630
 
@@ -54,7 +56,9 @@ const jsonLd = {
       url,
       name: title,
       description,
+      dateModified: lastModifiedFor('/erp-features'),
       inLanguage: 'en-IN',
+      publisher: { '@id': ORGANIZATION['@id'] },
       isPartOf: { '@type': 'WebSite', name: 'ISARVA ERP', url: 'https://www.isarvaerp.com' },
       primaryImageOfPage: { '@type': 'ImageObject', url: `https://www.isarvaerp.com${ogImage}`, width: 1200, height: 630 },
       breadcrumb: { '@id': `${url}#breadcrumb` }
@@ -66,7 +70,8 @@ const jsonLd = {
         { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.isarvaerp.com' },
         { '@type': 'ListItem', position: 2, name: 'ERP Features', item: url }
       ]
-    }
+    },
+    ORGANIZATION
   ]
 };
 
@@ -75,10 +80,7 @@ export default async function ErpFeaturesPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
       <ErpFeaturesPageContent siteDetails={siteDetails} />
     </>
   );
